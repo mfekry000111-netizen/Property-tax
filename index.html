@@ -54,7 +54,7 @@ body.force-desktop-view .grid2{grid-template-columns:1fr 1fr}
 body.force-desktop-view .apt-grid{grid-template-columns:1fr 1.25fr}
 body.force-desktop-view .apt-types{grid-template-columns:1fr 1fr}
 body.force-desktop-view .apt-anatomy-grid{grid-template-columns:1fr 1fr}
-body.force-desktop-view .themes-grid{grid-template-columns:repeat(3,1fr)}
+body.force-desktop-view .themes-grid{grid-template-columns:repeat(2,1fr)}
 
 .hero{background:linear-gradient(135deg,var(--primary-grad-start),var(--primary-grad-end));border:1px solid var(--accent);border-radius:15px;margin:12px 16px;padding:18px 14px;text-align:center;transition:background .25s ease,border-color .25s ease}
 .hero h1{color:var(--accent-bright);font-size:25px;font-weight:900}
@@ -150,28 +150,29 @@ tbody tr.hl2 td{background:#FEF3C7;color:#B45309;font-weight:900}
 .apt-total-result .actions button{padding:9px 18px;border-radius:10px;font-weight:900;cursor:pointer;border:1px solid var(--accent)}
 .apt-total-result .actions .print{background:var(--accent);color:var(--primary);border:none}
 
-/* تنسيق صفحة السيمات الجديدة */
-.themes-wrap{padding:6px 16px 18px}
-.themes-intro{background:var(--bg-card);border:1.5px solid var(--border-soft);border-radius:15px;padding:14px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;box-shadow:0 6px 16px rgba(0,0,0,.04)}
-.themes-intro h3{font-size:17px;font-weight:900;color:var(--primary)}
-.themes-intro p{font-size:12.5px;color:var(--text-muted);font-weight:700;margin-top:2px}
-.active-theme-pill{background:var(--primary);color:var(--accent-soft);padding:6px 14px;border-radius:20px;font-size:12px;font-weight:900;border:1px solid var(--accent)}
-.themes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media(max-width:860px){body:not(.force-desktop-view) .themes-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){body:not(.force-desktop-view) .themes-grid{grid-template-columns:1fr}}
-.theme-card{background:var(--bg-card);border-radius:16px;padding:14px;border:2px solid var(--border-soft);box-shadow:0 8px 20px rgba(0,0,0,.06);display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;cursor:pointer}
-.theme-card:hover{transform:translateY(-3px);box-shadow:0 14px 26px rgba(0,0,0,.1)}
-.theme-card.selected{border-color:var(--accent);box-shadow:0 0 0 3px rgba(212,175,55,.25),0 14px 26px rgba(0,0,0,.1)}
-.theme-preview{height:86px;border-radius:12px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.2)}
-.theme-preview-top{display:flex;justify-content:space-between;align-items:center}
-.theme-dots{display:flex;gap:6px}
-.theme-dot{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.85);box-shadow:0 2px 6px rgba(0,0,0,.2)}
-.theme-badge-state{font-size:10.5px;font-weight:900;padding:2px 9px;border-radius:10px;background:rgba(255,255,255,.92);color:#1A2A22}
-.theme-preview-bar{height:8px;border-radius:6px;width:72%;opacity:.9}
-.theme-title{font-size:15.5px;font-weight:900;color:var(--primary)}
-.theme-desc{font-size:12px;color:var(--text-muted);font-weight:700;line-height:1.5;margin-top:3px}
-.theme-apply-btn{width:100%;padding:9px 12px;border-radius:10px;border:1.5px solid var(--primary);background:var(--bg-soft);color:var(--primary);font-weight:900;font-size:13px;cursor:pointer;transition:all .15s ease}
-.theme-card.selected .theme-apply-btn{background:var(--primary);color:var(--accent-soft);border-color:var(--primary)}
+/* تنسيق صفحة السيمات المدمجة والأنيقة */
+.themes-wrap{padding:4px 16px 16px}
+.themes-intro{background:var(--bg-card);border:1.5px solid var(--border-soft);border-radius:12px;padding:10px 14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;box-shadow:0 4px 12px rgba(0,0,0,.04)}
+.themes-intro h3{font-size:15px;font-weight:900;color:var(--primary)}
+.themes-intro p{font-size:11.5px;color:var(--text-muted);font-weight:700}
+.active-theme-pill{background:var(--primary);color:var(--accent-soft);padding:4px 12px;border-radius:16px;font-size:11.5px;font-weight:900;border:1px solid var(--accent)}
+
+.themes-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(max-width:680px){body:not(.force-desktop-view) .themes-grid{grid-template-columns:1fr}}
+
+.theme-row-card{background:var(--bg-card);border-radius:12px;padding:8px 11px;border:1.5px solid var(--border-soft);box-shadow:0 4px 10px rgba(0,0,0,.04);display:flex;align-items:center;justify-content:space-between;gap:10px;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;cursor:pointer}
+.theme-row-card:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(0,0,0,.07)}
+.theme-row-card.selected{border-color:var(--accent);background:var(--bg-soft);box-shadow:0 0 0 2px rgba(212,175,55,.22)}
+
+.theme-row-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.theme-mini-swatch{width:46px;height:36px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;gap:3px;padding:4px;border:1px solid rgba(0,0,0,.08);box-shadow:inset 0 1px 2px rgba(255,255,255,.35)}
+.theme-mini-dot{width:10px;height:10px;border-radius:50%;border:1px solid rgba(255,255,255,.8)}
+.theme-row-meta{min-width:0}
+.theme-row-title{font-size:13.5px;font-weight:900;color:var(--primary);display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.theme-row-desc{font-size:11px;color:var(--text-muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.theme-row-btn{padding:5px 11px;border-radius:8px;border:1.5px solid var(--primary);background:var(--bg-card);color:var(--primary);font-weight:900;font-size:11.5px;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .15s ease}
+.theme-row-card.selected .theme-row-btn{background:var(--primary);color:var(--accent-soft);border-color:var(--primary)}
 
 /* تنسيق صفحة القوانين */
 .laws-wrap{padding:6px 16px 16px}
@@ -214,7 +215,7 @@ tbody tr.hl2 td{background:#FEF3C7;color:#B45309;font-weight:900}
 .faq-empty{text-align:center;padding:18px 12px;background:var(--bg-soft);border:1px dashed var(--accent);border-radius:10px;font-size:13px;font-weight:800;color:#666}
 mark.faq-hi{background:#FFE066;color:#0B3D2E;padding:0 2px;border-radius:3px;font-weight:900}
 
-.back-btn{background:var(--primary);color:var(--accent-soft);border:none;padding:9px 18px;border-radius:10px;font-weight:900;cursor:pointer;font-size:13px;margin:0 16px 12px}
+.back-btn{background:var(--primary);color:var(--accent-soft);border:none;padding:8px 16px;border-radius:10px;font-weight:900;cursor:pointer;font-size:12.5px;margin:0 16px 8px}
 footer{background:var(--primary);color:#fff;text-align:center;padding:12px;font-size:12.5px;transition:background .25s ease}
 
 /* الطباعة العادية في الرئيسية: لا تعرض التشريح */
@@ -389,18 +390,18 @@ footer{background:var(--primary);color:#fff;text-align:center;padding:12px;font-
 <div class="result hidden" id="resultBox"><h2>📋 الضريبة المستحقة الإجمالية</h2><div class="big" id="bigTotal">0.00 ج</div><p id="bigSub">ادخل البيانات وهيحسب تلقائي</p><div class="actions"><button class="pdf" id="pdfDownloadBtn">⬇ تحميل التقرير (PDF)</button><button class="print" onclick="window.print()">🖨️ طباعة</button></div></div>
 </div>
 
-<!-- صفحة السيمات الجديدة -->
+<!-- صفحة السيمات المدمجة والأنيقة -->
 <div id="themesView" class="hidden">
-  <div class="hero"><h1>🎨 سيمات البرنامج والمظهر العام</h1><p>اختر سمة ناضرة ومتميزة لتجديد ألوان الواجهة والبطاقات بالكامل فوراً</p></div>
+  <div class="hero"><h1>🎨 سيمات البرنامج</h1><p>اختر السمة المفضلة لتغيير ألوان الواجهة بالكامل فوراً</p></div>
   <button class="back-btn" id="themesBackBtn">⬅ رجوع للرئيسية</button>
 
   <div class="themes-wrap">
     <div class="themes-intro">
       <div>
-        <h3>✨ مكتبة السيمات المتميزة</h3>
-        <p>تُطبَّق السمة المختارة فوراً على جميع شاشات الحاسبة والشقق والقوانين والأسئلة الشائعة</p>
+        <h3>✨ اختر سمة</h3>
+        <p>تُطبّق على جميع الصفحات فوراً</p>
       </div>
-      <span class="active-theme-pill" id="activeThemeBadge">السمة الحالية: ذهب الدلتا الملكي</span>
+      <span class="active-theme-pill" id="activeThemeBadge">السمة: ذهب الدلتا</span>
     </div>
 
     <div class="themes-grid" id="themesGrid"></div>
@@ -526,7 +527,7 @@ footer{background:var(--primary);color:#fff;text-align:center;padding:12px;font-
         </div>
         <div class="law-desc">بشأن تعديل بعض أحكام قانون الضريبة على العقارات المبنية رقم 196 لسنة 2008.</div>
       </div>
-      <a class="law-pdf-btn" href="https://tarekmansour.com/wp-content/uploads/2020/11/%D9%82%D8%A7%D9%86%D9%88%D9%86-23-%D9%84%D8%B3%D9%86%D8%A9-2020-%D8%A8%D8%B4%D8%A7%D9%86-%D8%AA%D8%B9%D8%AF%D9%8A%D9%84-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%B6%D8%B1%D9%8A%D8%A8%D8%A9_%D8%B9%D9%84%D9%89_%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%A8%D9%86%D9%8A%D8%A9-1.pdf" target="_blank" rel="noopener noreferrer">📄 فتح PDF</a>
+      <a class="law-pdf-btn" href="https://docs.google.com/viewerng/viewer?url=https://manshurat.org/sites/default/files/23_80.pdf" target="_blank" rel="noopener noreferrer">📄 فتح PDF</a>
     </div>
 
     <div class="law-card">
@@ -591,140 +592,140 @@ footer{background:var(--primary);color:#fff;text-align:center;padding:12px;font-
 const THEMES = [
   {
     id: 'delta-gold',
-    name: 'ذهب الدلتا الملكي',
-    desc: 'أخضر الدلتا العميق مع الذهبي الدافئ وورق الكتان الناعم.',
-    swatches: ['#0B3D2E', '#D4AF37', '#F5C85A', '#F8F4E8'],
+    name: 'ذهب الدلتا',
+    desc: 'أخضر زمردي داكن مع ذهب دافئ وورق كريمي',
+    swatches: ['#0B3D2E', '#D4AF37', '#F5C85A'],
     vars: {
-      '--bg-page':'#F2EDE0',
-      '--bg-surface':'#F8F4E8',
+      '--bg-page':'#EFEAD8',
+      '--bg-surface':'#FAF6EC',
       '--bg-card':'#FFFFFF',
-      '--bg-soft':'#FBF9F1',
+      '--bg-soft':'#F5F0E1',
       '--primary':'#0B3D2E',
       '--primary-dark':'#072A20',
       '--primary-grad-start':'#0B3D2E',
-      '--primary-grad-end':'#0E4A37',
+      '--primary-grad-end':'#135843',
       '--accent':'#D4AF37',
-      '--accent-bright':'#F5C85A',
-      '--accent-soft':'#F5E6A8',
-      '--text-main':'#1A2A22',
-      '--text-muted':'#555555',
-      '--border-soft':'#E5DFAF',
-      '--border-card':'#EFE9D0'
+      '--accent-bright':'#F7CE5B',
+      '--accent-soft':'#F7E7A9',
+      '--text-main':'#182820',
+      '--text-muted':'#4E5F56',
+      '--border-soft':'#E2D7A8',
+      '--border-card':'#ECE4C8'
     }
   },
   {
     id: 'nile-turquoise',
-    name: 'فجر النيل الفيروزي',
-    desc: 'إشراقة مائية ناعمة تجمع الفيروزي النقي والنعناع المشرق.',
-    swatches: ['#064E56', '#14B8A6', '#5EEAD4', '#EFFAF8'],
+    name: 'نسيم النيل',
+    desc: 'أزرق فيروزي صافي مع لمسات أكوا مشرقة',
+    swatches: ['#0A4B59', '#0EA5A4', '#7CE8E2'],
     vars: {
-      '--bg-page':'#E3F3F0',
-      '--bg-surface':'#F1FBF9',
+      '--bg-page':'#DFF2F4',
+      '--bg-surface':'#F2FAFB',
       '--bg-card':'#FFFFFF',
-      '--bg-soft':'#E7F7F4',
-      '--primary':'#064E56',
-      '--primary-dark':'#03343A',
-      '--primary-grad-start':'#064E56',
+      '--bg-soft':'#E6F5F7',
+      '--primary':'#0A4B59',
+      '--primary-dark':'#052E37',
+      '--primary-grad-start':'#0A4B59',
       '--primary-grad-end':'#0E7490',
-      '--accent':'#14B8A6',
+      '--accent':'#0D9488',
       '--accent-bright':'#99F6E4',
       '--accent-soft':'#CCFBF1',
-      '--text-main':'#0F2E33',
-      '--text-muted':'#3F6268',
-      '--border-soft':'#B9E6DF',
-      '--border-card':'#D6F1EC'
+      '--text-main':'#0D2A32',
+      '--text-muted':'#3D616B',
+      '--border-soft':'#B5E2E8',
+      '--border-card':'#D5EEF2'
     }
   },
   {
-    id: 'lotus-emerald',
-    name: 'روضة اللوتس الزمردي',
-    desc: 'حيوية ربيعية نضرة بالزمرد المشرق ولمسات الليمون الذهبي.',
-    swatches: ['#14532D', '#22C55E', '#BEF264', '#F3FBF5'],
+    id: 'royal-plum',
+    name: 'بنفسج ملكي',
+    desc: 'أرجواني عميق راقٍ مع ذهبي وردي ناعم',
+    swatches: ['#4A1942', '#A855F7', '#F5D0FE'],
     vars: {
-      '--bg-page':'#E6F4EA',
-      '--bg-surface':'#F4FBF6',
+      '--bg-page':'#F3E8F7',
+      '--bg-surface':'#FCF7FE',
       '--bg-card':'#FFFFFF',
-      '--bg-soft':'#EBF7EE',
-      '--primary':'#14532D',
-      '--primary-dark':'#0A331A',
-      '--primary-grad-start':'#14532D',
-      '--primary-grad-end':'#166534',
-      '--accent':'#16A34A',
-      '--accent-bright':'#D9F99D',
-      '--accent-soft':'#DCFCE7',
-      '--text-main':'#132A1C',
-      '--text-muted':'#43614E',
-      '--border-soft':'#BFE4CA',
-      '--border-card':'#D8F0DF'
+      '--bg-soft':'#F6ECFA',
+      '--primary':'#4A1942',
+      '--primary-dark':'#2E0D29',
+      '--primary-grad-start':'#4A1942',
+      '--primary-grad-end':'#702459',
+      '--accent':'#C084FC',
+      '--accent-bright':'#F5D0FE',
+      '--accent-soft':'#FAE8FF',
+      '--text-main':'#271124',
+      '--text-muted':'#5F3E5B',
+      '--border-soft':'#E2C3EC',
+      '--border-card':'#EFE0F5'
     }
   },
   {
-    id: 'amber-sunset',
-    name: 'سحر الغروب الكهرماني',
-    desc: 'دفء المساء الكهرماني مع المرجاني المشرق والبيج المشمشي.',
-    swatches: ['#7C2D12', '#EA580C', '#FDBA74', '#FFF7ED'],
+    id: 'terracotta-gold',
+    name: 'عنبر الصحراء',
+    desc: 'نحاسي دافئ متوازن مع عسلي خفيف وأوف وايت',
+    swatches: ['#6B271A', '#D97706', '#FDE68A'],
     vars: {
-      '--bg-page':'#FDECE0',
-      '--bg-surface':'#FFF8F2',
+      '--bg-page':'#F7EAE1',
+      '--bg-surface':'#FFF9F4',
       '--bg-card':'#FFFFFF',
-      '--bg-soft':'#FFF1E6',
-      '--primary':'#7C2D12',
-      '--primary-dark':'#521C09',
-      '--primary-grad-start':'#7C2D12',
+      '--bg-soft':'#FDF0E6',
+      '--primary':'#6B271A',
+      '--primary-dark':'#43160E',
+      '--primary-grad-start':'#6B271A',
       '--primary-grad-end':'#9A3412',
-      '--accent':'#EA580C',
-      '--accent-bright':'#FED7AA',
-      '--accent-soft':'#FFEDD5',
-      '--text-main':'#2B1810',
-      '--text-muted':'#6B4433',
-      '--border-soft':'#F7CBA8',
-      '--border-card':'#FCE0C8'
+      '--accent':'#D97706',
+      '--accent-bright':'#FDE68A',
+      '--accent-soft':'#FEF3C7',
+      '--text-main':'#2A1510',
+      '--text-muted':'#67443B',
+      '--border-soft':'#F0CBB4',
+      '--border-card':'#F8E1D2'
     }
   },
   {
-    id: 'sapphire-night',
-    name: 'ليل الدلتا الياقوتي',
-    desc: 'فخامة الياقوت الأزرق العميق مع بريق الذهب السماوي.',
-    swatches: ['#1E3A8A', '#3B82F6', '#93C5FD', '#EFF6FF'],
+    id: 'cobalt-sky',
+    name: 'ياقوت بحري',
+    desc: 'أزرق كحلي أنيق مع سماوي مشرق وهادئ',
+    swatches: ['#17376E', '#2563EB', '#BAE6FD'],
     vars: {
-      '--bg-page':'#E4EEFC',
-      '--bg-surface':'#F2F6FE',
+      '--bg-page':'#E2ECFA',
+      '--bg-surface':'#F4F8FE',
       '--bg-card':'#FFFFFF',
-      '--bg-soft':'#E9F0FD',
-      '--primary':'#1E3A8A',
-      '--primary-dark':'#11235A',
-      '--primary-grad-start':'#1E3A8A',
-      '--primary-grad-end':'#1D4ED8',
-      '--accent':'#2563EB',
-      '--accent-bright':'#BFDBFE',
-      '--accent-soft':'#DBEAFE',
-      '--text-main':'#132247',
-      '--text-muted':'#455A8A',
-      '--border-soft':'#C3D7F7',
-      '--border-card':'#DCE8FC'
+      '--bg-soft':'#E9F1FC',
+      '--primary':'#17376E',
+      '--primary-dark':'#0D2145',
+      '--primary-grad-start':'#17376E',
+      '--primary-grad-end':'#1E40AF',
+      '--accent':'#3B82F6',
+      '--accent-bright':'#BAE6FD',
+      '--accent-soft':'#E0F2FE',
+      '--text-main':'#11203D',
+      '--text-muted':'#425882',
+      '--border-soft':'#BDD3F5',
+      '--border-card':'#DCE8FA'
     }
   },
   {
-    id: 'rose-dew',
-    name: 'ندى الصباح الوردى',
-    desc: 'رقة التوت والورد الهادئ مع توازن أنيق ومريح للعين.',
-    swatches: ['#6B1D45', '#DB2777', '#F9A8D4', '#FDF4F8'],
+    id: 'olive-sage',
+    name: 'زيتوني هادئ',
+    desc: 'أخضر زيتوني مريح للعين مع لمسات ذهبية رقيقة',
+    swatches: ['#364A25', '#84A93C', '#ECFCCB'],
     vars: {
-      '--bg-page':'#F9E6EF',
-      '--bg-surface':'#FEF6FA',
+      '--bg-page':'#ECF0E2',
+      '--bg-surface':'#F8FAF3',
       '--bg-card':'#FFFFFF',
-      '--bg-soft':'#FCEBF3',
-      '--primary':'#6B1D45',
-      '--primary-dark':'#45102B',
-      '--primary-grad-start':'#6B1D45',
-      '--primary-grad-end':'#831843',
-      '--accent':'#DB2777',
-      '--accent-bright':'#FBCFE8',
-      '--accent-soft':'#FCE7F3',
-      '--text-main':'#2E1220',
-      '--text-muted':'#6E3E55',
-      '--border-soft':'#F3C2DA',
-      '--border-card':'#F9DCEB'
+      '--bg-soft':'#F0F4E6',
+      '--primary':'#364A25',
+      '--primary-dark':'#202D15',
+      '--primary-grad-start':'#364A25',
+      '--primary-grad-end':'#4D6B32',
+      '--accent':'#84A93C',
+      '--accent-bright':'#ECFCCB',
+      '--accent-soft':'#F7FEE7',
+      '--text-main':'#1E2915',
+      '--text-muted':'#4F5E42',
+      '--border-soft':'#CEDBB8',
+      '--border-card':'#E2EAD3'
     }
   }
 ];
@@ -739,7 +740,7 @@ function applyTheme(themeId){
     root.style.setProperty(prop, theme.vars[prop]);
   });
   const badge = document.getElementById('activeThemeBadge');
-  if(badge) badge.innerText = 'السمة الحالية: ' + theme.name;
+  if(badge) badge.innerText = 'السمة: ' + theme.name;
   renderThemesGrid();
 }
 
@@ -748,26 +749,24 @@ function renderThemesGrid(){
   if(!grid) return;
   grid.innerHTML = THEMES.map(theme => {
     const isSelected = theme.id === currentThemeId;
-    const dotsHtml = theme.swatches.map(c => `<span class="theme-dot" style="background:${c}"></span>`).join('');
+    const dotsHtml = theme.swatches.map(c => `<span class="theme-mini-dot" style="background:${c}"></span>`).join('');
     return `
-      <div class="theme-card ${isSelected ? 'selected' : ''}" data-theme-id="${theme.id}">
-        <div class="theme-preview" style="background:linear-gradient(135deg,${theme.vars['--primary-grad-start']},${theme.vars['--primary-grad-end']})">
-          <div class="theme-preview-top">
-            <div class="theme-dots">${dotsHtml}</div>
-            <span class="theme-badge-state">${isSelected ? '✓ مفعّلة' : 'معاينة'}</span>
+      <div class="theme-row-card ${isSelected ? 'selected' : ''}" data-theme-id="${theme.id}">
+        <div class="theme-row-left">
+          <div class="theme-mini-swatch" style="background:linear-gradient(135deg,${theme.vars['--primary-grad-start']},${theme.vars['--primary-grad-end']})">
+            ${dotsHtml}
           </div>
-          <div class="theme-preview-bar" style="background:${theme.vars['--accent-bright']}"></div>
+          <div class="theme-row-meta">
+            <div class="theme-row-title">${theme.name}</div>
+            <div class="theme-row-desc">${theme.desc}</div>
+          </div>
         </div>
-        <div>
-          <div class="theme-title">${theme.name}</div>
-          <div class="theme-desc">${theme.desc}</div>
-        </div>
-        <button type="button" class="theme-apply-btn">${isSelected ? 'السمة النشطة حالياً' : 'تطبيق السمة'}</button>
+        <button type="button" class="theme-row-btn">${isSelected ? '✓ مفعّلة' : 'تطبيق'}</button>
       </div>
     `;
   }).join('');
 
-  grid.querySelectorAll('.theme-card').forEach(card => {
+  grid.querySelectorAll('.theme-row-card').forEach(card => {
     card.addEventListener('click', function(){
       applyTheme(this.getAttribute('data-theme-id'));
     });
@@ -986,7 +985,7 @@ const FAQ_DATA = [
       },
       {
         q: "٣٨ - أمتلك عمارة بالسادس من أكتوبر غير مشغولة عبارة عن خرسانات وطوب أحمر وليس بها كهرباء فهل يتم تقديم إقرار لها؟",
-        a: "لا يتم تقديم الإقرار عن هذه العمارة الكائنة بمحافظة السادس من أكتوبر لكونها تحت التشطيب وغير مشغولة."
+        a: "لا يتم تقديم إقرار عن هذه العمارة الكائنة بمحافظة السادس من أكتوبر لكونها تحت التشطيب وغير مشغولة."
       },
       {
         q: "٣٩ - أملك شقة تابعة للتعاونيات ولم يتم سداد الأقساط عنها بالكامل حتى الآن هل يتم تقديم إقرار ضريبي لها؟",
