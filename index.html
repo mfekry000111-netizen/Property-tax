@@ -59,7 +59,7 @@ tbody tr.hl2 td{background:#FEF3C7;color:#B45309;font-weight:900}
 .result .actions .pdf{background:#D4AF37;color:#0B3D2E;border:none}
 .result .actions .print{background:transparent;color:#F5E6A8}
 
-/* تنسيق صفحة احسب شقتك السكنية المستقلة */
+/* تنسيق صفحة احسب ضريبة شقتك السكنية المستقلة */
 .apt-page-wrap{padding:6px 16px 16px}
 .apt-card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 10px 24px rgba(11,61,46,.08);border:1.5px solid #D4AF37}
 .apt-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #EFE9D0}
@@ -93,6 +93,18 @@ tbody tr.hl2 td{background:#FEF3C7;color:#B45309;font-weight:900}
 .apt-total-result .actions{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap}
 .apt-total-result .actions button{padding:9px 18px;border-radius:10px;font-weight:900;cursor:pointer;border:1px solid #D4AF37}
 .apt-total-result .actions .print{background:#D4AF37;color:#0B3D2E;border:none}
+
+/* تنسيق صفحة القوانين */
+.laws-wrap{padding:6px 16px 16px}
+.law-card{background:#fff;border-radius:14px;padding:14px 16px;border:1.5px solid #E5DFAF;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 6px 16px rgba(0,0,0,.04)}
+.law-card.featured-law{border:2px solid #D4AF37;background:#FFFDF5}
+.law-info{flex:1;min-width:240px}
+.law-title{font-size:15px;font-weight:900;color:#0B3D2E;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.law-tag{background:#0B3D2E;color:#F5C85A;font-size:11px;font-weight:800;padding:2px 9px;border-radius:12px}
+.law-tag.gold{background:#D4AF37;color:#0B3D2E}
+.law-desc{font-size:12.5px;color:#555;margin-top:4px;font-weight:700}
+.law-pdf-btn{background:#0B3D2E;color:#F5E6A8;text-decoration:none;padding:9px 15px;border-radius:10px;font-size:13px;font-weight:900;border:1px solid #D4AF37;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.law-pdf-btn:hover{background:#0E4A37}
 
 /* تنسيق تقرير PDF في الصفحة الرئيسية عند الضغط على تحميل التقرير PDF */
 .pdf-report-header{display:none}
@@ -130,7 +142,7 @@ footer{background:#0B3D2E;color:#fff;text-align:center;padding:12px;font-size:12
 @media print{
   body{background:#fff}
   .page{box-shadow:none;border:none;margin:0;max-width:100%;border-radius:0}
-  .topbar,.hero,.faq-card,footer,.result .actions,.btns,.back-btn,.apt-page-wrap,.apt-total-result .actions{display:none !important}
+  .topbar,.hero,.faq-card,.laws-wrap,footer,.result .actions,.btns,.back-btn,.apt-page-wrap,.apt-total-result .actions{display:none !important}
   body:not(.pdf-report-mode) #buildingCard,
   body:not(.pdf-report-mode) #landCard,
   body:not(.pdf-report-mode) #summaryCard{display:none !important}
@@ -196,7 +208,7 @@ footer{background:#0B3D2E;color:#fff;text-align:center;padding:12px;font-size:12
     print-color-adjust:exact;
   }
 
-  /* طباعة صفحة احسب شقتك السكنية المستقلة */
+  /* طباعة صفحة احسب ضريبة شقتك السكنية المستقلة */
   body.apt-print-mode .apt-page-wrap{display:block !important;padding:12px}
   body.apt-print-mode .apt-grid{grid-template-columns:1fr}
   body.apt-print-mode .apt-grid > div:first-child{display:none !important}
@@ -215,13 +227,15 @@ footer{background:#0B3D2E;color:#fff;text-align:center;padding:12px;font-size:12
 <div class="links">
   <a id="homeLink" class="active-nav">الرئيسية</a>
   <span>|</span>
-  <a id="aptLink">احسب شقتك السكنية</a>
+  <a id="aptLink">احسب ضريبة شقتك السكنية</a>
+  <span>|</span>
+  <a id="lawsLink">القوانين</a>
   <span>|</span>
   <a href="https://services.rta.gov.eg/login" target="_blank">📄 الإقرار الضريبي</a>
   <span>|</span>
   <a id="faqLink">الأسئلة الشائعة</a>
   <span>|</span>
-  <a href="https://www.rta.gov.eg" target="_blank">تواصل معنا</a>
+  <a href="https://www.rta.gov.eg/contact-us" target="_blank">تواصل معنا</a>
 </div>
 </div>
 
@@ -240,33 +254,33 @@ footer{background:#0B3D2E;color:#fff;text-align:center;padding:12px;font-size:12
 
 <div class="grid2">
 <div class="card"><h3>🏢 بيانات العقار</h3>
-<div class="field"><label><span>اسم العقار</span><span>مثال: عقار 45</span></label><input id="propertyName" value="عقار 45" /></div>
+<div class="field"><label><span>اسم العقار</span><span>مثال: عقار 45</span></label><input id="propertyName" /></div>
 <div class="field"><label><span>اسم الممول / الجهة المالكة</span></label><input id="ownerName" value="شركة الدلتا للسكر" /></div>
 <div class="field"><label><span>بيان / عنوان العقار</span></label><input id="propertyDesc" value="محافظة كفر الشيخ مركز الحامول منطقة الزاوية عقار 45" /></div>
-<div class="row-inputs"><div class="field"><label><span>سنة التقييم</span></label><input type="number" id="evalYear" placeholder="2021" /></div><div class="field"><label><span>سنة الإنشاء</span></label><input type="number" id="buildYear" placeholder="1981" /></div></div>
-<div class="field"><label><span>العمر الزمني (سنة)</span><span id="ageShow">-</span></label><input type="number" id="buildingAge" placeholder="تلقائي أو يدوي" /></div>
+<div class="row-inputs"><div class="field"><label><span>سنة التقييم</span></label><input type="number" id="evalYear" /></div><div class="field"><label><span>سنة الإنشاء</span></label><input type="number" id="buildYear" /></div></div>
+<div class="field"><label><span>العمر الزمني (سنة)</span><span id="ageShow">-</span></label><input type="number" id="buildingAge" /></div>
 <div class="small-note">العمر بيتحسب تلقائي من سنة التقييم - سنة الإنشاء</div></div>
 <div class="card"><h3>💰 بيانات التقييم</h3>
-<div class="field"><label><span>المساحة (م²)</span></label><input type="number" id="area" placeholder="500" /></div>
-<div class="field"><label><span>سعر متر الإنشاء (جنيه/م²)</span></label><input type="number" id="buildingPrice" placeholder="2500" /></div>
-<div class="field"><label><span>سعر متر الأرض (جنيه/م²)</span></label><input type="number" id="landPrice" placeholder="1200" /></div>
+<div class="field"><label><span>المساحة (م²)</span></label><input type="number" id="area" /></div>
+<div class="field"><label><span>سعر متر الإنشاء (جنيه/م²)</span></label><input type="number" id="buildingPrice" /></div>
+<div class="field"><label><span>سعر متر الأرض (جنيه/م²)</span></label><input type="number" id="landPrice" /></div>
 <label style="font-weight:800;font-size:13px">نوع العقار:</label>
-<div class="seg"><button id="typeCommercial" class="active">🏪 تجاري</button><button id="typeResidential">🏠 سكني</button><button id="typeAdditional">عقارات إضافية</button></div>
+<div class="seg"><button id="typeCommercial" class="active">🏪 غير سكني</button><button id="typeResidential">🏠 سكني</button><button id="typeAdditional">عقارات إضافية</button></div>
 <label style="font-weight:800;font-size:13px">الإعفاء القانوني:</label>
 <div class="seg"><button id="exemptNo" class="active">لا (0 ج)</button><button id="exemptYes">نعم (تطبيق الإعفاء)</button></div>
 <div class="btns"><button class="btn-calc" id="calcBtn">🧮 احسب الضريبة</button><button class="btn-reset" id="resetBtn">إعادة تعيين</button></div>
 <div class="small-note">التشريح مش هيظهر إلا بعد ما تدوس احسب الضريبة</div></div>
 </div>
 
-<div class="card table-card card-building hidden" id="buildingCard"><h3>🏢 ٢. تشريح حساب ضريبة المبنى</h3><div class="card-sub">إهلاك 1.4% سنوياً • رأسمالية × 5% • صيانة 32% تجاري / 30% سكني • ضريبة 10%</div><table><thead><tr><th>البند</th><th>التفاصيل / المعادلة</th><th>القيمة (جنيه)</th></tr></thead><tbody id="buildingRows"></tbody></table></div>
+<div class="card table-card card-building hidden" id="buildingCard"><h3>🏢 ٢. تشريح حساب ضريبة المبنى</h3><div class="card-sub">إهلاك 1.4% سنوياً • رأسمالية × 5% • صيانة 32% غير سكني / 30% سكني • ضريبة 10%</div><table><thead><tr><th>البند</th><th>التفاصيل / المعادلة</th><th>القيمة (جنيه)</th></tr></thead><tbody id="buildingRows"></tbody></table></div>
 <div class="card table-card card-land hidden" id="landCard"><h3>🌾 ٣. تشريح حساب ضريبة الأرض المستغلة</h3><div class="card-sub">بدون إهلاك • صلاحية 100% (1) • رأسمالية × 5% • صيانة 32% / 30% • ضريبة 10%</div><table><thead><tr><th>البند</th><th>التفاصيل / المعادلة</th><th>القيمة (جنيه)</th></tr></thead><tbody id="landRows"></tbody></table></div>
 <div class="card table-card hidden" id="summaryCard"><h3>📊 ٤. التجميع النهائي والضريبة المستحقة</h3><div class="card-sub">المبنى + الأرض • خصم إقرار 10% • القسط نصف السنوي</div><table><thead><tr><th>البند</th><th>التفاصيل</th><th>القيمة</th></tr></thead><tbody id="summaryRows"></tbody></table></div>
 <div class="result hidden" id="resultBox"><h2>📋 الضريبة المستحقة الإجمالية</h2><div class="big" id="bigTotal">0.00 ج</div><p id="bigSub">ادخل البيانات وهيحسب تلقائي</p><div class="actions"><button class="pdf" id="pdfDownloadBtn">⬇ تحميل التقرير (PDF)</button><button class="print" onclick="window.print()">🖨️ طباعة</button></div></div>
 </div>
 
-<!-- صفحة احسب شقتك السكنية المستقلة -->
+<!-- صفحة احسب ضريبة شقتك السكنية المستقلة -->
 <div id="aptView" class="hidden">
-  <div class="hero"><h1>🏠 احسب شقتك السكنية</h1><p>حساب الضريبة السنوية المستحقة عن طريق القيمة السوقية للوحدة • ضريبة 10%</p></div>
+  <div class="hero"><h1>🏠 احسب ضريبة شقتك السكنية</h1><p>حساب الضريبة السنوية المستحقة عن طريق القيمة السوقية للوحدة • ضريبة 10%</p></div>
   <button class="back-btn" id="aptBackBtn">⬅ رجوع للرئيسية</button>
 
   <div class="apt-page-wrap">
@@ -280,7 +294,7 @@ footer{background:#0B3D2E;color:#fff;text-align:center;padding:12px;font-size:12
         <div>
           <div class="field">
             <label><span>أدخل القيمة السوقية للوحدة (جنيه)</span><span>مثال: 2000000</span></label>
-            <input type="number" id="mktMarketValue" placeholder="أدخل القيمة السوقية بالجنيه..." min="0" step="any" />
+            <input type="number" id="mktMarketValue" min="0" step="any" />
           </div>
 
           <label style="font-weight:800;font-size:13px;display:block;margin-top:6px">اختر نوع الوحدة قبل الاحتساب:</label>
@@ -292,7 +306,7 @@ footer{background:#0B3D2E;color:#fff;text-align:center;padding:12px;font-size:12
           </div>
 
           <div class="btns" style="margin-top:12px">
-            <button type="button" class="btn-calc" id="mktCalcBtn">🏠 احسب شقتك السكنية</button>
+            <button type="button" class="btn-calc" id="mktCalcBtn">🏠 احسب ضريبة شقتك السكنية</button>
             <button type="button" class="btn-reset" id="mktResetBtn">تفريغ</button>
           </div>
         </div>
@@ -316,16 +330,16 @@ footer{background:#0B3D2E;color:#fff;text-align:center;padding:12px;font-size:12
               <strong id="mktRentVal">0.00 ج</strong>
             </div>
             <div class="apt-metric-tile">
+              <span>الصيانة المستبعدة</span>
+              <strong id="mktMaintVal">(0.00 ج)</strong>
+            </div>
+            <div class="apt-metric-tile">
               <span>صافي القيمة الإيجارية</span>
               <strong id="mktNetVal">0.00 ج</strong>
             </div>
             <div class="apt-metric-tile">
-              <span>الصيانة المستبعدة</span>
-              <strong id="mktMaintVal">0.00 ج</strong>
-            </div>
-            <div class="apt-metric-tile">
               <span>الإعفاء المقرر</span>
-              <strong id="mktExemptVal">100,000.00 ج</strong>
+              <strong id="mktExemptVal">(100,000.00 ج)</strong>
             </div>
             <div class="apt-metric-tile">
               <span>الوعاء الخاضع للضريبة</span>
@@ -347,6 +361,69 @@ footer{background:#0B3D2E;color:#fff;text-align:center;padding:12px;font-size:12
   </div>
 </div>
 
+<!-- صفحة القوانين الخاصة بالضريبة العقارية -->
+<div id="lawsView" class="hidden">
+  <div class="hero"><h1>⚖️ قوانين الضريبة على العقارات المبنية</h1><p>اضغط على أي قانون لفتح ملف PDF الكامل والاطلاع على جميع مواده</p></div>
+  <button class="back-btn" id="lawsBackBtn">⬅ رجوع للرئيسية</button>
+
+  <div class="laws-wrap">
+    <div class="law-card featured-law">
+      <div class="law-info">
+        <div class="law-title">
+          <span>قانون رقم 3 لسنة 2026</span>
+          <span class="law-tag gold">الأهم • تعديلات 2026</span>
+        </div>
+        <div class="law-desc">بتعديل بعض أحكام قانون الضريبة على العقارات المبنية الصادر بالقانون رقم 196 لسنة 2008.</div>
+      </div>
+      <a class="law-pdf-btn" href="https://docs.google.com/viewerng/viewer?url=https://draminlotfyoffice.com/uploads/%D9%82%D8%A7%D9%86%D9%88%D9%86_3_%D9%84%D8%B3%D9%86%D8%A9_2026_%D8%AA%D8%B9%D8%AF%D9%8A%D9%84_%D9%82%D8%A7%D9%86%D9%88%D9%86_%D8%A7%D9%84%D8%B6%D8%B1%D9%8A%D8%A8%D8%A9_%D8%B9%D9%84%D9%89_%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%A8%D9%86%D9%8A%D8%A9.pdf" target="_blank" rel="noopener noreferrer">📄 فتح PDF</a>
+    </div>
+
+    <div class="law-card">
+      <div class="law-info">
+        <div class="law-title">
+          <span>قانون رقم 196 لسنة 2008</span>
+          <span class="law-tag">القانون الأساسي</span>
+        </div>
+        <div class="law-desc">بإصدار قانون الضريبة على العقارات المبنية وتنظيم أحكام الحصر والتقدير والربط والتحصيل والطعون والإعفاءات.</div>
+      </div>
+      <a class="law-pdf-btn" href="https://www.eta.gov.eg/sites/default/files/2024-10/law-196-2008.pdf" target="_blank" rel="noopener noreferrer">📄 فتح PDF</a>
+    </div>
+
+    <div class="law-card">
+      <div class="law-info">
+        <div class="law-title">
+          <span>قانون رقم 23 لسنة 2020</span>
+          <span class="law-tag">تعديل</span>
+        </div>
+        <div class="law-desc">بشأن تعديل بعض أحكام قانون الضريبة على العقارات المبنية رقم 196 لسنة 2008.</div>
+      </div>
+      <a class="law-pdf-btn" href="https://tarekmansour.com/wp-content/uploads/2020/11/%D9%82%D8%A7%D9%86%D9%88%D9%86-23-%D9%84%D8%B3%D9%86%D8%A9-2020-%D8%A8%D8%B4%D8%A7%D9%86-%D8%AA%D8%B9%D8%AF%D9%8A%D9%84-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%A8%D9%86%D9%8A%D8%A9-1.pdf" target="_blank" rel="noopener noreferrer">📄 فتح PDF</a>
+    </div>
+
+    <div class="law-card">
+      <div class="law-info">
+        <div class="law-title">
+          <span>قانون رقم 1 لسنة 2010</span>
+          <span class="law-tag">تعديل</span>
+        </div>
+        <div class="law-desc">بتعديل بعض أحكام قانون الضريبة على العقارات المبنية الصادر بالقانون رقم 196 لسنة 2008.</div>
+      </div>
+      <a class="law-pdf-btn" href="https://www.rta.gov.eg/sites/default/files/2022-03/%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%B1%D9%82%D9%85%201%20%D9%84%D8%B3%D9%86%D9%872010.pdf" target="_blank" rel="noopener noreferrer">📄 فتح PDF</a>
+    </div>
+
+    <div class="law-card">
+      <div class="law-info">
+        <div class="law-title">
+          <span>قانون رقم 56 لسنة 1954</span>
+          <span class="law-tag">القانون السابق</span>
+        </div>
+        <div class="law-desc">القانون السابق في شأن الضريبة على العقارات المبنية.</div>
+      </div>
+      <a class="law-pdf-btn" href="https://docs.google.com/viewerng/viewer?url=https://manshurat.org/sites/default/files/68-13.pdf" target="_blank" rel="noopener noreferrer">📄 فتح PDF</a>
+    </div>
+  </div>
+</div>
+
 <div id="faqView" class="hidden">
 <div class="hero"><h1>❓ الأسئلة الشائعة - الضريبة على العقارات المبنية</h1><p>من كتيب مصلحة الضرائب العقارية - وزارة المالية (الأسئلة من ١ إلى ٧٢)</p></div>
 <button class="back-btn" id="backBtn">⬅ رجوع للحاسبة</button>
@@ -358,7 +435,7 @@ footer{background:#0B3D2E;color:#fff;text-align:center;padding:12px;font-size:12
 <div class="faq-toolbar">
   <div class="faq-search-box">
     <span class="faq-search-icon">🔍</span>
-    <input type="text" id="faqSearchInput" placeholder="ابحث في الأسئلة والإجابات (مثال: 24000، مستأجر، طعن، غرامة، جراج، 35)..." autocomplete="off" />
+    <input type="text" id="faqSearchInput" autocomplete="off" />
     <button type="button" class="faq-clear-btn hidden" id="faqClearBtn">مسح</button>
   </div>
 </div>
@@ -606,7 +683,7 @@ const FAQ_DATA = [
       },
       {
         q: "٤١ - شخص يملك وحدة بمساكن شيراتون بعقد تمليك من شركة مصر الجديدة للإسكان والتعمير هل ملزم بتقديم إقرار باسمه أو أن الشركة المالكة هي الملزمة بتقديم الإقرار؟",
-        a: "يلتزم بتقديم إقرار عن الوحدة بصفته مالكاً لها بموجب عقد التمليك."
+        a: "يلتزم بتقديم إقرار عن الوحدة طالما أنه مالكها بعقد تمليك من الشركة البائعة."
       },
       {
         q: "٤٢ - عقار يملكه ورثة قام أحد الورثة بشراء وحدة بموجب عقد موقع من باقي الورثة وسدد ثمنه وأصبحت الوحدة ملكه هل ملزم بتقديم إقرار منفصل باسمه أم يدخل ضمن إقرار العقار بمعنى آخر موقف العقار الذي به جزء مؤجر للغير وبعض الوحدات تمليك للغير؟",
@@ -878,7 +955,7 @@ function renderFaq(query=''){
     : `عرض ${totalQuestions} سؤالاً من أصل ${totalQuestions}`;
 }
 
-/* منطق صفحة (احسب شقتك السكنية) المستقلة بالقيمة السوقية */
+/* منطق صفحة (احسب ضريبة شقتك السكنية) المستقلة بالقيمة السوقية */
 let mktUnitType = 'primary_res';
 const MKT_UNIT_META = {
   primary_res: { label: 'سكن رئيسي (وحدة أولى)', maintRate: 0.30, exempt: 100000 },
@@ -912,9 +989,9 @@ function calculateMarketUnit(){
   document.getElementById('mktTopTax').innerText = fmtMoney(annualTax);
   document.getElementById('mktCapVal').innerText = fmtMoney(capitalVal);
   document.getElementById('mktRentVal').innerText = fmtMoney(annualRental);
+  document.getElementById('mktMaintVal').innerText = '(' + fmtMoney(maintenanceVal) + ')';
   document.getElementById('mktNetVal').innerText = fmtMoney(netRental);
-  document.getElementById('mktMaintVal').innerText = fmtMoney(maintenanceVal);
-  document.getElementById('mktExemptVal').innerText = fmtMoney(meta.exempt);
+  document.getElementById('mktExemptVal').innerText = '(' + fmtMoney(meta.exempt) + ')';
   document.getElementById('mktBaseVal').innerText = fmtMoney(taxBase);
 
   document.getElementById('aptBigTotal').innerText = fmtMoney(annualTax);
@@ -946,7 +1023,7 @@ function fmtMoney(v){if(!isFinite(v))v=0;return v.toLocaleString('en-US',{minimu
 function fmtPct(v){if(!isFinite(v))v=0;return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
 
 function setActiveNav(targetId){
-  ['homeLink','aptLink','faqLink'].forEach(function(id){
+  ['homeLink','aptLink','lawsLink','faqLink'].forEach(function(id){
     const el = document.getElementById(id);
     if(el) el.classList.toggle('active-nav', id === targetId);
   });
@@ -955,6 +1032,7 @@ function setActiveNav(targetId){
 function showMain(){
   document.getElementById('mainView').classList.remove('hidden');
   document.getElementById('aptView').classList.add('hidden');
+  document.getElementById('lawsView').classList.add('hidden');
   document.getElementById('faqView').classList.add('hidden');
   setActiveNav('homeLink');
   window.scrollTo({top:0,behavior:'smooth'});
@@ -963,15 +1041,26 @@ function showMain(){
 function showApt(){
   document.getElementById('mainView').classList.add('hidden');
   document.getElementById('aptView').classList.remove('hidden');
+  document.getElementById('lawsView').classList.add('hidden');
   document.getElementById('faqView').classList.add('hidden');
   setActiveNav('aptLink');
   calculateMarketUnit();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
+function showLaws(){
+  document.getElementById('mainView').classList.add('hidden');
+  document.getElementById('aptView').classList.add('hidden');
+  document.getElementById('lawsView').classList.remove('hidden');
+  document.getElementById('faqView').classList.add('hidden');
+  setActiveNav('lawsLink');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
 function showFaq(){
   document.getElementById('mainView').classList.add('hidden');
   document.getElementById('aptView').classList.add('hidden');
+  document.getElementById('lawsView').classList.add('hidden');
   document.getElementById('faqView').classList.remove('hidden');
   setActiveNav('faqLink');
   window.scrollTo({top:0,behavior:'smooth'});
@@ -984,7 +1073,7 @@ function handleManualAge(){manualAgeOverride=true;const a=document.getElementByI
 function getExemptionAmount(){if(!applyExemption)return 0;if(propertyType==='commercial')return 1200;if(propertyType==='residential')return 100000;return 0;}
 function getMaintenanceRate(){return propertyType==='commercial'?0.32:0.30;}
 function getPropertyTypeLabel(){
-  if(propertyType==='commercial') return '🏪 تجاري';
+  if(propertyType==='commercial') return '🏪 غير سكني';
   if(propertyType==='residential') return '🏠 سكني';
   return 'عقارات إضافية';
 }
@@ -1041,18 +1130,20 @@ const maintRate=getMaintenanceRate();const maintPctText=(maintRate*100).toFixed(
 const bReplacementCost=area*bPrice;const bDepreciationPct=Math.min(100,age*1.4);const bValidityPct=Math.max(0,100-bDepreciationPct);const bCapitalValue=bReplacementCost*(bValidityPct/100);const bAnnualRental=bCapitalValue*0.05;const bMaintenance=bAnnualRental*maintRate;const bNetRental=Math.max(0,bAnnualRental-bMaintenance);const bTaxBase=Math.max(0,bNetRental-exemptionLimit);const bAnnualTax=bTaxBase*0.10;
 const lReplacementCost=area*lPrice;const lCapitalValue=lReplacementCost*1;const lAnnualRental=lCapitalValue*0.05;const lMaintenance=lAnnualRental*maintRate;const lNetRental=Math.max(0,lAnnualRental-lMaintenance);const lAnnualTax=lNetRental*0.10;
 const totalGrossTax=bAnnualTax+lAnnualTax;const declarationDiscount=totalGrossTax*0.10;const netPayableTax=Math.max(0,totalGrossTax-declarationDiscount);const semiAnnualInstallment=netPayableTax/2;
-document.getElementById('buildingRows').innerHTML='<tr><td>إجمالي التكلفة الاستبدالية للمبنى</td><td>المساحة × سعر متر الإنشاء ('+area+' × '+bPrice+')</td><td class="num">'+fmtMoney(bReplacementCost)+'</td></tr>'+'<tr><td>مجمع الإهلاك السنوي المحسوب</td><td>العمر ('+age+' سنة) × 1.4%</td><td class="num">'+fmtPct(bDepreciationPct)+'</td></tr>'+'<tr><td>نسبة الصلاحية المتبقية للمبنى</td><td>100% − مجمع الإهلاك</td><td class="num">'+fmtPct(bValidityPct)+'</td></tr>'+'<tr><td>القيمة الرأسمالية الحالية للمبنى</td><td>التكلفة الاستبدالية × نسبة الصلاحية</td><td class="num">'+fmtMoney(bCapitalValue)+'</td></tr>'+'<tr><td>القيمة الإيجارية السنوية الإجمالية (5%)</td><td>القيمة الرأسمالية × 5%</td><td class="num">'+fmtMoney(bAnnualRental)+'</td></tr>'+'<tr><td>مصاريف الصيانة المخصومة ('+maintPctText+')</td><td>القيمة الإيجارية × '+maintPctText+'</td><td class="num">- '+fmtMoney(bMaintenance)+'</td></tr>'+'<tr><td>صافي القيمة الإيجارية السنوية للمبنى</td><td>القيمة الإيجارية − مصاريف الصيانة</td><td class="num">'+fmtMoney(bNetRental)+'</td></tr>'+'<tr><td>حد الإعفاء القانوني المقرر</td><td>'+(applyExemption?'مُفعّل حسب نوع العقار':'غير مُفعّل (لا)')+'</td><td class="num">'+fmtMoney(exemptionLimit)+'</td></tr>'+'<tr><td>الوعاء الضريبي السنوي الخاضع للضريبة</td><td>صافي القيمة الإيجارية − حد الإعفاء</td><td class="num">'+fmtMoney(bTaxBase)+'</td></tr>'+'<tr class="hl"><td>الضريبة السنوية المستحقة للمبنى (10%)</td><td>الوعاء الضريبي × 10%</td><td class="num">'+fmtMoney(bAnnualTax)+'</td></tr>';
-document.getElementById('landRows').innerHTML='<tr><td>إجمالي التكلفة الاستبدالية للأرض المستغلة</td><td>المساحة × سعر متر الأرض ('+area+' × '+lPrice+')</td><td class="num">'+fmtMoney(lReplacementCost)+'</td></tr>'+'<tr><td>مجمع الإهلاك ونسبة الصلاحية للأرض</td><td>لا يوجد إهلاك للأرض (نسبة الصلاحية = 1 صحيح)</td><td class="num">100.00% (1)</td></tr>'+'<tr><td>القيمة الرأسمالية للأرض المستغلة</td><td>التكلفة الاستبدالية × 1</td><td class="num">'+fmtMoney(lCapitalValue)+'</td></tr>'+'<tr><td>القيمة الإيجارية السنوية للأرض (5%)</td><td>القيمة الرأسمالية × 5%</td><td class="num">'+fmtMoney(lAnnualRental)+'</td></tr>'+'<tr><td>مصاريف الصيانة المخصومة ('+maintPctText+')</td><td>القيمة الإيجارية × '+maintPctText+'</td><td class="num">- '+fmtMoney(lMaintenance)+'</td></tr>'+'<tr><td>صافي القيمة الإيجارية للأرض المستغلة</td><td>القيمة الإيجارية − مصاريف الصيانة</td><td class="num">'+fmtMoney(lNetRental)+'</td></tr>'+'<tr class="hl2"><td>الضريبة السنوية المستحقة للأرض المستغلة (10%)</td><td>صافي القيمة الإيجارية للأرض × 10%</td><td class="num">'+fmtMoney(lAnnualTax)+'</td></tr>';
-document.getElementById('summaryRows').innerHTML='<tr><td>الضريبة المستحقة الإجمالية للأرض والمبنى</td><td>ضريبة المبنى + ضريبة الأرض</td><td class="num">'+fmtMoney(totalGrossTax)+'</td></tr>'+'<tr><td>خصم تقديم الإقرار في الموعد (10%)</td><td>حافز الالتزام القانوني 10%</td><td class="num">- '+fmtMoney(declarationDiscount)+'</td></tr>'+'<tr><td>صافي الضريبة العقارية السنوية واجبة السداد</td><td>بعد خصم تقديم الإقرار</td><td class="num">'+fmtMoney(netPayableTax)+'</td></tr>'+'<tr><td>قيمة القسط نصف السنوي (الأول / الثاني)</td><td>صافي الضريبة السنوية ÷ 2</td><td class="num">'+fmtMoney(semiAnnualInstallment)+'</td></tr>';
+document.getElementById('buildingRows').innerHTML='<tr><td>إجمالي التكلفة الاستبدالية للمبنى</td><td>المساحة × سعر متر الإنشاء ('+area+' × '+bPrice+')</td><td class="num">'+fmtMoney(bReplacementCost)+'</td></tr>'+'<tr><td>مجمع الإهلاك السنوي المحسوب</td><td>العمر ('+age+' سنة) × 1.4%</td><td class="num">'+fmtPct(bDepreciationPct)+'</td></tr>'+'<tr><td>نسبة الصلاحية المتبقية للمبنى</td><td>100% − مجمع الإهلاك</td><td class="num">'+fmtPct(bValidityPct)+'</td></tr>'+'<tr><td>القيمة الرأسمالية الحالية للمبنى</td><td>التكلفة الاستبدالية × نسبة الصلاحية</td><td class="num">'+fmtMoney(bCapitalValue)+'</td></tr>'+'<tr><td>القيمة الإيجارية السنوية الإجمالية (5%)</td><td>القيمة الرأسمالية × 5%</td><td class="num">'+fmtMoney(bAnnualRental)+'</td></tr>'+'<tr><td>مصاريف الصيانة المخصومة ('+maintPctText+')</td><td>القيمة الإيجارية × '+maintPctText+'</td><td class="num">('+fmtMoney(bMaintenance)+')</td></tr>'+'<tr><td>صافي القيمة الإيجارية السنوية للمبنى</td><td>القيمة الإيجارية − مصاريف الصيانة</td><td class="num">'+fmtMoney(bNetRental)+'</td></tr>'+'<tr><td>حد الإعفاء القانوني المقرر</td><td>'+(applyExemption?'مُفعّل حسب نوع العقار':'غير مُفعّل (لا)')+'</td><td class="num">'+fmtMoney(exemptionLimit)+'</td></tr>'+'<tr><td>الوعاء الضريبي السنوي الخاضع للضريبة</td><td>صافي القيمة الإيجارية − حد الإعفاء</td><td class="num">'+fmtMoney(bTaxBase)+'</td></tr>'+'<tr class="hl"><td>الضريبة السنوية المستحقة للمبنى (10%)</td><td>الوعاء الضريبي × 10%</td><td class="num">'+fmtMoney(bAnnualTax)+'</td></tr>';
+document.getElementById('landRows').innerHTML='<tr><td>إجمالي التكلفة الاستبدالية للأرض المستغلة</td><td>المساحة × سعر متر الأرض ('+area+' × '+lPrice+')</td><td class="num">'+fmtMoney(lReplacementCost)+'</td></tr>'+'<tr><td>مجمع الإهلاك ونسبة الصلاحية للأرض</td><td>لا يوجد إهلاك للأرض (نسبة الصلاحية = 1 صحيح)</td><td class="num">100.00% (1)</td></tr>'+'<tr><td>القيمة الرأسمالية للأرض المستغلة</td><td>التكلفة الاستبدالية × 1</td><td class="num">'+fmtMoney(lCapitalValue)+'</td></tr>'+'<tr><td>القيمة الإيجارية السنوية للأرض (5%)</td><td>القيمة الرأسمالية × 5%</td><td class="num">'+fmtMoney(lAnnualRental)+'</td></tr>'+'<tr><td>مصاريف الصيانة المخصومة ('+maintPctText+')</td><td>القيمة الإيجارية × '+maintPctText+'</td><td class="num">('+fmtMoney(lMaintenance)+')</td></tr>'+'<tr><td>صافي القيمة الإيجارية للأرض المستغلة</td><td>القيمة الإيجارية − مصاريف الصيانة</td><td class="num">'+fmtMoney(lNetRental)+'</td></tr>'+'<tr class="hl2"><td>الضريبة السنوية المستحقة للأرض المستغلة (10%)</td><td>صافي القيمة الإيجارية للأرض × 10%</td><td class="num">'+fmtMoney(lAnnualTax)+'</td></tr>';
+document.getElementById('summaryRows').innerHTML='<tr><td>الضريبة المستحقة الإجمالية للأرض والمبنى</td><td>ضريبة المبنى + ضريبة الأرض</td><td class="num">'+fmtMoney(totalGrossTax)+'</td></tr>'+'<tr><td>خصم تقديم الإقرار في الموعد (10%)</td><td>حافز الالتزام القانوني 10%</td><td class="num">('+fmtMoney(declarationDiscount)+')</td></tr>'+'<tr><td>صافي الضريبة العقارية السنوية واجبة السداد</td><td>بعد خصم تقديم الإقرار</td><td class="num">'+fmtMoney(netPayableTax)+'</td></tr>'+'<tr><td>قيمة القسط نصف السنوي (الأول / الثاني)</td><td>صافي الضريبة السنوية ÷ 2</td><td class="num">'+fmtMoney(semiAnnualInstallment)+'</td></tr>';
 document.getElementById('bigTotal').innerText=fmtMoney(totalGrossTax);
 document.getElementById('bigSub').innerText='صافي واجب السداد بعد الخصم: '+fmtMoney(netPayableTax)+' | القسط: '+fmtMoney(semiAnnualInstallment);
 }
 function handleCalcClick(){calculateAll();document.getElementById('buildingCard').classList.remove('hidden');document.getElementById('landCard').classList.remove('hidden');document.getElementById('summaryCard').classList.remove('hidden');const res=document.getElementById('resultBox');res.classList.remove('hidden');res.classList.remove('flash');void res.offsetWidth;res.classList.add('flash');setTimeout(function(){res.scrollIntoView({behavior:'smooth',block:'center'});},80);}
-function resetForm(){['area','buildingPrice','landPrice','evalYear','buildYear','buildingAge'].forEach(function(id){document.getElementById(id).value='';});document.getElementById('propertyName').value='عقار 45';document.getElementById('ownerName').value='شركة الدلتا للسكر';document.getElementById('propertyDesc').value='محافظة كفر الشيخ مركز الحامول منطقة الزاوية عقار 45';document.getElementById('ageShow').innerText='-';manualAgeOverride=false;document.getElementById('buildingCard').classList.add('hidden');document.getElementById('landCard').classList.add('hidden');document.getElementById('summaryCard').classList.add('hidden');document.getElementById('resultBox').classList.add('hidden');setPropertyType('commercial');setApplyExemption(false);}
+function resetForm(){['propertyName','area','buildingPrice','landPrice','evalYear','buildYear','buildingAge'].forEach(function(id){document.getElementById(id).value='';});document.getElementById('ownerName').value='شركة الدلتا للسكر';document.getElementById('propertyDesc').value='محافظة كفر الشيخ مركز الحامول منطقة الزاوية عقار 45';document.getElementById('ageShow').innerText='-';manualAgeOverride=false;document.getElementById('buildingCard').classList.add('hidden');document.getElementById('landCard').classList.add('hidden');document.getElementById('summaryCard').classList.add('hidden');document.getElementById('resultBox').classList.add('hidden');setPropertyType('commercial');setApplyExemption(false);}
 
 document.getElementById('homeLink').addEventListener('click',showMain);
 document.getElementById('aptLink').addEventListener('click',showApt);
 document.getElementById('aptBackBtn').addEventListener('click',showMain);
+document.getElementById('lawsLink').addEventListener('click',showLaws);
+document.getElementById('lawsBackBtn').addEventListener('click',showMain);
 document.getElementById('faqLink').addEventListener('click',showFaq);
 document.getElementById('backBtn').addEventListener('click',showMain);
 document.getElementById('evalYear').addEventListener('input',handleYearInput);
