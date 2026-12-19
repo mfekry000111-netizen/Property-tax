@@ -27,12 +27,20 @@
 
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
 body{background:var(--bg-page);color:var(--text-main);line-height:1.55;transition:background .25s ease,color .25s ease}
-.page{max-width:1050px;margin:16px auto;background:var(--bg-surface);border-radius:20px;overflow:hidden;box-shadow:var(--shadow-page);border:1px solid var(--border-soft);transition:background .25s ease,border-color .25s ease}
-.topbar{background:var(--primary);color:var(--accent-soft);display:flex;justify-content:space-between;align-items:center;padding:12px 20px;flex-wrap:wrap;gap:10px;transition:background .25s ease,color .25s ease}
+.page{max-width:1050px;margin:16px auto;background:var(--bg-surface);border-radius:20px;overflow:visible;box-shadow:var(--shadow-page);border:1px solid var(--border-soft);transition:background .25s ease,border-color .25s ease}
+.topbar{background:var(--primary);color:var(--accent-soft);display:flex;justify-content:space-between;align-items:center;padding:12px 20px;flex-wrap:wrap;gap:10px;border-radius:20px 20px 0 0;position:relative;z-index:200;transition:background .25s ease,color .25s ease}
 .topbar .logo{font-size:20px;font-weight:900;display:flex;align-items:center;gap:8px}
 .topbar .links{font-size:13.5px;font-weight:700;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .topbar .links a{color:var(--accent-soft);text-decoration:none;cursor:pointer;transition:color .2s ease}
 .topbar .links a.active-nav{color:#fff;text-decoration:underline;text-underline-offset:5px}
+
+/* قائمة الخدمات المنسدلة */
+.services-dd{position:relative;display:inline-flex;align-items:center}
+.services-trigger{color:var(--accent-soft);text-decoration:none;cursor:pointer;font-weight:800;display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:8px;transition:background .15s ease,color .2s ease}
+.services-trigger:hover,.services-trigger.active-nav{background:rgba(255,255,255,.1);color:#fff}
+.services-menu{position:absolute;top:calc(100% + 6px);right:0;min-width:210px;background:var(--bg-card);border:1.5px solid var(--accent);border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.22);padding:6px;z-index:999;display:flex;flex-direction:column;gap:3px}
+.services-menu a,.services-menu button{all:unset;box-sizing:border-box;width:100%;padding:8px 12px;border-radius:8px;font-size:13px;font-weight:800;color:var(--text-main);cursor:pointer;display:flex;align-items:center;justify-content:space-between;text-decoration:none;transition:background .15s ease,color .15s ease}
+.services-menu a:hover,.services-menu button:hover{background:var(--bg-soft);color:var(--primary)}
 
 /* زر (مصمم للكمبيوتر) يظهر فقط على الهاتف ويختفي في الكمبيوتر واللاب توب */
 .desktop-mode-wrap{display:inline-flex;align-items:center;gap:10px}
@@ -64,10 +72,69 @@ body.force-desktop-view .themes-grid{grid-template-columns:repeat(2,1fr)}
 .card{background:var(--bg-card);border-radius:15px;padding:14px 16px;box-shadow:0 8px 20px rgba(0,0,0,.06);border:1px solid var(--border-card);transition:background .25s ease,border-color .25s ease}
 .card h3{font-size:17px;font-weight:900;color:var(--primary);text-align:center;margin-bottom:3px}
 .card .card-sub{text-align:center;font-size:12px;color:#777;margin-bottom:10px}
-.field{margin-bottom:9px}
+.field{margin-bottom:9px;position:relative}
 .field label{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--text-muted);margin-bottom:4px}
 .field input{width:100%;padding:9px 12px;border:1.5px solid var(--border-soft);border-radius:10px;font-size:14.5px;font-weight:800;outline:none;background:var(--bg-card);color:var(--text-main)}
 .field input:focus{border-color:var(--accent)}
+
+/* قائمة البحث الذكية لخانة اسم العقار في الرئيسية (بدون تداخل) */
+.prop-search-wrap{position:relative;z-index:120}
+.prop-dropdown{
+  position:absolute;
+  top:calc(100% + 4px);
+  right:0;
+  left:0;
+  max-height:240px;
+  overflow-y:auto;
+  background:#fff;
+  border:1.5px solid var(--accent);
+  border-radius:12px;
+  box-shadow:0 16px 34px rgba(0,0,0,.2);
+  padding:6px;
+  z-index:1000;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.prop-option{
+  width:100%;
+  text-align:right;
+  background:var(--bg-soft);
+  border:1px solid var(--border-card);
+  border-radius:9px;
+  padding:8px 10px;
+  cursor:pointer;
+  transition:background .14s ease,border-color .14s ease;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.prop-option:hover{
+  background:var(--accent-soft);
+  border-color:var(--accent);
+}
+.prop-opt-name{
+  font-size:13px;
+  font-weight:900;
+  color:var(--primary);
+  line-height:1.35;
+}
+.prop-opt-meta{
+  font-size:11px;
+  font-weight:700;
+  color:var(--text-muted);
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.prop-empty{
+  text-align:center;
+  font-size:12px;
+  font-weight:800;
+  color:var(--text-muted);
+  padding:10px;
+}
+
 .row-inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .feddan-box{background:var(--bg-soft);border:1.5px solid var(--border-soft);border-radius:12px;padding:10px;margin-bottom:10px}
 .feddan-header{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:900;color:var(--primary);margin-bottom:8px}
@@ -174,6 +241,71 @@ tbody tr.hl2 td{background:#FEF3C7;color:#B45309;font-weight:900}
 .theme-row-btn{padding:5px 11px;border-radius:8px;border:1.5px solid var(--primary);background:var(--bg-card);color:var(--primary);font-weight:900;font-size:11.5px;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .15s ease}
 .theme-row-card.selected .theme-row-btn{background:var(--primary);color:var(--accent-soft);border-color:var(--primary)}
 
+/* تنسيق صفحة المساحات وبيان الإجماليات المنظم */
+.areas-wrap{padding:4px 16px 18px}
+.areas-toolbar{background:var(--bg-card);border:1.5px solid var(--border-soft);border-radius:14px;padding:12px 14px;margin-bottom:12px;box-shadow:0 6px 16px rgba(0,0,0,.04);display:flex;flex-direction:column;gap:10px}
+.areas-top-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.areas-search-box{position:relative;flex:1;min-width:220px}
+.areas-search-box input{width:100%;padding:9px 36px 9px 34px;border:1.5px solid var(--accent);border-radius:10px;font-size:13.5px;font-weight:800;background:var(--bg-soft);color:var(--text-main);outline:none}
+.areas-search-box input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(11,61,46,.1)}
+.areas-search-icon{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:14px;pointer-events:none}
+.areas-clear-btn{position:absolute;left:8px;top:50%;transform:translateY(-50%);background:var(--border-card);border:none;border-radius:6px;padding:2px 7px;font-size:11.5px;font-weight:800;color:var(--primary);cursor:pointer}
+.areas-actions-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.areas-save-btn{background:var(--primary);color:var(--accent-soft);border:1px solid var(--accent);padding:8px 15px;border-radius:10px;font-size:12.5px;font-weight:900;cursor:pointer}
+.areas-save-btn:hover{background:var(--primary-grad-end)}
+.areas-reset-btn{background:var(--bg-soft);color:var(--primary);border:1.5px solid var(--primary);padding:8px 13px;border-radius:10px;font-size:12.5px;font-weight:900;cursor:pointer}
+.areas-status-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:800;color:var(--text-muted)}
+.areas-save-badge{color:#0B3D2E;background:#DCFCE7;border:1px solid #86EFAC;padding:2px 10px;border-radius:12px;font-size:11.5px;font-weight:900}
+
+.areas-sheet-card{background:var(--bg-card);border:1.5px solid var(--border-soft);border-radius:14px;padding:12px 14px;margin-bottom:14px;box-shadow:0 6px 16px rgba(0,0,0,.04)}
+.areas-sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:8px;border-bottom:1.5px solid var(--border-card)}
+.areas-sheet-title{font-size:15.5px;font-weight:900;color:var(--primary)}
+.areas-sheet-sub{font-size:12px;font-weight:700;color:var(--text-muted);margin-top:2px}
+.areas-sheet-page{background:var(--primary);color:var(--accent-soft);padding:3px 11px;border-radius:14px;font-size:11.5px;font-weight:900}
+.areas-table-scroll{width:100%;overflow-x:auto;border-radius:10px;border:1px solid var(--border-card)}
+.areas-edit-table{width:100%;min-width:740px;border-collapse:collapse}
+.areas-edit-table thead th{background:var(--primary);color:var(--accent-soft);padding:8px 6px;font-size:11.5px;font-weight:800;border-left:1px solid rgba(255,255,255,.12);text-align:center}
+.areas-edit-table tbody td{padding:5px 5px;font-size:12px;border-bottom:1px solid var(--border-card);border-left:1px solid var(--border-card);vertical-align:middle}
+.area-cell-input{width:100%;padding:5px 6px;border:1px solid var(--border-soft);border-radius:7px;font-size:12px;font-weight:800;color:var(--text-main);background:var(--bg-soft);outline:none;text-align:center}
+.area-cell-input.name-inp{text-align:right;font-weight:900;background:#fff}
+.area-cell-input.num-inp{direction:ltr;font-weight:800}
+.area-cell-input:focus{border-color:var(--primary);background:#fff}
+
+/* بيان الإجماليات المرتب أسفل كل جدول */
+.areas-totals-box{
+  margin-top:10px;
+  border:1.5px solid var(--accent);
+  border-radius:10px;
+  overflow:hidden;
+  background:var(--bg-soft);
+}
+.areas-totals-title{
+  background:var(--primary);
+  color:var(--accent-bright);
+  font-size:12px;
+  font-weight:900;
+  padding:5px 10px;
+}
+.areas-totals-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:6px;
+  padding:8px;
+}
+.areas-total-chip{
+  background:#fff;
+  border:1px solid var(--border-soft);
+  border-radius:8px;
+  padding:6px 10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+}
+.areas-total-chip span{color:var(--text-muted);font-weight:800}
+.areas-total-chip strong{color:var(--primary);font-weight:900;direction:ltr}
+
 /* تنسيق صفحة القوانين */
 .laws-wrap{padding:6px 16px 16px}
 .law-card{background:var(--bg-card);border-radius:14px;padding:14px 16px;border:1.5px solid var(--border-soft);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 6px 16px rgba(0,0,0,.04)}
@@ -186,7 +318,7 @@ tbody tr.hl2 td{background:#FEF3C7;color:#B45309;font-weight:900}
 .law-pdf-btn{background:var(--primary);color:var(--accent-soft);text-decoration:none;padding:9px 15px;border-radius:10px;font-size:13px;font-weight:900;border:1px solid var(--accent);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 .law-pdf-btn:hover{background:var(--primary-grad-end)}
 
-/* تنسيق تقرير PDF في الصفحة الرئيسية عند الضغط على تحميل التقرير PDF */
+/* تنسيق تقرير PDF في الصفحة الرئيسية */
 .pdf-report-header{display:none}
 .pdf-inputs-box{display:none}
 
@@ -216,20 +348,19 @@ tbody tr.hl2 td{background:#FEF3C7;color:#B45309;font-weight:900}
 mark.faq-hi{background:#FFE066;color:#0B3D2E;padding:0 2px;border-radius:3px;font-weight:900}
 
 .back-btn{background:var(--primary);color:var(--accent-soft);border:none;padding:8px 16px;border-radius:10px;font-weight:900;cursor:pointer;font-size:12.5px;margin:0 16px 8px}
-footer{background:var(--primary);color:#fff;text-align:center;padding:12px;font-size:12.5px;transition:background .25s ease}
+footer{background:var(--primary);color:#fff;text-align:center;padding:12px;font-size:12.5px;border-radius:0 0 20px 20px;transition:background .25s ease}
 
-/* الطباعة العادية في الرئيسية: لا تعرض التشريح */
+/* الطباعة */
 @media print{
   body{background:#fff;min-width:0}
   .page{box-shadow:none;border:none;margin:0;max-width:100%;min-width:0;border-radius:0}
-  .topbar,.hero,.faq-card,.laws-wrap,.themes-wrap,footer,.result .actions,.btns,.back-btn,.apt-page-wrap,.apt-total-result .actions{display:none !important}
+  .topbar,.hero,.faq-card,.laws-wrap,.themes-wrap,.areas-wrap,footer,.result .actions,.btns,.back-btn,.apt-page-wrap,.apt-total-result .actions,.prop-dropdown{display:none !important}
   body:not(.pdf-report-mode) #buildingCard,
   body:not(.pdf-report-mode) #landCard,
   body:not(.pdf-report-mode) #summaryCard{display:none !important}
   body:not(.pdf-report-mode) #resultBox{display:block !important}
   .result{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 
-  /* وضع تحميل التقرير PDF في الرئيسية: بيانات الإدخال فوق والتشريح تحتها وفي النهاية الضريبة المستحقة */
   body.pdf-report-mode .grid2{display:none !important}
   body.pdf-report-mode .pdf-report-header{
     display:block !important;
@@ -288,7 +419,6 @@ footer{background:var(--primary);color:#fff;text-align:center;padding:12px;font-
     print-color-adjust:exact;
   }
 
-  /* طباعة صفحة احسب ضريبة شقتك السكنية المستقلة */
   body.apt-print-mode .apt-page-wrap{display:block !important;padding:12px}
   body.apt-print-mode .apt-grid{grid-template-columns:1fr}
   body.apt-print-mode .apt-grid > div:first-child{display:none !important}
@@ -309,17 +439,21 @@ footer{background:var(--primary);color:#fff;text-align:center;padding:12px;font-
   <span>|</span>
   <a id="aptLink">احسب ضريبة شقتك السكنية</a>
   <span>|</span>
-  <a id="lawsLink">القوانين</a>
-  <span>|</span>
   <a href="https://services.rta.gov.eg/login" target="_blank">📄 الإقرار الضريبي</a>
   <span>|</span>
   <a id="faqLink">الأسئلة الشائعة</a>
   <span>|</span>
   <a href="https://www.rta.gov.eg/contact-us" target="_blank">تواصل معنا</a>
   <span>|</span>
-  <a href="https://www.rta.gov.eg/%D8%A5%D9%82%D8%B1%D8%A7%D8%B1%D8%A7%D8%AA-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%B6%D8%B1%D9%8A%D8%A8%D8%A9-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%A8%D9%86%D9%8A%D8%A9" target="_blank" rel="noopener noreferrer">الاقرارات الورقية</a>
-  <span>|</span>
-  <a id="themesLink">سيمات</a>
+  <div class="services-dd" id="servicesDropdown">
+    <a id="servicesBtn" class="services-trigger">الخدمات ▾</a>
+    <div class="services-menu hidden" id="servicesMenu">
+      <a id="themesLink">🎨 سيمات</a>
+      <a href="https://www.rta.gov.eg/%D8%A5%D9%82%D8%B1%D8%A7%D8%B1%D8%A7%D8%AA-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%B6%D8%B1%D9%8A%D8%A8%D8%A9-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%A8%D9%86%D9%8A%D8%A9" target="_blank" rel="noopener noreferrer" id="paperDeclLink">📄 الاقرارات الورقية</a>
+      <a id="lawsLink">⚖️ القوانين</a>
+      <a id="areasLink">📐 المساحات</a>
+    </div>
+  </div>
   <span class="desktop-mode-wrap" id="desktopModeWrap">
     <span>|</span>
     <label class="desktop-mode-toggle" id="desktopModeLabel" title="تطبيق وضع الكمبيوتر">
@@ -346,10 +480,14 @@ footer{background:var(--primary);color:#fff;text-align:center;padding:12px;font-
 
 <div class="grid2">
 <div class="card"><h3>🏢 بيانات العقار</h3>
-<div class="field"><label><span>اسم العقار</span><span>مثال: عقار 45</span></label><input id="propertyName" /></div>
+<div class="field prop-search-wrap" id="propSearchWrap">
+  <label><span>اسم العقار</span><span>ابحث من المساحات لجلب البيانات تلقائياً</span></label>
+  <input id="propertyName" autocomplete="off" placeholder="اكتب اسم العقار أو ابحث من المساحات..." />
+  <div class="prop-dropdown hidden" id="propertyDropdown"></div>
+</div>
 <div class="field"><label><span>اسم الممول / الجهة المالكة</span></label><input id="ownerName" value="شركة الدلتا للسكر" /></div>
 <div class="field"><label><span>بيان / عنوان العقار</span></label><input id="propertyDesc" value="محافظة كفر الشيخ مركز الحامول منطقة الزاوية عقار 45" /></div>
-<div class="row-inputs"><div class="field"><label><span>سنة التقييم</span></label><input type="number" id="evalYear" /></div><div class="field"><label><span>سنة الإنشاء</span></label><input type="number" id="buildYear" /></div></div>
+<div class="row-inputs"><div class="field"><label><span>سنة التقييم</span></label><input type="number" id="evalYear" value="2027" /></div><div class="field"><label><span>سنة الإنشاء</span></label><input type="number" id="buildYear" /></div></div>
 <div class="field"><label><span>العمر الزمني (سنة)</span><span id="ageShow">-</span></label><input type="number" id="buildingAge" /></div>
 <div class="small-note">العمر بيتحسب تلقائي من سنة التقييم - سنة الإنشاء</div></div>
 <div class="card"><h3>💰 بيانات التقييم</h3>
@@ -405,6 +543,34 @@ footer{background:var(--primary);color:#fff;text-align:center;padding:12px;font-
     </div>
 
     <div class="themes-grid" id="themesGrid"></div>
+  </div>
+</div>
+
+<!-- صفحة المساحات -->
+<div id="areasView" class="hidden">
+  <div class="hero"><h1>📐 مساحات شركة الدلتا للسكر</h1><p>مرفق إقرار الضريبة العقارية طبقا للحصر الفعلي • سنة التقييم الموحدة: 2027 • بحث وتعديل وحفظ دائم</p></div>
+  <button class="back-btn" id="areasBackBtn">⬅ رجوع للرئيسية</button>
+
+  <div class="areas-wrap">
+    <div class="areas-toolbar">
+      <div class="areas-top-row">
+        <div class="areas-search-box">
+          <span class="areas-search-icon">🔍</span>
+          <input type="text" id="areasSearchInput" placeholder="ابحث باسم المبنى أو البيان أو السنة أو المساحة..." autocomplete="off" />
+          <button type="button" class="areas-clear-btn hidden" id="areasClearBtn">مسح</button>
+        </div>
+        <div class="areas-actions-bar">
+          <button type="button" class="areas-save-btn" id="saveAreasBtn">💾 حفظ التعديلات دائماً</button>
+          <button type="button" class="areas-reset-btn" id="resetAreasBtn">↺ استعادة الأصل</button>
+        </div>
+      </div>
+      <div class="areas-status-bar">
+        <span id="areasCountLabel">عرض جميع البنود</span>
+        <span class="areas-save-badge" id="areasSaveStatus">محفوظ محلياً وجاهز للتعديل</span>
+      </div>
+    </div>
+
+    <div id="areasSheetsContainer"></div>
   </div>
 </div>
 
@@ -527,7 +693,7 @@ footer{background:var(--primary);color:#fff;text-align:center;padding:12px;font-
         </div>
         <div class="law-desc">بشأن تعديل بعض أحكام قانون الضريبة على العقارات المبنية رقم 196 لسنة 2008.</div>
       </div>
-      <a class="law-pdf-btn" href="https://docs.google.com/viewerng/viewer?url=https://manshurat.org/sites/default/files/23_80.pdf" target="_blank" rel="noopener noreferrer">📄 فتح PDF</a>
+      <a class="law-pdf-btn" href="https://tarekmansour.com/wp-content/uploads/2020/11/%D9%82%D8%A7%D9%86%D9%88%D9%86-23-%D9%84%D8%B3%D9%86%D8%A9-2020-%D8%A8%D8%B4%D8%A7%D9%86-%D8%AA%D8%B9%D8%AF%D9%8A%D9%84-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%A8%D9%86%D9%8A%D8%A9-1.pdf" target="_blank" rel="noopener noreferrer">📄 فتح PDF</a>
     </div>
 
     <div class="law-card">
@@ -596,21 +762,10 @@ const THEMES = [
     desc: 'أخضر زمردي داكن مع ذهب دافئ وورق كريمي',
     swatches: ['#0B3D2E', '#D4AF37', '#F5C85A'],
     vars: {
-      '--bg-page':'#EFEAD8',
-      '--bg-surface':'#FAF6EC',
-      '--bg-card':'#FFFFFF',
-      '--bg-soft':'#F5F0E1',
-      '--primary':'#0B3D2E',
-      '--primary-dark':'#072A20',
-      '--primary-grad-start':'#0B3D2E',
-      '--primary-grad-end':'#135843',
-      '--accent':'#D4AF37',
-      '--accent-bright':'#F7CE5B',
-      '--accent-soft':'#F7E7A9',
-      '--text-main':'#182820',
-      '--text-muted':'#4E5F56',
-      '--border-soft':'#E2D7A8',
-      '--border-card':'#ECE4C8'
+      '--bg-page':'#EFEAD8','--bg-surface':'#FAF6EC','--bg-card':'#FFFFFF','--bg-soft':'#F5F0E1',
+      '--primary':'#0B3D2E','--primary-dark':'#072A20','--primary-grad-start':'#0B3D2E','--primary-grad-end':'#135843',
+      '--accent':'#D4AF37','--accent-bright':'#F7CE5B','--accent-soft':'#F7E7A9',
+      '--text-main':'#182820','--text-muted':'#4E5F56','--border-soft':'#E2D7A8','--border-card':'#ECE4C8'
     }
   },
   {
@@ -619,21 +774,10 @@ const THEMES = [
     desc: 'أزرق فيروزي صافي مع لمسات أكوا مشرقة',
     swatches: ['#0A4B59', '#0EA5A4', '#7CE8E2'],
     vars: {
-      '--bg-page':'#DFF2F4',
-      '--bg-surface':'#F2FAFB',
-      '--bg-card':'#FFFFFF',
-      '--bg-soft':'#E6F5F7',
-      '--primary':'#0A4B59',
-      '--primary-dark':'#052E37',
-      '--primary-grad-start':'#0A4B59',
-      '--primary-grad-end':'#0E7490',
-      '--accent':'#0D9488',
-      '--accent-bright':'#99F6E4',
-      '--accent-soft':'#CCFBF1',
-      '--text-main':'#0D2A32',
-      '--text-muted':'#3D616B',
-      '--border-soft':'#B5E2E8',
-      '--border-card':'#D5EEF2'
+      '--bg-page':'#DFF2F4','--bg-surface':'#F2FAFB','--bg-card':'#FFFFFF','--bg-soft':'#E6F5F7',
+      '--primary':'#0A4B59','--primary-dark':'#052E37','--primary-grad-start':'#0A4B59','--primary-grad-end':'#0E7490',
+      '--accent':'#0D9488','--accent-bright':'#99F6E4','--accent-soft':'#CCFBF1',
+      '--text-main':'#0D2A32','--text-muted':'#3D616B','--border-soft':'#B5E2E8','--border-card':'#D5EEF2'
     }
   },
   {
@@ -642,21 +786,10 @@ const THEMES = [
     desc: 'أرجواني عميق راقٍ مع ذهبي وردي ناعم',
     swatches: ['#4A1942', '#A855F7', '#F5D0FE'],
     vars: {
-      '--bg-page':'#F3E8F7',
-      '--bg-surface':'#FCF7FE',
-      '--bg-card':'#FFFFFF',
-      '--bg-soft':'#F6ECFA',
-      '--primary':'#4A1942',
-      '--primary-dark':'#2E0D29',
-      '--primary-grad-start':'#4A1942',
-      '--primary-grad-end':'#702459',
-      '--accent':'#C084FC',
-      '--accent-bright':'#F5D0FE',
-      '--accent-soft':'#FAE8FF',
-      '--text-main':'#271124',
-      '--text-muted':'#5F3E5B',
-      '--border-soft':'#E2C3EC',
-      '--border-card':'#EFE0F5'
+      '--bg-page':'#F3E8F7','--bg-surface':'#FCF7FE','--bg-card':'#FFFFFF','--bg-soft':'#F6ECFA',
+      '--primary':'#4A1942','--primary-dark':'#2E0D29','--primary-grad-start':'#4A1942','--primary-grad-end':'#702459',
+      '--accent':'#C084FC','--accent-bright':'#F5D0FE','--accent-soft':'#FAE8FF',
+      '--text-main':'#271124','--text-muted':'#5F3E5B','--border-soft':'#E2C3EC','--border-card':'#EFE0F5'
     }
   },
   {
@@ -665,21 +798,10 @@ const THEMES = [
     desc: 'نحاسي دافئ متوازن مع عسلي خفيف وأوف وايت',
     swatches: ['#6B271A', '#D97706', '#FDE68A'],
     vars: {
-      '--bg-page':'#F7EAE1',
-      '--bg-surface':'#FFF9F4',
-      '--bg-card':'#FFFFFF',
-      '--bg-soft':'#FDF0E6',
-      '--primary':'#6B271A',
-      '--primary-dark':'#43160E',
-      '--primary-grad-start':'#6B271A',
-      '--primary-grad-end':'#9A3412',
-      '--accent':'#D97706',
-      '--accent-bright':'#FDE68A',
-      '--accent-soft':'#FEF3C7',
-      '--text-main':'#2A1510',
-      '--text-muted':'#67443B',
-      '--border-soft':'#F0CBB4',
-      '--border-card':'#F8E1D2'
+      '--bg-page':'#F7EAE1','--bg-surface':'#FFF9F4','--bg-card':'#FFFFFF','--bg-soft':'#FDF0E6',
+      '--primary':'#6B271A','--primary-dark':'#43160E','--primary-grad-start':'#6B271A','--primary-grad-end':'#9A3412',
+      '--accent':'#D97706','--accent-bright':'#FDE68A','--accent-soft':'#FEF3C7',
+      '--text-main':'#2A1510','--text-muted':'#67443B','--border-soft':'#F0CBB4','--border-card':'#F8E1D2'
     }
   },
   {
@@ -688,21 +810,10 @@ const THEMES = [
     desc: 'أزرق كحلي أنيق مع سماوي مشرق وهادئ',
     swatches: ['#17376E', '#2563EB', '#BAE6FD'],
     vars: {
-      '--bg-page':'#E2ECFA',
-      '--bg-surface':'#F4F8FE',
-      '--bg-card':'#FFFFFF',
-      '--bg-soft':'#E9F1FC',
-      '--primary':'#17376E',
-      '--primary-dark':'#0D2145',
-      '--primary-grad-start':'#17376E',
-      '--primary-grad-end':'#1E40AF',
-      '--accent':'#3B82F6',
-      '--accent-bright':'#BAE6FD',
-      '--accent-soft':'#E0F2FE',
-      '--text-main':'#11203D',
-      '--text-muted':'#425882',
-      '--border-soft':'#BDD3F5',
-      '--border-card':'#DCE8FA'
+      '--bg-page':'#E2ECFA','--bg-surface':'#F4F8FE','--bg-card':'#FFFFFF','--bg-soft':'#E9F1FC',
+      '--primary':'#17376E','--primary-dark':'#0D2145','--primary-grad-start':'#17376E','--primary-grad-end':'#1E40AF',
+      '--accent':'#3B82F6','--accent-bright':'#BAE6FD','--accent-soft':'#E0F2FE',
+      '--text-main':'#11203D','--text-muted':'#425882','--border-soft':'#BDD3F5','--border-card':'#DCE8FA'
     }
   },
   {
@@ -711,39 +822,24 @@ const THEMES = [
     desc: 'أخضر زيتوني مريح للعين مع لمسات ذهبية رقيقة',
     swatches: ['#364A25', '#84A93C', '#ECFCCB'],
     vars: {
-      '--bg-page':'#ECF0E2',
-      '--bg-surface':'#F8FAF3',
-      '--bg-card':'#FFFFFF',
-      '--bg-soft':'#F0F4E6',
-      '--primary':'#364A25',
-      '--primary-dark':'#202D15',
-      '--primary-grad-start':'#364A25',
-      '--primary-grad-end':'#4D6B32',
-      '--accent':'#84A93C',
-      '--accent-bright':'#ECFCCB',
-      '--accent-soft':'#F7FEE7',
-      '--text-main':'#1E2915',
-      '--text-muted':'#4F5E42',
-      '--border-soft':'#CEDBB8',
-      '--border-card':'#E2EAD3'
+      '--bg-page':'#ECF0E2','--bg-surface':'#F8FAF3','--bg-card':'#FFFFFF','--bg-soft':'#F0F4E6',
+      '--primary':'#364A25','--primary-dark':'#202D15','--primary-grad-start':'#364A25','--primary-grad-end':'#4D6B32',
+      '--accent':'#84A93C','--accent-bright':'#ECFCCB','--accent-soft':'#F7FEE7',
+      '--text-main':'#1E2915','--text-muted':'#4F5E42','--border-soft':'#CEDBB8','--border-card':'#E2EAD3'
     }
   }
 ];
 
 let currentThemeId = 'delta-gold';
-
 function applyTheme(themeId){
   const theme = THEMES.find(t => t.id === themeId) || THEMES[0];
   currentThemeId = theme.id;
   const root = document.documentElement;
-  Object.keys(theme.vars).forEach(prop => {
-    root.style.setProperty(prop, theme.vars[prop]);
-  });
+  Object.keys(theme.vars).forEach(prop => root.style.setProperty(prop, theme.vars[prop]));
   const badge = document.getElementById('activeThemeBadge');
   if(badge) badge.innerText = 'السمة: ' + theme.name;
   renderThemesGrid();
 }
-
 function renderThemesGrid(){
   const grid = document.getElementById('themesGrid');
   if(!grid) return;
@@ -753,523 +849,485 @@ function renderThemesGrid(){
     return `
       <div class="theme-row-card ${isSelected ? 'selected' : ''}" data-theme-id="${theme.id}">
         <div class="theme-row-left">
-          <div class="theme-mini-swatch" style="background:linear-gradient(135deg,${theme.vars['--primary-grad-start']},${theme.vars['--primary-grad-end']})">
-            ${dotsHtml}
-          </div>
+          <div class="theme-mini-swatch" style="background:linear-gradient(135deg,${theme.vars['--primary-grad-start']},${theme.vars['--primary-grad-end']})">${dotsHtml}</div>
           <div class="theme-row-meta">
             <div class="theme-row-title">${theme.name}</div>
             <div class="theme-row-desc">${theme.desc}</div>
           </div>
         </div>
         <button type="button" class="theme-row-btn">${isSelected ? '✓ مفعّلة' : 'تطبيق'}</button>
-      </div>
-    `;
+      </div>`;
   }).join('');
-
   grid.querySelectorAll('.theme-row-card').forEach(card => {
-    card.addEventListener('click', function(){
-      applyTheme(this.getAttribute('data-theme-id'));
+    card.addEventListener('click', function(){ applyTheme(this.getAttribute('data-theme-id')); });
+  });
+}
+
+/* بيانات ورق المساحات المرفقة — سنة التقييم موحدة على 2027 */
+const AREAS_STORAGE_KEY = 'delta_sugar_areas_v2_2027';
+
+const DEFAULT_AREAS_SHEETS = [
+  {
+    id: 'admin_bld',
+    pageBadge: 'صفحة (١) - مباني إدارية',
+    title: 'مساحات المصنع طبقا للحصر الفعلي (مباني إدارية)',
+    subtitle: 'شركة الدلتا للسكر • مرفق إقرار الضريبة العقارية • سنة التقييم: 2027',
+    totals: [
+      { label: 'المساحة الإجمالية', value: '8,687 م²' },
+      { label: 'يُخصم مساحة المسجد (دار عبادة)', value: '783 م²' },
+      { label: 'صافي المساحة الخاضعة للربط', value: '7,904 م²' }
+    ],
+    rows: [
+      { name: 'مبنى الإدارة الفنية', buildYear: '1982', evalYear: '2027', area: '396', buildPrice: '', landPrice: '', usage: 'إداري - 3 أدوار' },
+      { name: 'مبنى إدارة الحسابات', buildYear: '1990', evalYear: '2027', area: '1024', buildPrice: '', landPrice: '', usage: 'إداري - 4 أدوار' },
+      { name: 'مبنى الإدارة الزراعية', buildYear: '1983', evalYear: '2027', area: '2160', buildPrice: '', landPrice: '', usage: 'إداري - 1 دور' },
+      { name: 'مبنى إدارة النقل والبحوث', buildYear: '1997', evalYear: '2027', area: '227', buildPrice: '', landPrice: '', usage: 'إداري - 1 دور' },
+      { name: 'مبنى حسابات البنجر', buildYear: '1999', evalYear: '2027', area: '927', buildPrice: '', landPrice: '', usage: 'إداري - 1 دور' },
+      { name: 'مبنى اليومية البوابة', buildYear: '2006', evalYear: '2027', area: '58', buildPrice: '', landPrice: '', usage: 'إداري - 1 دور' },
+      { name: 'مبنى حركة اللواري', buildYear: '2006', evalYear: '2027', area: '31', buildPrice: '', landPrice: '', usage: 'إداري - 1 دور' },
+      { name: 'مبنى الأمن والمطافي', buildYear: '1998', evalYear: '2027', area: '200', buildPrice: '', landPrice: '', usage: 'إداري - 1 دور' },
+      { name: 'مبنى مخازن المنتجات', buildYear: '2009', evalYear: '2027', area: '63', buildPrice: '', landPrice: '', usage: 'إداري - 1 دور' },
+      { name: 'مبنى الهندسة الصناعية والقاعة', buildYear: '1999', evalYear: '2027', area: '2528', buildPrice: '', landPrice: '', usage: 'إداري - 1 دور' },
+      { name: 'مبنى تخليص شحن المنتجات', buildYear: '1999', evalYear: '2027', area: '34', buildPrice: '', landPrice: '', usage: 'إداري - 1 دور' },
+      { name: 'مبنى إدارة النقل بالجراج', buildYear: '2010', evalYear: '2027', area: '256', buildPrice: '', landPrice: '', usage: 'إداري - 1 دور' },
+      { name: 'المسجد داخل المصانع', buildYear: '1999', evalYear: '2027', area: '783', buildPrice: '', landPrice: '', usage: 'دار عبادة - إعفاء من الربط' }
+    ]
+  },
+  {
+    id: 'rented_lands',
+    pageBadge: 'مرفق (٢) - أراضي مؤجرة للغير',
+    title: 'أراضي الشركة المؤجرة للغير (أراضي فضاء مستغلة بقيمة وبدون)',
+    subtitle: 'في 2020/12/31 • سنة التقييم: 2027',
+    totals: [
+      { label: 'إجمالي المساحة', value: '5,046 م²' },
+      { label: 'إجمالي القيمة الإيجارية السنوية', value: '59,689 جنيه' }
+    ],
+    rows: [
+      { name: 'فودافون', buildYear: '2006', evalYear: '2027', area: '256', buildPrice: '', landPrice: '', usage: 'إيجار 33600 ج (عقد 2006/3/23)' },
+      { name: 'موبينيل', buildYear: '2006', evalYear: '2027', area: '225', buildPrice: '', landPrice: '', usage: 'إيجار 24000 ج (عقد 2006/4/16)' },
+      { name: 'محطة ترانس جاس', buildYear: '2003', evalYear: '2027', area: '2500', buildPrice: '', landPrice: '', usage: 'بدون مقابل (عقد 2003/6/23)' },
+      { name: 'مخزن ترانس جاس', buildYear: '2005', evalYear: '2027', area: '600', buildPrice: '', landPrice: '', usage: 'إيجار 2089 ج (عقد 2005/6/1)' },
+      { name: 'وحدة حقن الغاز', buildYear: '2004', evalYear: '2027', area: '100', buildPrice: '', landPrice: '', usage: 'بدون مقابل (عقد 2004/1/1)' },
+      { name: 'محطة مصر للبترول', buildYear: '', evalYear: '2027', area: '1365', buildPrice: '', landPrice: '', usage: 'بدون قيمة (خدمة سيارات الشركة)' }
+    ]
+  },
+  {
+    id: 'outside_shops',
+    pageBadge: 'مرفق (٣) - محلات أمام المصنع',
+    title: 'ثالثاً: محلات مؤجرة خارج المصنع (أمام المصنع) ورابعاً: منفذ البيع',
+    subtitle: 'تاريخ الإنشاء 2003/5 • سنة التقييم: 2027',
+    totals: [
+      { label: 'إجمالي مساحة المحلات المؤجرة', value: '76 م²' },
+      { label: 'إجمالي القيمة الإيجارية', value: '43,116 جنيه' },
+      { label: 'منفذ البيع (ملك الشركة)', value: '19 م² (إجمالي 95 م²)' }
+    ],
+    rows: [
+      { name: 'نشأت محمد الخضراوي (أمام المصنع)', buildYear: '2003', evalYear: '2027', area: '38', buildPrice: '', landPrice: '', usage: 'كافيتريا - إيجار 14904 ج' },
+      { name: 'أم هاشم صبحي السيد شعبان (أمام المصنع)', buildYear: '2003', evalYear: '2027', area: '19', buildPrice: '', landPrice: '', usage: 'بقالة - إيجار 17700 ج' },
+      { name: 'تامر أبوالعينين عبدالعزيز (أمام المصنع)', buildYear: '2003', evalYear: '2027', area: '19', buildPrice: '', landPrice: '', usage: 'مطعم ومشويات - إيجار 8712 ج' },
+      { name: 'منفذ البيع أمام المصنع', buildYear: '2003', evalYear: '2027', area: '19', buildPrice: '', landPrice: '', usage: 'ملك الشركة ويدار بمعرفتها' }
+    ]
+  },
+  {
+    id: 'rental_bld_annex',
+    pageBadge: 'مرفق (٤) - المباني الإيجارية',
+    title: 'مرفق إقرار الضريبة العقارية عن المباني الإيجارية (سنترال/بنك/بريد)',
+    subtitle: 'شركة الدلتا للسكر في 2020/12/31 • سنة التقييم: 2027',
+    totals: [
+      { label: 'إجمالي مساحة المباني الإيجارية', value: '235 م²' }
+    ],
+    rows: [
+      { name: 'سنترال الهيئة (المصرية للاتصالات)', buildYear: '1996', evalYear: '2027', area: '126', buildPrice: '', landPrice: '', usage: 'بدون قيمة - مسلم للهيئة' },
+      { name: 'بنك الإسكندرية', buildYear: '1999', evalYear: '2027', area: '75', buildPrice: '', landPrice: '', usage: 'بدون قيمة - مسلم للبنك' },
+      { name: 'مكتب البريد', buildYear: '2010', evalYear: '2027', area: '34', buildPrice: '', landPrice: '', usage: 'بدون قيمة - مسلم للبريد' }
+    ]
+  },
+  {
+    id: 'decl_forms_extra',
+    pageBadge: 'استمارات الإقرار (٥ / ٦)',
+    title: 'استمارات الوحدات التجارية والإدارية المستقلة (من واقع أوراق الإقرار)',
+    subtitle: 'سنة التقييم الموحدة: 2027',
+    totals: [
+      { label: 'إجمالي الوحدات التجارية', value: '695 + 126 + 34 = 855 م²' },
+      { label: 'إجمالي الوحدة الإدارية (البنك)', value: '75 م²' },
+      { label: 'المخبز البلدي + ممرات', value: '208 + 118 = 326 م²' }
+    ],
+    rows: [
+      { name: 'تعاون بيع وأكل وشرب (تعاون العاملين)', buildYear: '2002', evalYear: '2027', area: '695', buildPrice: '', landPrice: '', usage: 'تجاري/خدمي - 3 وحدات' },
+      { name: 'سنترال المصرية للاتصالات (فرع مصنع السكر)', buildYear: '1996', evalYear: '2027', area: '126', buildPrice: '', landPrice: '', usage: 'خدمي - مسلم للهيئة' },
+      { name: 'مكتب بريد مصنع السكر', buildYear: '2010', evalYear: '2027', area: '34', buildPrice: '', landPrice: '', usage: 'خدمي - مسلم لهيئة البريد' },
+      { name: 'بنك الإسكندرية (قسم الاستضافة فرع الدلتا للسكر)', buildYear: '1999', evalYear: '2027', area: '75', buildPrice: '', landPrice: '', usage: 'إداري - مسلم للبنك' },
+      { name: 'مخبز بلدي (مخبز الشركة)', buildYear: '2005', evalYear: '2027', area: '208', buildPrice: '', landPrice: '', usage: 'خدمي' },
+      { name: 'ممرات تابعة للمخبز البلدي', buildYear: '2005', evalYear: '2027', area: '118', buildPrice: '', landPrice: '', usage: 'أرض فضاء مستغلة' }
+    ]
+  },
+  {
+    id: 'line1',
+    pageBadge: 'صفحة (١) - خط أول',
+    title: 'مساحات المصنع خط أول طبقا للحصر الفعلي',
+    subtitle: 'تاريخ إتمام البناء (12/1981) • طبيعة الاستغلال: صناعي',
+    totals: [
+      { label: 'المساحة الإجمالية بالورقة', value: '12,799.5 م²' }
+    ],
+    rows: [
+      { name: 'موازين البنجر (خط أول)', buildYear: '1981', evalYear: '2027', area: '522', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'معمل الاستقبال (خط أول)', buildYear: '1981', evalYear: '2027', area: '396', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'التفريغ الجاف (خط أول)', buildYear: '1981', evalYear: '2027', area: '630', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'التفريغ المائي (خط أول)', buildYear: '1981', evalYear: '2027', area: '3353', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'مخزن استقبال البنجر (خط أول)', buildYear: '1981', evalYear: '2027', area: '3333', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'عنبر الغسيل (خط أول)', buildYear: '1981', evalYear: '2027', area: '442', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'مكابس اللب الطري (خط أول)', buildYear: '1981', evalYear: '2027', area: '434', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'تجفيف وتعبئة اللب (خط أول)', buildYear: '1981', evalYear: '2027', area: '1140', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'جهاز الانتشار (خط أول)', buildYear: '1981', evalYear: '2027', area: '627', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'عنبر العمليات الصناعية (خط أول)', buildYear: '1981', evalYear: '2027', area: '2730', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'عنبر المراجل البخارية (خط أول)', buildYear: '1981', evalYear: '2027', area: '658', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'حوض ترويق مياه الغسيل (خط أول)', buildYear: '1981', evalYear: '2027', area: '330', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'محطة معالجة المياه (خط أول)', buildYear: '1981', evalYear: '2027', area: '1700', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'عنبر تعبئة السكر والمكعبات (خط أول)', buildYear: '1981', evalYear: '2027', area: '2550', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'أفران الجير (خط أول)', buildYear: '1981', evalYear: '2027', area: '1122', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'محطة الكيماويات (خط أول)', buildYear: '1981', evalYear: '2027', area: '384', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'عنبر توليد القوى (خط أول)', buildYear: '1981', evalYear: '2027', area: '487', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'برج التبريد (خط أول)', buildYear: '1981', evalYear: '2027', area: '450', buildPrice: '', landPrice: '', usage: 'صناعي' }
+    ]
+  },
+  {
+    id: 'line2',
+    pageBadge: 'صفحة (٢) - خط ثاني',
+    title: 'مساحات المصنع خط ثاني طبقا للحصر الفعلي',
+    subtitle: 'تاريخ إتمام البناء (4/1999) • طبيعة الاستغلال: صناعي',
+    totals: [
+      { label: 'المساحة الإجمالية بالورقة', value: '29,460.5 م²' }
+    ],
+    rows: [
+      { name: 'موازين البنجر (خط ثاني)', buildYear: '1999', evalYear: '2027', area: '462', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'معمل الاستقبال (خط ثاني)', buildYear: '1999', evalYear: '2027', area: '858', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'التفريغ الجاف (خط ثاني)', buildYear: '1999', evalYear: '2027', area: '3876', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'مخزن استقبال البنجر (خط ثاني)', buildYear: '1999', evalYear: '2027', area: '6072', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'عنبر الغسيل (خط ثاني)', buildYear: '1999', evalYear: '2027', area: '3000', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'مكابس اللب الطري (خط ثاني)', buildYear: '1999', evalYear: '2027', area: '1390', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'تجفيف وتعبئة اللب (خط ثاني)', buildYear: '1999', evalYear: '2027', area: '1630', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'جهاز الانتشار (خط ثاني)', buildYear: '1999', evalYear: '2027', area: '845', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'عنبر العمليات الصناعية (خط ثاني)', buildYear: '1999', evalYear: '2027', area: '5640', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'عنبر المراجل البخارية (خط ثاني)', buildYear: '1999', evalYear: '2027', area: '3280', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'حوض ترويق مياه الغسيل (خط ثاني)', buildYear: '1999', evalYear: '2027', area: '335.5', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'محطة معالجة المياه (خط ثاني)', buildYear: '1999', evalYear: '2027', area: '945', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'عنبر تعبئة السكر (خط ثاني)', buildYear: '1999', evalYear: '2027', area: '1000', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'أفران الجير (خط ثاني)', buildYear: '1999', evalYear: '2027', area: '1350', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'محطة الكيماويات (خط ثاني)', buildYear: '1999', evalYear: '2027', area: '450', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'عنبر توليد القوى (خط ثاني)', buildYear: '1999', evalYear: '2027', area: '1095', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'برج التبريد (خط ثاني)', buildYear: '1999', evalYear: '2027', area: '1325', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'عنبر الإذابة (خط ثاني)', buildYear: '1999', evalYear: '2027', area: '745', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'معمل الكيماويات (خط ثاني)', buildYear: '1999', evalYear: '2027', area: '275', buildPrice: '', landPrice: '', usage: 'صناعي' }
+    ]
+  },
+  {
+    id: 'inside_open',
+    pageBadge: 'صفحة (٣) - داخل المصانع',
+    title: 'مساحات مستغلة داخل المصانع (أرض فضاء مستغلة)',
+    subtitle: 'سنة التقييم: 2027',
+    totals: [
+      { label: 'المساحة الإجمالية بالورقة', value: '294,930 م²' }
+    ],
+    rows: [
+      { name: 'تشوينات الفحم', buildYear: '', evalYear: '2027', area: '3735', buildPrice: '', landPrice: '', usage: 'أرض فضاء مستغلة' },
+      { name: 'برجات السكر', buildYear: '', evalYear: '2027', area: '71816', buildPrice: '', landPrice: '', usage: 'أرض فضاء مستغلة' },
+      { name: 'تشوين الخردة', buildYear: '', evalYear: '2027', area: '7658', buildPrice: '', landPrice: '', usage: 'أرض فضاء مستغلة' },
+      { name: 'تشوين الحجر الجيري (داخل)', buildYear: '', evalYear: '2027', area: '10417', buildPrice: '', landPrice: '', usage: 'أرض فضاء مستغلة' },
+      { name: 'تشوين الخامات المساعدة', buildYear: '', evalYear: '2027', area: '1304', buildPrice: '', landPrice: '', usage: 'أرض فضاء مستغلة' }
+    ]
+  },
+  {
+    id: 'outside_open',
+    pageBadge: 'صفحة (٤) - خارج المصانع',
+    title: 'مساحات مستغلة خارج المصانع',
+    subtitle: 'سنة التقييم: 2027',
+    totals: [
+      { label: 'المساحة الإجمالية بالورقة', value: '2,909,587 م²' }
+    ],
+    rows: [
+      { name: 'حوض المياه الأرضي', buildYear: '', evalYear: '2027', area: '7500', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'ملحقات محطة الترشيح', buildYear: '', evalYear: '2027', area: '12600', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'ملحقات محطة الصرف الصناعي', buildYear: '', evalYear: '2027', area: '13188', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'جراج لواري النقل', buildYear: '', evalYear: '2027', area: '17048', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'تشوين الحجر الجيري (خارج)', buildYear: '', evalYear: '2027', area: '59251', buildPrice: '', landPrice: '', usage: 'صناعي' }
+    ]
+  },
+  {
+    id: 'joint_services',
+    pageBadge: 'صفحة (٥) - خدمات مشتركة',
+    title: 'خدمات صناعية مشتركة',
+    subtitle: 'سنة التقييم: 2027',
+    totals: [
+      { label: 'المساحة الإجمالية بالورقة', value: '31,419 م²' }
+    ],
+    rows: [
+      { name: 'مبنى محطة المحولات', buildYear: '1981', evalYear: '2027', area: '182', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'مبنى محطة رفع مياه الصرف', buildYear: '1981', evalYear: '2027', area: '688', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'مبنى محطة رفع المياه المغذية للمصنع', buildYear: '1981', evalYear: '2027', area: '62', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'دورات مياه عمومية', buildYear: '1981', evalYear: '2027', area: '250', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'موازين المنتجات', buildYear: '2000', evalYear: '2027', area: '566', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'الورشة الميكانيكية', buildYear: '1997', evalYear: '2027', area: '1600', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'ورشة أعمال الصاج والنجارة', buildYear: '1997', evalYear: '2027', area: '960', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'ورشة النقل', buildYear: '1997', evalYear: '2027', area: '792', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'مخزن أرشيف الحسابات', buildYear: '2011', evalYear: '2027', area: '36', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'مخزن قطع الغيار وورشة الأجهزة', buildYear: '1997', evalYear: '2027', area: '1600', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'مخزن قطع غيار وسائل النقل والمدمجات', buildYear: '1997', evalYear: '2027', area: '960', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'مخزن مواد ومهمات', buildYear: '1997', evalYear: '2027', area: '700', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'مخزن الزيوت والأدوات الكتابية والمطبوعات', buildYear: '1997', evalYear: '2027', area: '700', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'مخزن التكرير والكيماويات', buildYear: '1997', evalYear: '2027', area: '600', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'مخزن تقاوي البنجر', buildYear: '2005', evalYear: '2027', area: '6700', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'مخزن السكر الخام', buildYear: '1997', evalYear: '2027', area: '3600', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'مخزن السكر المغطى', buildYear: '1981', evalYear: '2027', area: '10823', buildPrice: '', landPrice: '', usage: 'صناعي' },
+      { name: 'خزانات وصهاريج المياه والمولاس', buildYear: '', evalYear: '2027', area: '', buildPrice: '', landPrice: '', usage: 'صناعي' }
+    ]
+  }
+];
+
+let areasSheetsData = [];
+function cloneDefaultAreas(){ return JSON.parse(JSON.stringify(DEFAULT_AREAS_SHEETS)); }
+function loadAreasData(){
+  try{
+    const raw = localStorage.getItem(AREAS_STORAGE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      if(Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  }catch(e){}
+  return cloneDefaultAreas();
+}
+function saveAreasData(showMsg = true){
+  try{
+    localStorage.setItem(AREAS_STORAGE_KEY, JSON.stringify(areasSheetsData));
+    const badge = document.getElementById('areasSaveStatus');
+    if(badge){
+      const now = new Date().toLocaleTimeString('ar-EG', {hour:'2-digit', minute:'2-digit'});
+      badge.innerText = showMsg ? ('تم الحفظ الدائم (' + now + ')') : 'محفوظ محلياً';
+    }
+  }catch(e){}
+}
+function resetAreasData(){
+  areasSheetsData = cloneDefaultAreas();
+  try{ localStorage.removeItem(AREAS_STORAGE_KEY); }catch(e){}
+  renderAreasSheets(document.getElementById('areasSearchInput').value || '');
+  const badge = document.getElementById('areasSaveStatus');
+  if(badge) badge.innerText = 'تمت الاستعادة للبيانات الأصلية';
+}
+
+function getAllAreaItemsFlat(){
+  const list = [];
+  areasSheetsData.forEach(sheet => {
+    sheet.rows.forEach(row => {
+      if(row.name && row.name.trim()){
+        list.push({
+          name: row.name.trim(),
+          buildYear: row.buildYear || '',
+          evalYear: row.evalYear || '2027',
+          area: row.area || '',
+          buildPrice: row.buildPrice || '',
+          landPrice: row.landPrice || '',
+          sheetTitle: sheet.title
+        });
+      }
+    });
+  });
+  return list;
+}
+
+function renderPropertyDropdown(query){
+  const dd = document.getElementById('propertyDropdown');
+  if(!dd) return;
+  const trimmed = (query || '').trim();
+  if(!trimmed){
+    dd.classList.add('hidden');
+    dd.innerHTML = '';
+    return;
+  }
+  const normQ = normalizeArabic(trimmed);
+  const tokens = normQ.split(/\s+/).filter(Boolean);
+  const items = getAllAreaItemsFlat().filter(it => {
+    const hay = normalizeArabic(it.name + ' ' + it.sheetTitle + ' ' + it.buildYear + ' ' + it.area);
+    return tokens.every(t => hay.includes(t));
+  }).slice(0, 18);
+
+  if(!items.length){
+    dd.innerHTML = `<div class="prop-empty">لا توجد مطابقة داخل المساحات</div>`;
+    dd.classList.remove('hidden');
+    return;
+  }
+
+  dd.innerHTML = items.map((it, idx) => `
+    <button type="button" class="prop-option" data-idx="${idx}">
+      <span class="prop-opt-name">${escapeHtml(it.name)}</span>
+      <span class="prop-opt-meta">
+        <span>التقييم: ${escapeHtml(it.evalYear || '2027')}</span>
+        <span>الإنشاء: ${escapeHtml(it.buildYear || '-')}</span>
+        <span>المساحة: ${escapeHtml(it.area || '-')} م²</span>
+      </span>
+    </button>
+  `).join('');
+  dd.classList.remove('hidden');
+
+  dd.querySelectorAll('.prop-option').forEach((btn, idx) => {
+    btn.addEventListener('mousedown', function(e){
+      e.preventDefault();
+      const chosen = items[idx];
+      if(!chosen) return;
+      document.getElementById('propertyName').value = chosen.name;
+      document.getElementById('evalYear').value = chosen.evalYear || '2027';
+      document.getElementById('buildYear').value = chosen.buildYear || '';
+      document.getElementById('area').value = chosen.area || '';
+      document.getElementById('buildingPrice').value = chosen.buildPrice || '';
+      document.getElementById('landPrice').value = chosen.landPrice || '';
+      handleYearInput();
+      handleAreaInput();
+      dd.classList.add('hidden');
+    });
+  });
+}
+
+function renderAreasSheets(query = ''){
+  const container = document.getElementById('areasSheetsContainer');
+  const countLabel = document.getElementById('areasCountLabel');
+  const clearBtn = document.getElementById('areasClearBtn');
+  if(!container) return;
+
+  const trimmed = (query || '').trim();
+  if(clearBtn) clearBtn.classList.toggle('hidden', !trimmed);
+  const normQ = normalizeArabic(trimmed);
+  const tokens = normQ ? normQ.split(/\s+/).filter(Boolean) : [];
+
+  let totalItems = 0, shownItems = 0, html = '';
+
+  areasSheetsData.forEach((sheet, sIdx) => {
+    const matchedRows = [];
+    sheet.rows.forEach((row, rIdx) => {
+      totalItems++;
+      const hay = normalizeArabic([sheet.title, sheet.subtitle, row.name, row.buildYear, row.evalYear, row.area, row.buildPrice, row.landPrice, row.usage].join(' '));
+      if(!tokens.length || tokens.every(t => hay.includes(t))){
+        shownItems++;
+        matchedRows.push({ row, rIdx });
+      }
+    });
+    if(!matchedRows.length) return;
+
+    const rowsHtml = matchedRows.map(({ row, rIdx }) => `
+      <tr>
+        <td style="min-width:170px"><input type="text" class="area-cell-input name-inp" data-s="${sIdx}" data-r="${rIdx}" data-f="name" value="${escapeHtml(row.name || '')}" /></td>
+        <td style="width:82px"><input type="text" class="area-cell-input num-inp" data-s="${sIdx}" data-r="${rIdx}" data-f="buildYear" value="${escapeHtml(row.buildYear || '')}" placeholder="سنة" /></td>
+        <td style="width:82px"><input type="text" class="area-cell-input num-inp" data-s="${sIdx}" data-r="${rIdx}" data-f="evalYear" value="${escapeHtml(row.evalYear || '2027')}" placeholder="2027" /></td>
+        <td style="width:92px"><input type="text" class="area-cell-input num-inp" data-s="${sIdx}" data-r="${rIdx}" data-f="area" value="${escapeHtml(row.area || '')}" placeholder="م²" /></td>
+        <td style="width:98px"><input type="text" class="area-cell-input num-inp" data-s="${sIdx}" data-r="${rIdx}" data-f="buildPrice" value="${escapeHtml(row.buildPrice || '')}" placeholder="سعر المتر" /></td>
+        <td style="width:98px"><input type="text" class="area-cell-input num-inp" data-s="${sIdx}" data-r="${rIdx}" data-f="landPrice" value="${escapeHtml(row.landPrice || '')}" placeholder="إن وجد" /></td>
+      </tr>
+    `).join('');
+
+    const totalsHtml = (sheet.totals && sheet.totals.length) ? `
+      <div class="areas-totals-box">
+        <div class="areas-totals-title">📊 بيان الإجماليات</div>
+        <div class="areas-totals-grid">
+          ${sheet.totals.map(t => `<div class="areas-total-chip"><span>${escapeHtml(t.label)}</span><strong>${escapeHtml(t.value)}</strong></div>`).join('')}
+        </div>
+      </div>` : '';
+
+    html += `
+      <div class="areas-sheet-card">
+        <div class="areas-sheet-head">
+          <div>
+            <div class="areas-sheet-title">${escapeHtml(sheet.title)}</div>
+            <div class="areas-sheet-sub">${escapeHtml(sheet.subtitle)}</div>
+          </div>
+          <span class="areas-sheet-page">${escapeHtml(sheet.pageBadge)} • ${matchedRows.length} بند</span>
+        </div>
+        <div class="areas-table-scroll">
+          <table class="areas-edit-table">
+            <thead>
+              <tr>
+                <th>البند / اسم المبنى</th>
+                <th>سنة البناء / الإنشاء</th>
+                <th>سنة التقييم</th>
+                <th>المساحة (م²)</th>
+                <th>سعر متر الإنشاء</th>
+                <th>سعر متر الأرض (إن وجد)</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+        ${totalsHtml}
+      </div>`;
+  });
+
+  container.innerHTML = html || `<div class="faq-empty">لا توجد بنود مساحات مطابقة للبحث "${escapeHtml(trimmed)}".</div>`;
+  if(countLabel){
+    countLabel.innerText = tokens.length > 0 ? `نتائج البحث: ${shownItems} من أصل ${totalItems} بند` : `إجمالي البنود: ${totalItems} بند في ${areasSheetsData.length} جداول`;
+  }
+
+  container.querySelectorAll('.area-cell-input').forEach(inp => {
+    inp.addEventListener('input', function(){
+      const s = Number(this.getAttribute('data-s'));
+      const r = Number(this.getAttribute('data-r'));
+      const f = this.getAttribute('data-f');
+      if(areasSheetsData[s] && areasSheetsData[s].rows[r]){
+        areasSheetsData[s].rows[r][f] = this.value;
+        saveAreasData(false);
+      }
     });
   });
 }
 
 const FAQ_DATA = [
-  {
-    cat: "أسئلة عن القانون",
-    items: [
-      {
-        q: "١ - هل الضريبة على العقارات المبنية هي ضريبة جديدة؟",
-        a: "القانون الجديد للضريبة على العقارات المبنية لا يفرض ضريبة جديدة، فهي ضريبة مفروضة بالفعل بموجب القانون رقم ٥٦ لسنة ١٩٥٤، والذي ظل سارياً حتى صدور القانون الجديد. فالمواطنون يدفعون هذه الضريبة تحت مسمى تعارف المجتمع على أنه «العوايد»، وهو في الأصل الضريبة على العقارات المبنية، وتُفرض وفقاً للقانون السابق رقم ٥٦ لسنة ١٩٥٤ كنسبة من القيمة الإيجارية للعقار بسعر ١٠٪ للوحدات غير السكنية ووفقاً للشرائح التصاعدية بالنسبة للوحدات السكنية بسعر يبدأ من ١٠٪ ويصل لأعلى معدلاته في الشريحة الأعلى بسعر ٤٠٪. ولم يخرج القانون الجديد عن الأساس الذي تُفرض عليه الضريبة، فالضريبة تُفرض على القيمة الإيجارية للعقارات، وإنما يأتي الاختلاف الأساسي بين القانونين في أن القانون الجديد يأخذ بالحد الأدنى لمعدلات الضريبة بسعر ١٠٪."
-      }
-    ]
-  },
-  {
-    cat: "أسئلة عن التصالح الضريبي",
-    items: [
-      {
-        q: "٢ - كيف يتعامل القانون الجديد مع أصحاب العقارات التي لم يسبق تسجيلها لدى مصلحة الضرائب العقارية؟",
-        a: "لبناء علاقة تقوم على الثقة بين المجتمع الضريبي والمصلحة، نص القانون صراحة على إعفاء المكلفين غير المسجلين بأجهزة الضرائب العقارية من سداد أي أعباء تترتب على الضريبة عن السنوات السابقة، بشرط التقدم بإقرارات عن عقاراتهم خلال سنة من تاريخ العمل بهذا القانون لمحاسبته ضريبياً بأثر فوري وليس بأثر رجعي."
-      }
-    ]
-  },
-  {
-    cat: "أسئلة عن المكلفين بأداء الضريبة",
-    items: [
-      {
-        q: "٣ - من هو المكلف بأداء الضريبة؟",
-        a: "المكلف بأداء الضريبة هو مالك العقار المبني أو من له عليه حق عيني بالانتفاع أو بالاستغلال، سواء كان شخصاً طبيعياً أو اعتبارياً، ويكون الممثل القانوني للشخص الاعتباري أو للشخص الطبيعي غير كامل الأهلية مكلفاً بأداء الضريبة نيابة عن من يمثله."
-      },
-      {
-        q: "٤ - من المسئول عن سداد الضريبة المالك أم المستأجر؟",
-        a: "يؤكد القانون على أن المالك أو من له حق عيني بالانتفاع أو بالاستغلال هو المكلف بأداء الضريبة على العقارات المبنية. أي أن المستأجر لا يعد أحد المكلفين بأداء هذه الضريبة، كما أنه لا يجوز الرجوع على المستأجر لسداد الضريبة إلا في حدود الأجرة المستحقة عليه وبعد رفض المالك سدادها وبعد أن تُخطره مصلحة الضرائب العقارية بذلك بكتاب موصى عليه بعلم الوصول. وفي هذه الحالة يُعد الإيصال الذي يحصل عليه المستأجر بما يفيد تحصيل الضريبة منه إيصالاً من المكلف بأداء الضريبة باستيفائه للأجرة المستحقة له وفي حدود ما تم أداؤه للمصلحة، وبالتالي لا يجوز للمالك الرجوع على المستأجر بطلب الأجرة المسددة منه لجهة التحصيل أو إقامة دعاوى قضائية بطرده لعدم سداد الأجرة."
-      }
-    ]
-  },
-  {
-    cat: "أسئلة عن نطاق سريان الضريبة (الخضوع للضريبة)",
-    items: [
-      {
-        q: "٥ - ما هي العقارات التي ستخضع لهذه الضريبة؟",
-        a: "تسري هذه الضريبة على كافة العقارات المبنية المقامة على أرض مصر عدا غير الخاضعة للضريبة، سواء كانت مؤجرة أو يقيم فيها المالك المكلف بأداء الضريبة بنفسه، وسواء كانت تامة ومشغولة أو تامة وغير مشغولة أو مشغولة على غير إتمام. ويعني هذا أن كافة المباني القائمة حالياً خاضعة للضريبة سواء كانت فيلات مبنية أو عمارات أو عوامات أو شاليهات أياً كان موقعها الجغرافي. وتُفرض الضريبة أيضاً على الأراضي الفضاء المستغلة (جراجات - مشاتل - مؤجرة وغيرها) على أن تُرفع الضريبة إذا أصبحت الأراضي الفضاء غير مستغلة. كما تخضع للضريبة التركيبات التي تقام على أسطح أو واجهات العقارات إذا كانت مؤجرة أو كان التركيب مقابل نفع أو أجر. والمقصود بالعقار في القانون الجديد هو كل وحدة سكنية في المبنى وليس المبنى بالكامل."
-      },
-      {
-        q: "٦ - ما هو موقف العقارات التامة وغير المشغولة؟",
-        a: "طالما أن المبنى قد أقيم وأصبح تام البناء فإنه سيخضع للضريبة على العقارات المبنية حتى وإن ظل غير مشغول، ومن ثم فإن القانون الجديد لم يعالج حالات الخلو فلا مجال هنا للقول برفع الضريبة عن الوحدات التي يتم إخلاؤها."
-      },
-      {
-        q: "٧ - هل سيتم فرض هذه الضريبة على الأراضي الفضاء؟",
-        a: "لا يتم فرض الضريبة على الأراضي الفضاء طالما لم يتم استغلالها، فإذا ما قام المكلف بأداء الضريبة باستغلالها بأي نوع من أنواع الاستغلال فإنها تخضع للضريبة سواء كانت ملحقة بالمباني أو مستقلة أو غير مسورة."
-      }
-    ]
-  },
-  {
-    cat: "أسئلة عن عدم الخضوع للضريبة",
-    items: [
-      {
-        q: "٨ - ما هي حالات عدم الخضوع للضريبة؟",
-        a: "حددت المادة (١١) من القانون ١٩٦ لسنة ٢٠٠٨ حالات عدم الخضوع للضريبة وهي:",
-        bullets: [
-          "العقارات المبنية المملوكة للدولة والمخصصة لغرض ذي نفع عام، وكذا العقارات المبنية المملوكة للدولة ملكية خاصة على أن تخضع للضريبة من أول الشهر التالي لتاريخ التصرف فيها للأفراد أو للأشخاص الاعتبارية.",
-          "الأبنية المخصصة لإقامة الشعائر الدينية أو لتعليم الدين.",
-          "العقارات المبنية التي تُنزع ملكيتها للمنفعة العامة وذلك من تاريخ الاستيلاء الفعلي بواسطة الجهات التي نزعت ملكيتها.",
-          "الأحواش ومباني الجبانات."
-        ]
-      },
-      {
-        q: "٩ - هل العقارات المملوكة للهيئات الحكومية تخضع للضريبة؟",
-        a: "الهيئات الحكومية المملوكة للدولة لا تخضع للضريبة إذا كانت مخصصة لغرض النفع العام."
-      },
-      {
-        q: "١٠ - هل العقارات المملوكة للدولة ملكية خاصة تخضع للضريبة أم لا؟",
-        a: "العقارات المملوكة للدولة ملكية خاصة لا تخضع للضريبة وفقاً لحكم المادة (١١) من القانون ١٩٦ لسنة ٢٠٠٨، ولكن إذا ما تصرفت الدولة في ملكيتها الخاصة بالبيع مثلاً للأفراد والشركات فإنها تخضع للضريبة اعتباراً من أول الشهر التالي لتاريخ التصرف."
-      }
-    ]
-  },
-  {
-    cat: "أسئلة عن تقديرات القيمة الإيجارية والجهة المختصة بها وأسس التقدير",
-    items: [
-      {
-        q: "١١ - ما هي أسس تقدير القيمة الإيجارية المتخذة أساساً لحساب الضريبة على العقارات المبنية؟",
-        a: "تُقدّر القيمة الإيجارية للعقارات المبنية بمعرفة لجان الحصر والتقدير المنصوص عليها في المادة (١٣) من القانون، وذلك بعد تقسيمها وفقاً لأسس وقواعد التقييم التي تعتمدها لجان الحصر والتقدير."
-      },
-      {
-        q: "١٢ - ما هو سعر الضريبة؟",
-        a: "سعر الضريبة ١٠٪ من القيمة الإيجارية السنوية للوحدات السكنية وغير السكنية."
-      },
-      {
-        q: "١٣ - ما هي مصاريف الصيانة التي يتم استبعادها من حساب الضريبة؟",
-        a: "يتم استبعاد ٣٠٪ مقابل مصاريف الصيانة للمباني السكنية، و٣٢٪ مقابل تلك المصاريف للمباني غير السكنية."
-      },
-      {
-        q: "١٤ - ما هي الجهة التي ستتولى تقدير القيمة الإيجارية للعقارات؟",
-        a: "تتولى تقدير القيمة الإيجارية لجان تسمى (لجان الحصر والتقدير) تُشكّل برئاسة مندوب عن مصلحة الضرائب العقارية، كما أن دور اللجان محدود جداً في التأثير على القيمة الإيجارية لأن التقدير يُحدّد بعد وضع بيانات إقرار الممول الذي يحررها بنفسه وكذا بيانات الحصر التي تمت بمعرفة اللجنة في النماذج الرياضية المعدة لغرض التقدير داخل الحواسب التي تُخرج نتائجها التي تمثل الواقع بنسبة كبيرة جداً."
-      },
-      {
-        q: "١٥ - ما الذي يضمن أن تقديرات هذه اللجان لا يشوبها الفساد والرشوة؟",
-        a: "ستقوم اللجان بالتحقق من مجموعة كبيرة من المواصفات الموضوعية لمكان العقار (مثل عرض الشارع وهل به أشجار أم لا وهل مرصوف رصفاً جيداً أو لا وهل يطل على حديقة أو نهر أو بحر أو غيره) وطبيعة مواد البناء وتاريخ البناء وطبيعة الحي المقام فيه العقار (وهل به مرافق أم لا وهل هي مصانة وهل تصل المرافق لكافة الوحدات)، كما سيتم عمل استطلاع لأسعار الإيجارات السارية في المنطقة التي يقع فيها العقار وأسعار البيع للعقارات في المنطقة خلال الخمس سنوات السابقة على تاريخ التقييم. ولا تقوم اللجنة بإجراءات تقدير القيمة الإيجارية بل يتم تحديدها مركزياً بواسطة حسابات وبرامج آلية."
-      },
-      {
-        q: "١٦ - هل هناك تأثير للجان الحصر والتقدير على القيمة الإيجارية (وعاء الضريبة)؟",
-        a: "دور اللجان محدود جداً في التأثير على القيمة الإيجارية لسببين هما: أولاً لأن تشكيلها برئاسة مندوب عن مصلحة الضرائب العقارية وعضوية مندوب عن المحافظة الواقع بها العقار وأحد المكلفين بأداء الضريبة في نطاق اختصاص اللجنة يختارهما المحافظ المختص. وثانياً لأن التقدير يُحدّد بعد وضع بيانات إقرار الممول الذي يحرره لنفسه وكذا بيانات الحصر التي تمت بمعرفة اللجنة وفقاً لعوامل التقدير المحددة باللائحة التنفيذية للقانون، وهذه البيانات يتم إفراغها في النماذج الرياضية المعدة لغرض التقدير داخل الحواسب التي تُخرج نتائجها ممثلة للواقع بنسبة كبيرة."
-      },
-      {
-        q: "١٧ - هل القيمة الإيجارية (وعاء الضريبة) في هذا القانون هي ذاتها الإيجارات الجديدة؟",
-        a: "هناك اختلاف كبير بين الاثنين حيث أن الإيجارات الجديدة تحكمها العلاقة الإيجارية بين المالك والمستأجر وفق أحكام القانون ٤ لسنة ١٩٩٦ وتُطبق بشأنها أحكام القانون المدني وتُسري عليها نصوص وأحكام ومبادئ القانون المدني مثل (العقد شريعة المتعاقدين) من حيث القيمة الإيجارية المتفق عليها في العقد المبرم بين المالك والمستأجر ومدة العقد وكلها تكون رضائية بين طرفي العقد بحيث يمكن زيادة القيمة الإيجارية في أي وقت حسبما يتراءى للمالك والمستأجر. أما بالنسبة للقيمة الإيجارية في هذا القانون فتُحدّدها لجان الحصر والتقدير بمراعاة الأسس الواردة في القانون ولائحته التنفيذية والتي قد تُقدّر بأقل من القيمة الإيجارية المتفق عليها بين المالك والمستأجر، فهي قيمة إيجارية حكمية وافتراضية بقصد تحديد وعاء الضريبة تمهيداً لاحتسابها وليس معياراً لتنظيم العلاقة بين المالك والمستأجر."
-      }
-    ]
-  },
-  {
-    cat: "أسئلة عن مدة الحصر العام وإعادة التقدير",
-    items: [
-      {
-        q: "١٨ - ما هي المدة التي سيظل التقدير سارياً خلالها؟ وما هي أسس تحديد هذه المدة؟",
-        a: "المدة التي سيظل التقدير سارياً خلالها هي خمس سنوات (نهاية ديسمبر ٢٠١٨) يُعاد بعدها التقدير، وقد حُدّدت هذه المدة لملاحقة التغييرات الاقتصادية المطردة كما أنها فترة زمنية تتناسب مع أوضاع سوق العقارات في مصر بما يضمن عدم تزايد الفجوة بشكل واسع بين العقارات خلال التقديرات المتتالية."
-      },
-      {
-        q: "١٩ - هل ستتضاعف الضريبة بعد مدى مدة التقدير المحددة بخمس سنوات في هذا القانون؟",
-        a: "حدّد المشروع في هذا القانون حداً أقصى لزيادة القيمة الإيجارية بقدر ٣٠٪ عن القيمة التقديرية المقدرة في الخمس سنوات السابقة للوحدات السكنية و٤٥٪ لغير السكني."
-      },
-      {
-        q: "٢٠ - كيف يتم حماية الممول من أي زيادة كبيرة في الضريبة عند إعادة تقييم العقار؟",
-        a: "حدّد المشروع في القانون حداً أقصى لزيادة القيمة الإيجارية (وعاء الضريبة)، فقد نص صراحة على عدم جواز أن يترتب على إعادة التقدير كل خمس سنوات زيادة في قيمة الضريبة تزيد على ٣٠٪ للوحدات السكنية و٤٥٪ للوحدات غير السكنية، وهو ما يعني أن الزيادة السنوية في القيم الإيجارية المقدرة لأغراض الضريبة لن تتعدى في المتوسط ٥,٣٪ للوحدات السكنية ونحو ٧,٥٪ لغير ذلك من العقارات حيث أنها زيادة تتراكم على مدار الخمس سنوات."
-      }
-    ]
-  },
-  {
-    cat: "أسئلة نشر وإعلان وإخطار الممول بالتقديرات وحقه في الطعن عليها",
-    items: [
-      {
-        q: "٢١ - كيف يعلم المكلف بالضريبة التي تقررت على عقاره؟",
-        a: "قرّر المشروع في هذا القانون الإعلان عن تقديرات القيمة الإيجارية (وعاء الضريبة) بعد اعتمادها من وزير المالية وذلك في كافة الأماكن التي يتردد عليها غالبية المكلفين وسوف تُحدّد اللائحة التنفيذية تلك الأماكن (كمقار المحافظات ومجالس المدن والأحياء ومراكز الشرطة... إلخ)، هذا فضلاً عن النشر عن إتمام هذه التقديرات في الجريدة الرسمية، بالإضافة إلى إخطار المكلف بأداء الضريبة بتلك التقديرات والضريبة بكتاب موصى عليه بعلم الوصول أو من خلال الصراف على العنوان الثابت بالمأمورية المختصة أو على العنوان المختار الوارد بالإقرار المقدم منه."
-      },
-      {
-        q: "٢٢ - هل يحق للمكلف الطعن على تقديرات القيمة الإيجارية (وعاء الضريبة) والضريبة التي أُعلن بها؟ وكيف؟",
-        a: "إذا ما رأى المكلف بأداء الضريبة أن القيمة الإيجارية التي قدرتها لجان الحصر والتقدير ومن ثم الضريبة أن فيها مغالاة وزيادة عما هو قائم أو مرضٍ بالنسبة له، فله الحق في الطعن أولاً أمام لجان الطعن المشكلة وفقاً لهذا القانون بكل محافظة، وثانياً له الحق أيضاً في اللجوء للقضاء الإداري، وعلى المكلف تقديم طعنه للمديرية أو المأمورية مع سداد تأمين لجدية الطعن مقداره خمسون جنيهاً لنظر طعنه."
-      },
-      {
-        q: "٢٣ - يتخوف البعض من عدم حيادية لجان الطعن؟",
-        a: "إذا ما نظرنا لتشكيل تلك اللجان يستبين منه أن رئيس اللجنة من أحد ذوي الخبرة من غير العاملين الحاليين أو السابقين في الضرائب العقارية ويوجد بها عضو فقط يمثل جهة ربط وتحصيل الضريبة ومهندس استشاري في المجال الإنشائي أو أحد خبراء التقييم العقاري ترشحهما نقابة المهندسين أو الهيئة العامة للرقابة المالية أو البنك المركزي من بين المقيدين في سجلات النقابة أو الهيئة أو البنك، على أن يكون المرشح منها في عضوية اللجنة من بين المكلفين في نطاق اختصاص اللجنة. هذا فضلاً عن عدم جواز الجمع بين عضوية لجنة الحصر والتقدير وعضوية لجان الطعن لضمان الحيادية والشفافية."
-      }
-    ]
-  },
-  {
-    cat: "أسئلة عن الازدواج الضريبي بين (الأطيان الزراعية والعقارات المبنية)",
-    items: [
-      {
-        q: "٢٤ - ما موقف العقارات المقامة على أرض زراعية مربوطة بضريبة الأطيان؟",
-        a: "تسري الضريبة على العقارات المبنية المقامة على الأراضي الزراعية على أن تُرفع عنها ضريبة الأطيان منعاً للازدواج الضريبي، وذلك كله بمراعاة أحكام قوانين حماية الرقعة الزراعية والتي تتيح البناء على هذا النوع من الأراضي بشروط محددة في هذه القوانين."
-      },
-      {
-        q: "٢٥ - ما هي العلاقة بين ضريبة الأطيان المفروضة على الأراضي الزراعية والضريبة على العقارات المبنية؟",
-        a: "اهتم القانون الجديد للضريبة على العقارات المبنية بالقضاء على أية علاقة قد تسهم في خلق نوع من التداخل بين أحكام الضريبة على العقارات المبنية والضريبة على الأراضي الزراعية، فقد نص القانون الجديد على رفع ضريبة الأطيان في حالة خضوع العقارات المبنية المقامة على الأراضي الزراعية للضريبة على العقارات المبنية. كما ألغى هذا القانون ضريبة الدخل المفروضة على إيرادات الثروة العقارية الناتجة عن الأراضي الزراعية بموجب قانون الضريبة على الدخل الصادر بالقانون رقم ٩١ لسنة ٢٠٠٥."
-      }
-    ]
-  },
-  {
-    cat: "أسئلة عن الإقرارات الضريبية",
-    items: [
-      {
-        q: "٢٦ - من المكلف بتقديم الإقرار الضريبي؟",
-        a: "كل مكلف بأداء الضريبة هو الملزم بتقديم الإقرار الضريبي، ومن ثم فمالك العقار المبني أو من له عليه حق عيني بالانتفاع أو بالاستغلال، سواء كان شخصاً طبيعياً أو اعتبارياً، ويكون الممثل القانوني للشخص الاعتباري أو للشخص الطبيعي غير كامل الأهلية مكلفاً بأداء الضريبة نيابة عن من يمثله، هم الملزمون بتقديم الإقرار الضريبي."
-      },
-      {
-        q: "٢٧ - هل المستأجر ملزم بتقديم الإقرار؟",
-        a: "المستأجر ليس مالكاً أو منتفعاً أو مستغلاً للعقار، ومن ثم فهو غير ملزم بتقديم الإقرار."
-      },
-      {
-        q: "٢٨ - كيف يتم تقديم الإقرار ممن يملك عدة وحدات في عقار واحد، ومن يملك وحدة واحدة في ذات العقار؟",
-        a: "كل مالك لعقار أو وحدة في عقار ملزم بتقديم إقرار ضريبي عما يملكه. بالنسبة لمن يملك عدة وحدات في عقار فعليه تقديم إقرار واحد على أن يقدم عدة استمارات بعدد الوحدات التي يمتلكها (صفحة ٥ من الإقرار)، وبالنسبة لمن يملك وحدة واحدة في ذات العقار فيقدم إقراراً عن هذه الوحدة."
-      },
-      {
-        q: "٢٩ - متى يقدم المكلف إقراره الضريبي وهل يقدم سنوياً مثل الضرائب على الدخل؟",
-        a: "يقدم المكلف إقراره الضريبي في حالة الحصر الخمسي مرة واحدة كل خمس سنوات وذلك في النصف الثاني من السنة السابقة للحصر عن كل من العقارات التي يملكها أو ينتفع بها. أما إذا كان عقاره مستجداً أو أضاف وحدات على عقاره (بناء أدوار أخرى - تعلية) وكان عقاره قد سبق حصره أو أحدث في عقاره تعديلات أثرت على القيمة الإيجارية أو استغل أرضاً كانت فضاء فيجب عليه تقديم إقرار في موعد أقصاه نهاية شهر ديسمبر من السنة التي حدثت أو طرأت فيها أو عليها تلك المستجدات."
-      },
-      {
-        q: "٣٠ - هل يمكن للمكلف بأداء الضريبة أن يوكل أحداً غيره لاستلام الإقرار وتسليمه؟",
-        a: "يمكن للمكلف إنابة غيره في استلام الإقرار وتسليمه للمأمورية المختصة شريطة قيامه بتحرير الإقرار والتوقيع عليه وعلى مسئوليته."
-      },
-      {
-        q: "٣١ - هل يتم تقديم إقرار عن الوحدة المعفاة من الضريبة؟",
-        a: "نعم يتم تقديم الإقرار عن الوحدة المعفاة من الضريبة، على أن يتم اتخاذ إجراءات الإعفاء نحوها وفقاً لأحكام القانون."
-      },
-      {
-        q: "٣٢ - ما هي الحالات التي لا يتم تقديم إقرارات ضريبة عنها؟",
-        a: "لا يتم تقديم الإقرارات الضريبية عن الوحدات غير الخاضعة للضريبة العقارية والتي حددها القانون في المادة ١١ منه وهي:",
-        bullets: [
-          "العقارات المبنية المملوكة للدولة والمخصصة لغرض ذي نفع عام، وكذا العقارات المبنية المملوكة للدولة ملكية خاصة على أن تخضع للضريبة من أول الشهر التالي لتاريخ التصرف فيها للأفراد أو للأشخاص الاعتبارية.",
-          "الأبنية المخصصة لإقامة الشعائر الدينية أو لتعليم الدين.",
-          "العقارات المبنية التي تُنزع ملكيتها للمنفعة العامة وذلك من تاريخ الاستيلاء الفعلي بواسطة الجهات التي نزعت ملكيتها.",
-          "الأحواش ومباني الجبانات.",
-          "كما لا يتم تقديم الإقرارات عن الوحدات تحت الإنشاء (غير التامة وغير المشغولة)."
-        ]
-      },
-      {
-        q: "٣٣ - أين يتم تقديم الإقرارات الضريبية؟",
-        a: "الأصل أن يتم تقديم الإقرارات إلى مأمورية الضرائب العقارية الواقع في دائرتها العقار، ولكن تيسيراً على الممولين الذين يمتلكون عدة وحدات في بعض المحافظات فيمكنهم تقديم الإقرارات الضريبية في أي محافظة."
-      },
-      {
-        q: "٣٤ - هل يحق لأي فرد من أفراد الأسرة تقديم الإقرار الخاص بوالدي أم هناك ضرورة في وجود توكيل رسمي منه؟",
-        a: "لابد من وجود توكيل رسمي من الوالد، أو أن يتقدم بنفسه لتقديم الإقرار."
-      },
-      {
-        q: "٣٥ - أمتلك أنا وأخواتي عقاراً نؤجر وحداته موسمياً وليس بشكل دائم فهل نذكر الإيجار الموسمي في الإقرار الضريبي ومن ثم نحاسب ضريبياً على أنه مؤجر طوال العام؟",
-        a: "الضريبة العقارية ضريبة عينية تُفرض على العقار ذاته وليس على الإيراد الذي يدره العقار، ويتم تقدير القيمة الإيجارية السنوية (وعاء الضريبة) بمعرفة لجان الحصر والتقدير وفقاً لمعايير وأسس معينة تضمنها القانون."
-      },
-      {
-        q: "٣٦ - أقيم أنا وأخواتي في ستة وحدات بالعقار كملاك فأي إيجار أذكره في الإقرار الضريبي؟",
-        a: "تُترك الخانة الخاصة بالإيجار (قديم - مفروش - وأخرى جديد) وكذلك الخانة الخاصة بالقيمة الإيجارية خالية دون ذكر أي بيانات طالما أنكم مالكين ولستم مستأجرين."
-      },
-      {
-        q: "٣٧ - لدي شقة ببولاق الدكرور وفيلا بالهرم وعمارة بالعجوزة، فهل يتم تقديم إقرار واحد أم إقرار عن كل وحدة، وهل يتم تقديم الإقرارات جميعها في مقر واحد؟",
-        a: "يتم تقديم إقرار عن كل وحدة على حدة، ويمكن تقديم الإقرارات جميعها في مأمورية واحدة من الثلاث مأموريات والتي تتبع جميعها مديرية الضرائب العقارية بالجيزة أو (أقرب مأمورية إلى محل الإقامة الدائم)."
-      },
-      {
-        q: "٣٨ - أمتلك عمارة بالسادس من أكتوبر غير مشغولة عبارة عن خرسانات وطوب أحمر وليس بها كهرباء فهل يتم تقديم إقرار لها؟",
-        a: "لا يتم تقديم إقرار عن هذه العمارة الكائنة بمحافظة السادس من أكتوبر لكونها تحت التشطيب وغير مشغولة."
-      },
-      {
-        q: "٣٩ - أملك شقة تابعة للتعاونيات ولم يتم سداد الأقساط عنها بالكامل حتى الآن هل يتم تقديم إقرار ضريبي لها؟",
-        a: "عليك أن تتقدم بإقرار ضريبي عن هذه الشقة بصفتك مالكاً لحق الانتفاع عنها."
-      },
-      {
-        q: "٤٠ - عندي محل تمليك لم يتم استلامه حتى الآن وما زال تحت التشطيب هل يتم تقديم إقرار ضريبي له؟",
-        a: "لا يتم تقديم الإقرار عن المحل طالما أنه تحت التشطيب وغير مشغول منك."
-      },
-      {
-        q: "٤١ - شخص يملك وحدة بمساكن شيراتون بعقد تمليك من شركة مصر الجديدة للإسكان والتعمير هل ملزم بتقديم إقرار باسمه أو أن الشركة المالكة هي الملزمة بتقديم الإقرار؟",
-        a: "يلتزم بتقديم إقرار عن الوحدة طالما أنه مالكها بعقد تمليك من الشركة البائعة."
-      },
-      {
-        q: "٤٢ - عقار يملكه ورثة قام أحد الورثة بشراء وحدة بموجب عقد موقع من باقي الورثة وسدد ثمنه وأصبحت الوحدة ملكه هل ملزم بتقديم إقرار منفصل باسمه أم يدخل ضمن إقرار العقار بمعنى آخر موقف العقار الذي به جزء مؤجر للغير وبعض الوحدات تمليك للغير؟",
-        a: "يلتزم الوارث بتقديم إقرار منفصل عن الوحدة التي اشتراها من باقي الورثة، أما باقي العقار فيلتزم أحد الورثة بملء إقرار واحد عن الوحدات المؤجرة للغير وذلك بتعدد الصفحات الخاصة ببيانات الوحدات بمحتوى العقار المشار إليه، والمباعة تمليك يلتزم مالكيها بتقديم إقرارات كل فيما يخصه."
-      },
-      {
-        q: "٤٣ - أملك أنا وأخواتي جراجاً في عمارة سكنية ويتم استغلاله مقابل أجر ولا أملك أي وحدات أخرى بالعمارة فهل يخضع هذا الجراج للضريبة، وهل سيتم تقديم إقرار ضريبي عنه؟",
-        a: "نعم يخضع هذا الجراج للضريبة العقارية باعتباره جراجاً عاماً ويتم استغلاله مقابل أجر، وعليكم تقديم إقرار ضريبي عنه بصفتكم ملاكاً لهذا الجراج مع إرفاق عقد الإيجار."
-      },
-      {
-        q: "٤٤ - ما هو وضع تقديم الإقرارات عن المباني التي تحت الإنشاء (تمت إقامة هيكل خرساني فقط) وتوقف المالك عن إتمام البناء؟",
-        a: "طالما أن المبنى تحت الإنشاء فإن هذه المباني لا يتم تقديم إقرارات ضريبية عنها لكونها غير خاضعة للضريبة عن العقارات المبنية."
-      },
-      {
-        q: "٤٥ - ما هو وضع تقديم الإقرارات عن الوحدات التي يمتلك فيها المالك المبنى دون الأرض؛ لأن البائع باع الوحدة دون حق المشتري في تلك الأرض (حق الانتفاع فقط) مثل أراضي القوات المسلحة؟",
-        a: "يتم تقديم الإقرار عن الوحدة ملكك، وإن كان لك حق انتفاع فقط فيتم تقديم الإقرار عن الوحدة بصفتك منتفعاً لها."
-      },
-      {
-        q: "٤٦ - ما هو وضع المالك الذي لديه عدة وحدات سكنية في مناطق متفرقة (القاهرة، الساحل الشمالي، الغردقة) هل سيقدم إقرار الحصر لكل مأمورية على حدة؟",
-        a: "تسهيلاً على مقدمي الإقرارات فيمكن تقديم الإقرارات المتنوعة لعدة وحدات سكنية كائنة في محافظات مختلفة في أحد المحافظات التابع لها العقار."
-      }
-    ]
-  },
-  {
-    cat: "أسئلة عن الإعفاءات الضريبية",
-    items: [
-      {
-        q: "٤٧ - ما هي الإعفاءات التي أقرها القانون الجديد عليها؟",
-        a: "حرص القانون على منح العديد من التيسيرات والإعفاءات الضريبية لبعض العقارات المبنية لطبيعة استخدامها وكذا لكافة العقارات المبنية الخاضعة للضريبة حيث قرر المشرع الإعفاءات التالية وفقاً لنص المادة (١٨) من القانون:",
-        bullets: [
-          "الأبنية المملوكة للجمعيات المسجلة وفقاً للقانون والمنظمات العمالية المخصصة لمكاتب إداراتها أو لممارسة الأغراض التي أنشئت من أجلها.",
-          "أبنية المؤسسات التعليمية والمستشفيات والمستوصفات والملاجئ والمبرات التي لا تهدف إلى ربح.",
-          "المقار المملوكة للأحزاب السياسية والنقابات المهنية بشرط أن يتم استخدامها في الأغراض المخصصة لها.",
-          "الوحدة العقارية التي يتخذها المكلف سكناً خاصاً رئيسياً له ولأسرته والتي يقل صافي قيمتها الإيجارية السنوية عن ٢٤ ألف جنيه على أن يخضع ما زاد على ذلك للضريبة، وتشمل الأسرة في تطبيق حكم هذا البند المكلف وزوجه والأولاد القصر.",
-          "كل وحدة في عقار مستعملة في أغراض تجارية أو صناعية أو إدارية أو مهنية يقل صافي قيمتها الإيجارية السنوية عن ١٢٠٠ جنيه على أن يخضع ما زاد للضريبة.",
-          "أبنية مراكز الشباب والرياضة المنشأة وفقاً للقوانين المنظمة لها.",
-          "العقارات المملوكة للجهات الحكومية الأجنبية بشرط المعاملة بالمثل.",
-          "الدور المخصصة لاستخدامها في مناسبات اجتماعية دون استهداف الربح.",
-          "أندية وفنادق القوات المسلحة ودور الأسلحة والمجمعات والمراكز الطبية والمستشفيات والعيادات العسكرية والعقارات المبنية في نطاقها وغيرها من الوحدات التي تقترحها هيئة عمليات القوات المسلحة على أن يصدر بتحديدها قرار من وزير الدفاع بالاتفاق مع الوزير المختص، وفي جميع الأحوال لا تخضع أياً من هذه الجهات لأعمال لجان الحصر والتقدير وفقاً لما تقتضيه اعتبارات شئون الدفاع ومتطلبات الأمن القومي."
-        ]
-      },
-      {
-        q: "٤٨ - ما هي الإعفاءات التي أبقى القانون الجديد عليها؟",
-        a: "أبقى القانون الجديد على الإعفاءات المقررة للعقارات المبنية الخاضعة لنظم تحديد الأجرة وفقاً لأحكام القانونين رقمي ٤٩ لسنة ١٩٧٧ و١٣٦ لسنة ١٩٨١ والقوانين الخاصة بإيجار الأماكن الصادرة قبلهما إلى أن يُعاد التقدير لتلك العقارات فور انقضاء العلاقة الإيجارية بإحدى الطرق القانونية، بالإضافة إلى بعض الإعفاءات النوعية لبعض العقارات كمقر الأحزاب والنقابات ومراكز الشباب والرياضة إلخ."
-      },
-      {
-        q: "٤٩ - ما هي شروط إعفاء الأبنية المملوكة للجمعيات والمنظمات العمالية المخصصة لمكاتب إداراتها أو لممارسة الأغراض التي أنشئت من أجلها؟",
-        a: "يُشترط لإعفاء الأبنية المملوكة للجمعيات والمنظمات العمالية المخصصة لمكاتب إداراتها أو لممارسة الأغراض التي أنشئت من أجلها ما يأتي: (١) أن تكون الجمعيات مسجلة وفقاً للقانون، و(٢) أن تكون الأبنية مملوكة لهذه الجمعيات أو المنظمات العمالية ومخصصة لمكاتب الإدارة أو لممارسة الأغراض التي أنشئت من أجلها. أما العقارات المملوكة لتلك الجمعيات أو المنظمات العمالية وتحقق ريعاً، وكذلك الشقق أو الدكاكين الملحقة بها والمؤجرة للغير فلا تُعفى من الضريبة."
-      },
-      {
-        q: "٥٠ - ما هي شروط إعفاء المؤسسات التعليمية والمستشفيات والمستوصفات والملاجئ والمبرات؟",
-        a: "يُشترط لإعفاؤها ما يلي:",
-        bullets: [
-          "أن تكون المؤسسات التعليمية خاضعة لإشراف وزارة التربية والتعليم أو التعليم العالي أو الأزهر الشريف.",
-          "أن تكون المستشفيات والمستوصفات والمبرات مرخصاً بها من وزارة الصحة والسكان.",
-          "أن تكون الملاجئ خاضعة لإشراف وزارة الشئون الاجتماعية.",
-          "ألا تهدف إلى الربح."
-        ]
-      },
-      {
-        q: "٥١ - ما هي شروط إعفاء أبنية مراكز الشباب والرياضة المنشأة وفقاً للقانون؟",
-        a: "يُشترط لإعفاء أبنية مراكز الشباب والرياضة المنشأة وفقاً للقانون ما يلي: أن تكون مسجلة وفقاً للقانون، وأن تكون معدة لمزاولة النشاط الشبابي أو الرياضي. أما العقارات والمحلات الملحقة بمركز الشباب والمؤجرة للغير فلا تُعفى من الضريبة."
-      },
-      {
-        q: "٥٢ - ما هي شروط إعفاء العقارات المملوكة للجهات الحكومية الأجنبية؟",
-        a: "يُشترط لإعفاء العقارات المملوكة للجهات الحكومية الأجنبية التحقق من ملكيتها لتلك الجهات، وأن تكون المعاملة بالمثل لدى الدول المالكة لها، فإذا لم يكن للضريبة مثيل في أي من الدول الأجنبية جاز لوزير المالية بعد أخذ رأي وزير الخارجية إعفاء العقارات المملوكة لها من الضريبة."
-      },
-      {
-        q: "٥٣ - ما هي شروط إعفاء الدور المستخدمة في المناسبات الاجتماعية؟",
-        a: "يُشترط لإعفاء الدور المخصصة للاستخدام في مختلف المناسبات الاجتماعية أن تكون لا تهدف إلى تحقيق الربح وذلك بمقتضى شهادة صادرة من الضرائب المصرية."
-      },
-      {
-        q: "٥٤ - ما هو الإجراء المتبع إذا زالت عن العقار أسباب الإعفاء من الضريبة؟",
-        a: "إذا زالت عن أي عقار أسباب الإعفاء من الضريبة وجب على المكلف بأدائها تقديم إقرار للمأمورية الواقع في دائرتها العقار، وذلك خلال ستين يوماً من تاريخ زوال سبب الإعفاء لإعادة ربط العقار بالضريبة اعتباراً من أول يناير من السنة التالية لتاريخ زوال سبب الإعفاء عنه."
-      },
-      {
-        q: "٥٥ - ما هو الوضع بالنسبة للشقق المؤجرة وفقاً للإيجارات القديمة؟",
-        a: "يوجب القانون الجديد الأخذ بالقيم الإيجارية للعقارات المبنية الخاضعة لنظم تحديد الأجرة وكذلك الإعفاءات المقررة لها وفقاً لأحكام القوانين السارية في شأنها، وتشمل القانون رقم ٤٩ لسنة ١٩٧٧ في شأن تأجير وبيع الأماكن وتنظيم العلاقة بين المؤجر والمستأجر، والقانون رقم ١٣٦ لسنة ١٩٨١ في شأن بعض الأحكام الخاصة بتأجير وبيع الأماكن وتنظيم العلاقة بين المؤجر والمستأجر، والقوانين الخاصة بإيجار الأماكن الصادرة قبلهما، ولن يتم تقدير القيم الإيجارية لهذه الوحدات إلا في حالة انقضاء العلاقة الإيجارية لأسباب قانونية وسوف يستفيد من ذلك المالك المقيم والمالك المؤجر."
-      },
-      {
-        q: "٥٦ - هل هناك حدود للإعفاء في هذا القانون؟",
-        a: "يصل حد الإعفاء في القانون الجديد إلى (٢٤٠٠٠ جنيه) من القيمة الإيجارية المقدرة للوحدات السكنية وذلك لكل أسرة عن وحدة واحدة وهو ما يعني أن كل العقارات التي لا تصل قيمتها حالياً في السوق إلى ٢ مليون جنيه ستُعفى من الضريبة. أما بالنسبة للوحدات غير السكنية فكل وحدة في عقار مستعملة في أغراض تجارية أو صناعية أو إدارية أو مهنية يقل صافي قيمتها الإيجارية السنوية عن ١٢٠٠ جنيه على أن يخضع ما زاد للضريبة."
-      }
-    ]
-  },
-  {
-    cat: "أسئلة عن رفع الضريبة",
-    items: [
-      {
-        q: "٥٧ - ما هي حالات الرفع المؤقت للضريبة؟",
-        a: "أجاز المشرع رفع الضريبة كلياً أو جزئياً بحسب الأحوال لبعض الحالات مؤقتاً لحين زوال الأسباب الموجبة لذلك، وقد حصر تلك الحالات في الآتي:",
-        bullets: [
-          "حالة إذا أصبح العقار معفياً وفقاً للمادة (١٨) من القانون والسالف ذكرها.",
-          "حالة تهدم أو تخرب العقار كلياً أو جزئياً إلى درجة تحول دون الانتفاع بالعقار كله أو جزء منه.",
-          "إذا أصبحت الأرض المستقلة عن العقارات المبنية غير مستغلة."
-        ]
-      },
-      {
-        q: "٥٨ - ما هو المطلوب من المكلف إذا ما انطبقت عليه إحدى حالات رفع الضريبة؟",
-        a: "المطلوب من المكلف بأداء الضريبة في حالة انطباق إحدى الحالات السابق ذكرها أن يتقدم بطلب لجهة ربط وتحصيل الضريبة مع سداد تأمين قدره خمسون جنيهاً (لجدية طلبه) مع تقديم ما يدل على أداء آخر قسط مستحق من الضريبة قبل حدوث الحالة محل الطلب. ويُرد التأمين إذا ما قُبل طلبه وتنظر لجان الحصر والتقدير هذا الطلب وتُقرر رفع الضريبة كلياً أو جزئياً إذا ما توافرت شروط إحدى حالات الرفع."
-      },
-      {
-        q: "٥٩ - ما هو الإجراء المتبع في حالة زوال سبب الرفع؟",
-        a: "إذا زالت عن أي عقار أسباب الرفع وجب على المكلف إخطار المأمورية بذلك خلال ستين يوماً من تاريخ زوال سبب الرفع لإعادة ربط العقار بالضريبة التي كانت مفروضة قبل الرفع اعتباراً من أول السنة التالية لزوال سبب الرفع وإلا اعتُبر متهرباً من أداء الضريبة وتُطبق عليه عقوبة التهرب المنصوص عليها في القانون، وللمكلف بأداء الضريبة فقط الحق في الطعن على قرارات هذه اللجان أمام لجنة الطعن."
-      }
-    ]
-  },
-  {
-    cat: "أسئلة عن تحصيل الضريبة",
-    items: [
-      {
-        q: "٦٠ - متى يستحق سداد الضريبة؟",
-        a: "الضريبة تستحق سنوياً وفقاً لهذا القانون اعتباراً من أول يناير للسنة التالية التي تبدأ فيها إجراءات الربط، وتُحصّل الضريبة على قسطين متساويين: الأول حتى نهاية شهر يونيه والثاني حتى نهاية شهر ديسمبر من ذات السنة، ويجوز للمكلف سدادها بالكامل في ميعاد سداد القسط الأول. علماً أن قيمة الضريبة تظل ثابتة لمدة خمس سنوات ثم يصير النظر في إعادة تقديرها بعد انتهاء هذه الفترة إذا ما طرأ على القيمة الإيجارية (وعاء الضريبة) ما يؤثر عليها بالزيادة أو النقصان."
-      },
-      {
-        q: "٦١ - أين سيتم سداد الضريبة العقارية؟",
-        a: "يكون دين الضريبة وفقاً لهذا القانون واجب الأداء في مقر مديريات الضرائب العقارية بالمحافظات والمأموريات التابعة لها دون حاجة إلى مطالبة في مقر المدين."
-      },
-      {
-        q: "٦٢ - كيف يمكن للمكلف سداد الضريبة إذا كانت ظروفه لا تسمح بالانتقال من مكان لآخر؟",
-        a: "الأصل أن دين الضريبة وفقاً لهذا القانون واجب الأداء في مقر مديريات الضرائب العقارية والمأموريات التابعة لها دون حاجة إلى مطالبة في مقر المدين، ولكن مراعاة لكافة الظروف خاصة الصحية والإنسانية والاجتماعية منها فإنه يمكن للمدين إنابة غيره بالتوجه للمأمورية المختصة لسداد الضريبة، كما يمكن أداؤها بحوالة بريدية أو بشيك بنكي مقبول الدفع والمصلحة في سبيلها إلى إعداد نظام للسداد عبر الإنترنت أو الفيزا كارت وذلك بخلاف توجه الصراف لمقر المدين لتحصيل الضريبة إذا كانت ظروف المكلف لا تسمح بانتقاله إلى مقر المديرية أو المأمورية لسداد الضريبة."
-      },
-      {
-        q: "٦٣ - ما هو الوضع بالنسبة لمن لا يستطيع لظروفه الاقتصادية أو الاجتماعية سداد الضريبة عن مسكنه الذي يقيم فيه إذا كان هذا المسكن ملكه؟",
-        a: "سوف تتحمل الخزانة العامة الأعباء الضريبية نيابة عن كافة المواطنين الذين لا يملكون دخلاً يكفي لسداد الضريبة عن عقاراتهم التي تزيد قيمتها عن حد الإعفاء، فهناك نص صريح في القانون الجديد يُلزم الخزانة العامة بتحمل الضريبة المستحقة على المكلفين بأدائها إذا طرأت تغيرات اجتماعية على المكلف أو ورثته من شأنها عدم القدرة على الوفاء بدفع الضريبة ويتم ذلك وفقاً لضوابط وشروط تُحدّدها اللائحة التنفيذية."
-      },
-      {
-        q: "٦٤ - ما هي الإجراءات الواجب اتباعها حال عدم القدرة على الوفاء بدفع الضريبة؟",
-        a: "يتقدم المكلفون بأداء الضريبة العقارية أو ورثتهم الذين طرأت عليهم تغيرات اجتماعية من شأنها عدم القدرة على الوفاء بدفع الضريبة بطلب إلى مديرية الضرائب العقارية الواقع في دائرتها العقار يطلبون فيه تحمل الخزانة العامة بالضريبة المستحقة عليهم، ويجب أن يتضمن الطلب بياناً وافياً للتغيرات الاجتماعية المشار إليها وأن تُرفق به المستندات الرسمية المؤيدة له، ويتم البت في هذا الطلب بمعرفة اللجنة المشكلة من مصلحة الضرائب العقارية."
-      }
-    ]
-  },
-  {
-    cat: "أسئلة عن العقوبات الضريبية",
-    items: [
-      {
-        q: "٦٥ - ما هي حالات التهرب من أداء الضريبة؟",
-        a: "حدّد القانون حالات التهرب من أداء الضريبة في الآتي:",
-        bullets: [
-          "تقديم أوراق أو مستندات غير صحيحة أو مزورة للجنة الحصر والتقدير أو للجنة الطعن أو إبداء بيانات على غير الواقع أو الحقيقة عند الحضور للمناقشة أمام هذه اللجان بقصد التأثير على قراراتهما.",
-          "أو تقديم مستندات غير صحيحة بقصد الاستفادة بالإعفاء من الضريبة بدون وجه حق.",
-          "أو الامتناع عن تقديم الإقرار بزوال سبب الإعفاء من الضريبة.",
-          "أو تقديم مستندات غير صحيحة من شأنها إصدار قرار برفع الضريبة دون وجه حق.",
-          "ولا يجوز تحريك الدعوى الجنائية في الجرائم السابقة إلا بناءً على طلب كتابي من الوزير أو من ينوب عنه."
-        ]
-      },
-      {
-        q: "٦٦ - ما هي عقوبة التهرب من أداء الضريبة؟",
-        a: "يُعاقب بغرامة لا تقل عن ألف جنيه ولا تجاوز خمسة آلاف جنيه بالإضافة إلى تعويض يعادل مثل الضريبة التي لم يتم أداؤها لكل ممول خالف هذا القانون بقصد التهرب من أداء الضريبة المستحقة عليه."
-      },
-      {
-        q: "٦٧ - ما موقف المكلف بأداء الضريبة المتأخر عن السداد في الميعاد؟",
-        a: "قرّر المشرع استحقاق مقابل تأخير على ما لا يتم أداؤه من الضريبة في الميعاد المحدد لها على أساس سعر الائتمان والخصم المعلن من البنك المركزي بالإضافة إلى ٢٪ من قيمة المبلغ المتأخر سداده. وفي حالة استمرار مماطلة المكلف وعدم قيامه بسداد الضريبة المستحقة عليه يتم اتخاذ الإجراءات القانونية التي قررها قانون الحجز الإداري الصادر بالقانون رقم ٣٠٨ لسنة ١٩٥٥ وذلك على الأجرة والمنقولات المملوكة للمدين في العقار وكذلك على العقار ذاته."
-      },
-      {
-        q: "٦٨ - هل سيتم احتساب غرامات تأخير عن مطالبة الممول بالضريبة بعد الحصر والتقدير عن السنوات التي لم يتم سداد الضريبة عنها؟",
-        a: "في حالة تأخر ربط الضريبة عن وقت استحقاقها فإنه يتم تقسيطها على مدة مساوية لمدة التأخير، ولا تُفرض غرامة تأخير في هذه الحالة لعدم توافر مناط فرضها."
-      },
-      {
-        q: "٦٩ - ما هي عقوبة عدم تقديم الإقرار؟",
-        a: "سوف يُعاقب المكلف بأداء غرامة تتراوح ما بين مائتي جنيه وألفي جنيه في حالة عدم تقديمه الإقرار الضريبي أو تضمين الإقرار بيانات غير صحيحة."
-      },
-      {
-        q: "٧٠ - هل هناك إمكانية للتصالح مع المصلحة؟",
-        a: "نعم هناك إمكانية للتصالح إذا أجاز القانون لوزير المالية أو من يفوضه التصالح في الدعاوى الجنائية لجرائم عدم تقديم الإقرار أو التهرب المنصوص عليها في القانون في أي حالة تكون عليها الدعوى ولو بعد صدور حكم بات فيها، وذلك مقابل أداء مبالغ الضريبة ومقابل التأخير على أساس سعر الائتمان والخصم المعلن من البنك المركزي في الأول من يناير السابق على ذلك التاريخ مضافاً إليه ٢٪ بالإضافة إلى تعويض يعادل مثل الضريبة التي لم يتم أداؤها."
-      },
-      {
-        q: "٧١ - هل الوحدات المستخدمة في أغراض تجارية أو صناعية تختلف من حيث المعاملة الضريبية عن الوحدات السكنية؟",
-        a: "تخضع الوحدات المستخدمة في أغراض تجارية أو صناعية للضريبة بسعر ١٠٪ بعد خصم نسبة ٣٢٪ مقابل مصاريف صيانة وبحد إعفاء (١٢٠٠ جنيه). وتختلف الوحدات التجارية عن الوحدات السكنية في النسبة المخصومة مقابل تكاليف الصيانة، حيث تبلغ هذه النسبة ٣٠٪ في حالة الوحدات السكنية و٣٢٪ في حالة الوحدات غير السكنية. كما تتمتع الوحدات السكنية بحد الإعفاء الضريبي البالغ ٢٤٠٠٠ جنيه على أن يكون هذا الإعفاء لوحدة واحدة لكل أسرة وتشمل الأسرة في تطبيق حكم هذا البند المكلف وزوجه والأولاد القصر، ومن ناحية أخرى يبلغ الحد الأقصى للزيادة التي تترتب على إعادة تقدير القيمة الإيجارية للعقارات السكنية ٣٠٪ كل خمس سنوات في حين تبلغ هذه النسبة ٤٥٪ في حالة العقارات المستعملة في غير الأغراض السكنية."
-      },
-      {
-        q: "٧٢ - كيف يتم حساب العبء الضريبي في القانون الجديد للوحدات السكنية؟",
-        a: "يتم حساب العبء الضريبي في القانون الجديد على النحو التالي:",
-        bullets: [
-          "تحديد القيمة الرأسمالية للعقار، والتي تبلغ ٦٠٪ من القيمة السوقية له.",
-          "تقدير القيمة الإيجارية السنوية للعقار، والبالغة ٣٪ من القيمة الرأسمالية له.",
-          "تقدير وعاء الضريبة، من خلال استبعاد نسبة ٣٠٪ من القيمة الإيجارية السنوية للعقار مقابل مصاريف الصيانة التي يتكبدها المكلف بأداء الضريبة.",
-          "استبعاد حد الإعفاء المقرر في القانون للسكني والبالغ ٢٤٠٠٠ جنيه سنوياً لوحدة واحدة لكل أسرة.",
-          "تطبيق سعر الضريبة البالغ ١٠٪ من القيمة الإيجارية السنوية الصافية التي تم التوصل إليها من الخطوة السابقة لتحديد الأعباء الضريبية التي يتحملها المكلفون بأداء الضريبة على العقارات المبنية."
-        ]
-      }
-    ]
-  }
+  { cat: "أسئلة عن القانون", items: [{ q: "١ - هل الضريبة على العقارات المبنية هي ضريبة جديدة؟", a: "القانون الجديد للضريبة على العقارات المبنية لا يفرض ضريبة جديدة، فهي ضريبة مفروضة بالفعل بموجب القانون رقم ٥٦ لسنة ١٩٥٤، والذي ظل سارياً حتى صدور القانون الجديد. وتُفرض بسعر ١٠٪ من القيمة الإيجارية السنوية للوحدات السكنية وغير السكنية." }] },
+  { cat: "أسئلة عن التصالح الضريبي", items: [{ q: "٢ - كيف يتعامل القانون الجديد مع أصحاب العقارات التي لم يسبق تسجيلها لدى مصلحة الضرائب العقارية؟", a: "نص القانون على إعفاء المكلفين غير المسجلين من سداد أي أعباء عن السنوات السابقة بشرط التقدم بإقرارات عن عقاراتهم لمحاسبتهم ضريبياً بأثر فوري وليس بأثر رجعي." }] },
+  { cat: "أسئلة عن المكلفين بأداء الضريبة", items: [{ q: "٣ - من هو المكلف بأداء الضريبة؟", a: "المالك أو من له عليه حق عيني بالانتفاع أو بالاستغلال، سواء كان شخصاً طبيعياً أو اعتبارياً." }] }
 ];
 
 function normalizeArabic(str){
-  return (str || '')
-    .toString()
-    .toLowerCase()
-    .replace(/[إأآا]/g,'ا')
-    .replace(/ى/g,'ي')
-    .replace(/ة/g,'ه')
-    .replace(/ؤ/g,'و')
-    .replace(/ئ/g,'ي')
+  return (str || '').toString().toLowerCase()
+    .replace(/[إأآا]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
     .replace(/[\u064B-\u065F\u0670]/g,'')
     .replace(/[٠-٩]/g,d=>'0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)]);
 }
-
 function escapeHtml(str){
   return (str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
-
 function highlightText(text, rawQuery){
   const q = (rawQuery || '').trim();
   if(!q) return escapeHtml(text);
-  const terms = q.split(/\s+/).filter(Boolean);
   let html = escapeHtml(text);
-
-  terms.forEach(term=>{
-    const escapedTerm = term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-    const regex = new RegExp(`(${escapedTerm})`,'gi');
-    html = html.replace(regex,'<mark class="faq-hi">$1</mark>');
+  q.split(/\s+/).filter(Boolean).forEach(term=>{
+    html = html.replace(new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`,'gi'),'<mark class="faq-hi">$1</mark>');
   });
-
-  const normTerm = normalizeArabic(q);
-  if(/^\d+$/.test(normTerm)){
-    const arNum = normTerm.split('').map(d=>'٠١٢٣٤٥٦٧٨٩'[Number(d)]).join('');
-    const altRegex = new RegExp(`(${normTerm}|${arNum})`,'g');
-    if(!html.includes('class="faq-hi"')){
-      html = html.replace(altRegex,'<mark class="faq-hi">$1</mark>');
-    }
-  }
   return html;
 }
-
 function renderFaq(query=''){
   const container = document.getElementById('faqListContainer');
   const emptyBox = document.getElementById('faqEmptyState');
   const countLabel = document.getElementById('faqCountLabel');
   const clearBtn = document.getElementById('faqClearBtn');
-
   const trimmed = query.trim();
   clearBtn.classList.toggle('hidden', !trimmed);
-
-  const normQ = normalizeArabic(trimmed);
-  const tokens = normQ ? normQ.split(/\s+/).filter(Boolean) : [];
-
-  let totalQuestions = 0;
-  let matchedQuestions = 0;
-  let html = '';
-
+  const tokens = normalizeArabic(trimmed) ? normalizeArabic(trimmed).split(/\s+/).filter(Boolean) : [];
+  let totalQuestions = 0, matchedQuestions = 0, html = '';
   FAQ_DATA.forEach(group=>{
     const matchedItems = group.items.filter(item=>{
       totalQuestions++;
       if(!tokens.length) return true;
-      const combined = normalizeArabic(
-        group.cat + ' ' + item.q + ' ' + item.a + ' ' + ((item.bullets || []).join(' '))
-      );
+      const combined = normalizeArabic(group.cat + ' ' + item.q + ' ' + item.a);
       return tokens.every(tok=>combined.includes(tok));
     });
-
     if(matchedItems.length > 0){
       html += `<div class="faq-cat-title"><span>${highlightText(group.cat, trimmed)}</span><span>${matchedItems.length}</span></div>`;
       matchedItems.forEach(item=>{
         matchedQuestions++;
-        const isOpenAttr = tokens.length > 0 ? ' open' : '';
-        const bulletsHtml = item.bullets && item.bullets.length
-          ? `<ul>${item.bullets.map(b=>`<li>${highlightText(b, trimmed)}</li>`).join('')}</ul>`
-          : '';
-        html += `<details class="faq-item"${isOpenAttr}><summary><span>${highlightText(item.q, trimmed)}</span></summary><div class="faq-ans">${highlightText(item.a, trimmed)}${bulletsHtml}</div></details>`;
+        html += `<details class="faq-item"${tokens.length?' open':''}><summary><span>${highlightText(item.q, trimmed)}</span></summary><div class="faq-ans">${highlightText(item.a, trimmed)}</div></details>`;
       });
     }
   });
-
   container.innerHTML = html;
   emptyBox.classList.toggle('hidden', matchedQuestions > 0);
-  countLabel.innerText = tokens.length > 0
-    ? `نتائج البحث: ${matchedQuestions} من أصل ${totalQuestions} سؤالاً`
-    : `عرض ${totalQuestions} سؤالاً من أصل ${totalQuestions}`;
+  countLabel.innerText = tokens.length ? `نتائج البحث: ${matchedQuestions} من أصل ${totalQuestions}` : `عرض ${totalQuestions} سؤالاً`;
 }
 
-/* منطق وضع (مصمم للكمبيوتر) */
 function syncDesktopModeUI(enabled){
   const checkbox = document.getElementById('desktopModeCheckbox');
   const checkmark = document.getElementById('desktopModeCheckmark');
@@ -1277,12 +1335,9 @@ function syncDesktopModeUI(enabled){
   if(checkbox) checkbox.checked = enabled;
   if(checkmark) checkmark.textContent = enabled ? '✓' : '';
   document.body.classList.toggle('force-desktop-view', enabled);
-  if(vp){
-    vp.setAttribute('content', enabled ? 'width=1050' : 'width=device-width, initial-scale=1.0');
-  }
+  if(vp) vp.setAttribute('content', enabled ? 'width=1050' : 'width=device-width, initial-scale=1.0');
 }
 
-/* منطق صفحة (احسب ضريبة شقتك السكنية) المستقلة بالقيمة السوقية */
 let mktUnitType = 'primary_res';
 const MKT_UNIT_META = {
   primary_res: { label: 'سكن رئيسي (وحدة أولى)', maintRate: 0.30, exempt: 100000 },
@@ -1290,28 +1345,17 @@ const MKT_UNIT_META = {
   shop:        { label: 'محل تجاري (غير سكني)', maintRate: 0.32, exempt: 1200 },
   extra_res:   { label: 'وحدة سكنية إضافية أخرى', maintRate: 0.30, exempt: 0 }
 };
-
 function setMktUnitType(typeKey){
   if(!MKT_UNIT_META[typeKey]) return;
   mktUnitType = typeKey;
-  document.querySelectorAll('.apt-type-btn').forEach(btn=>{
-    btn.classList.toggle('active', btn.getAttribute('data-mkt-type') === typeKey);
-  });
+  document.querySelectorAll('.apt-type-btn').forEach(btn=>btn.classList.toggle('active', btn.getAttribute('data-mkt-type') === typeKey));
   calculateMarketUnit();
 }
-
 function calculateMarketUnit(){
   const marketVal = Math.max(0, parseFloat(document.getElementById('mktMarketValue').value) || 0);
   const meta = MKT_UNIT_META[mktUnitType] || MKT_UNIT_META.primary_res;
-
-  const capitalVal = marketVal * 0.60;
-  const annualRental = capitalVal * 0.03;
-  const maintenanceVal = annualRental * meta.maintRate;
-  const netRental = Math.max(0, annualRental - maintenanceVal);
-  const taxBase = Math.max(0, netRental - meta.exempt);
-  const annualTax = taxBase * 0.10;
-  const semiAnnual = annualTax / 2;
-
+  const capitalVal = marketVal * 0.60, annualRental = capitalVal * 0.03, maintenanceVal = annualRental * meta.maintRate;
+  const netRental = Math.max(0, annualRental - maintenanceVal), taxBase = Math.max(0, netRental - meta.exempt), annualTax = taxBase * 0.10;
   document.getElementById('mktChosenLabel').innerText = meta.label;
   document.getElementById('mktTopTax').innerText = fmtMoney(annualTax);
   document.getElementById('mktCapVal').innerText = fmtMoney(capitalVal);
@@ -1320,254 +1364,166 @@ function calculateMarketUnit(){
   document.getElementById('mktNetVal').innerText = fmtMoney(netRental);
   document.getElementById('mktExemptVal').innerText = '(' + fmtMoney(meta.exempt) + ')';
   document.getElementById('mktBaseVal').innerText = fmtMoney(taxBase);
-
   document.getElementById('aptBigTotal').innerText = fmtMoney(annualTax);
-  document.getElementById('aptBigSub').innerText = meta.label + ' • القسط نصف السنوي: ' + fmtMoney(semiAnnual);
+  document.getElementById('aptBigSub').innerText = meta.label + ' • القسط نصف السنوي: ' + fmtMoney(annualTax/2);
 }
-
 function handleMktCalcClick(){
   spawnFlowerBurst(document.getElementById('mktCalcBtn'));
   calculateMarketUnit();
   const res = document.getElementById('aptResultBox');
-  res.classList.remove('flash');
-  void res.offsetWidth;
-  res.classList.add('flash');
-  setTimeout(function(){res.scrollIntoView({behavior:'smooth',block:'center'});},80);
+  res.classList.remove('flash'); void res.offsetWidth; res.classList.add('flash');
+  setTimeout(()=>res.scrollIntoView({behavior:'smooth',block:'center'}),80);
 }
+function resetMktUnit(){ document.getElementById('mktMarketValue').value = ''; setMktUnitType('primary_res'); }
+function handleAptPrint(){ document.body.classList.add('apt-print-mode'); window.print(); setTimeout(()=>document.body.classList.remove('apt-print-mode'),300); }
 
-function resetMktUnit(){
-  document.getElementById('mktMarketValue').value = '';
-  setMktUnitType('primary_res');
-}
-
-function handleAptPrint(){
-  document.body.classList.add('apt-print-mode');
-  window.print();
-  setTimeout(function(){document.body.classList.remove('apt-print-mode');},300);
-}
-
-/* التحويل التلقائي بين المساحة بالمتر المربع والأفدنة (فدان / قيراط / سهم) */
-const SQM_PER_FEDDAN = 4200.833333333333;
-const SQM_PER_QIRAT = SQM_PER_FEDDAN / 24;
-const SQM_PER_SAHM = SQM_PER_QIRAT / 24;
-
+const SQM_PER_FEDDAN = 4200.833333333333, SQM_PER_QIRAT = SQM_PER_FEDDAN / 24, SQM_PER_SAHM = SQM_PER_QIRAT / 24;
 function updateFeddanSummary(f, q, s, hasAny){
   const el = document.getElementById('feddanSummary');
   if(!el) return;
-  if(!hasAny){
-    el.innerText = '-';
-    return;
-  }
+  if(!hasAny){ el.innerText = '-'; return; }
   const sStr = Number.isInteger(s) ? String(s) : s.toFixed(2).replace(/\.?0+$/, '');
   el.innerText = f + ' فدان • ' + q + ' قيراط • ' + sStr + ' سهم';
 }
-
 function handleAreaInput(){
   const raw = document.getElementById('area').value;
   if(raw === '' || isNaN(parseFloat(raw))){
-    document.getElementById('feddanVal').value = '';
-    document.getElementById('qiratVal').value = '';
-    document.getElementById('sahmVal').value = '';
-    updateFeddanSummary(0, 0, 0, false);
-    return;
+    document.getElementById('feddanVal').value = ''; document.getElementById('qiratVal').value = ''; document.getElementById('sahmVal').value = '';
+    updateFeddanSummary(0,0,0,false); return;
   }
-  const sqm = Math.max(0, parseFloat(raw) || 0);
-  const totalSahm = sqm / SQM_PER_SAHM;
-  let feddan = Math.floor(totalSahm / 576);
-  let remSahmAfterFeddan = totalSahm - feddan * 576;
-  let qirat = Math.floor(remSahmAfterFeddan / 24);
-  let sahm = +(remSahmAfterFeddan - qirat * 24).toFixed(2);
-
-  if(sahm >= 24){
-    sahm = 0;
-    qirat += 1;
-  }
-  if(qirat >= 24){
-    qirat = 0;
-    feddan += 1;
-  }
-
-  document.getElementById('feddanVal').value = feddan;
-  document.getElementById('qiratVal').value = qirat;
-  document.getElementById('sahmVal').value = sahm;
+  const sqm = Math.max(0, parseFloat(raw) || 0), totalSahm = sqm / SQM_PER_SAHM;
+  let feddan = Math.floor(totalSahm / 576), rem = totalSahm - feddan * 576, qirat = Math.floor(rem / 24), sahm = +(rem - qirat * 24).toFixed(2);
+  if(sahm >= 24){ sahm = 0; qirat += 1; }
+  if(qirat >= 24){ qirat = 0; feddan += 1; }
+  document.getElementById('feddanVal').value = feddan; document.getElementById('qiratVal').value = qirat; document.getElementById('sahmVal').value = sahm;
   updateFeddanSummary(feddan, qirat, sahm, true);
 }
-
 function handleFeddanInput(){
-  const fRaw = document.getElementById('feddanVal').value;
-  const qRaw = document.getElementById('qiratVal').value;
-  const sRaw = document.getElementById('sahmVal').value;
-  if(fRaw === '' && qRaw === '' && sRaw === ''){
-    document.getElementById('area').value = '';
-    updateFeddanSummary(0, 0, 0, false);
-    return;
-  }
-  const f = Math.max(0, parseFloat(fRaw) || 0);
-  const q = Math.max(0, parseFloat(qRaw) || 0);
-  const s = Math.max(0, parseFloat(sRaw) || 0);
-  const sqm = f * SQM_PER_FEDDAN + q * SQM_PER_QIRAT + s * SQM_PER_SAHM;
-  document.getElementById('area').value = +sqm.toFixed(2);
+  const fRaw = document.getElementById('feddanVal').value, qRaw = document.getElementById('qiratVal').value, sRaw = document.getElementById('sahmVal').value;
+  if(fRaw === '' && qRaw === '' && sRaw === ''){ document.getElementById('area').value = ''; updateFeddanSummary(0,0,0,false); return; }
+  const f = Math.max(0, parseFloat(fRaw)||0), q = Math.max(0, parseFloat(qRaw)||0), s = Math.max(0, parseFloat(sRaw)||0);
+  document.getElementById('area').value = +(f*SQM_PER_FEDDAN + q*SQM_PER_QIRAT + s*SQM_PER_SAHM).toFixed(2);
   updateFeddanSummary(f, q, s, true);
 }
 
-let propertyType='commercial';let applyExemption=false;let manualAgeOverride=false;
+let propertyType='commercial', applyExemption=false, manualAgeOverride=false;
 function fmtMoney(v){if(!isFinite(v))v=0;return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ج';}
 function fmtPct(v){if(!isFinite(v))v=0;return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
-
+function closeServicesMenu(){ const m = document.getElementById('servicesMenu'); if(m) m.classList.add('hidden'); }
+function toggleServicesMenu(e){ if(e) e.stopPropagation(); const m = document.getElementById('servicesMenu'); if(m) m.classList.toggle('hidden'); }
 function setActiveNav(targetId){
-  ['homeLink','aptLink','lawsLink','themesLink','faqLink'].forEach(function(id){
-    const el = document.getElementById(id);
-    if(el) el.classList.toggle('active-nav', id === targetId);
-  });
+  ['homeLink','aptLink','faqLink'].forEach(id=>{ const el=document.getElementById(id); if(el) el.classList.toggle('active-nav', id===targetId); });
+  const srvBtn = document.getElementById('servicesBtn');
+  if(srvBtn) srvBtn.classList.toggle('active-nav', ['themesLink','lawsLink','areasLink'].includes(targetId));
 }
-
 function hideAllViews(){
-  document.getElementById('mainView').classList.add('hidden');
-  document.getElementById('themesView').classList.add('hidden');
-  document.getElementById('aptView').classList.add('hidden');
-  document.getElementById('lawsView').classList.add('hidden');
-  document.getElementById('faqView').classList.add('hidden');
+  ['mainView','themesView','areasView','aptView','lawsView','faqView'].forEach(id=>document.getElementById(id).classList.add('hidden'));
 }
-
-function showMain(){
-  hideAllViews();
-  document.getElementById('mainView').classList.remove('hidden');
-  setActiveNav('homeLink');
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function showThemes(){
-  hideAllViews();
-  document.getElementById('themesView').classList.remove('hidden');
-  setActiveNav('themesLink');
-  renderThemesGrid();
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function showApt(){
-  hideAllViews();
-  document.getElementById('aptView').classList.remove('hidden');
-  setActiveNav('aptLink');
-  calculateMarketUnit();
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function showLaws(){
-  hideAllViews();
-  document.getElementById('lawsView').classList.remove('hidden');
-  setActiveNav('lawsLink');
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function showFaq(){
-  hideAllViews();
-  document.getElementById('faqView').classList.remove('hidden');
-  setActiveNav('faqLink');
-  window.scrollTo({top:0,behavior:'smooth'});
-}
+function showMain(){ closeServicesMenu(); hideAllViews(); document.getElementById('mainView').classList.remove('hidden'); setActiveNav('homeLink'); window.scrollTo({top:0,behavior:'smooth'}); }
+function showThemes(){ closeServicesMenu(); hideAllViews(); document.getElementById('themesView').classList.remove('hidden'); setActiveNav('themesLink'); renderThemesGrid(); window.scrollTo({top:0,behavior:'smooth'}); }
+function showAreas(){ closeServicesMenu(); hideAllViews(); document.getElementById('areasView').classList.remove('hidden'); setActiveNav('areasLink'); renderAreasSheets(document.getElementById('areasSearchInput').value||''); window.scrollTo({top:0,behavior:'smooth'}); }
+function showApt(){ closeServicesMenu(); hideAllViews(); document.getElementById('aptView').classList.remove('hidden'); setActiveNav('aptLink'); calculateMarketUnit(); window.scrollTo({top:0,behavior:'smooth'}); }
+function showLaws(){ closeServicesMenu(); hideAllViews(); document.getElementById('lawsView').classList.remove('hidden'); setActiveNav('lawsLink'); window.scrollTo({top:0,behavior:'smooth'}); }
+function showFaq(){ closeServicesMenu(); hideAllViews(); document.getElementById('faqView').classList.remove('hidden'); setActiveNav('faqLink'); window.scrollTo({top:0,behavior:'smooth'}); }
 
 function setPropertyType(t){propertyType=t;document.getElementById('typeCommercial').classList.toggle('active',t==='commercial');document.getElementById('typeResidential').classList.toggle('active',t==='residential');document.getElementById('typeAdditional').classList.toggle('active',t==='additional');}
 function setApplyExemption(v){applyExemption=v;document.getElementById('exemptNo').classList.toggle('active',!v);document.getElementById('exemptYes').classList.toggle('active',v);}
-function handleYearInput(){const e=parseFloat(document.getElementById('evalYear').value);const b=parseFloat(document.getElementById('buildYear').value);if(!isNaN(e)&&!isNaN(b)){const d=Math.max(0,e-b);document.getElementById('buildingAge').value=d;document.getElementById('ageShow').innerText=d+' سنة';manualAgeOverride=false;}else if(!manualAgeOverride){document.getElementById('buildingAge').value='';}}
+function handleYearInput(){const e=parseFloat(document.getElementById('evalYear').value), b=parseFloat(document.getElementById('buildYear').value);if(!isNaN(e)&&!isNaN(b)){const d=Math.max(0,e-b);document.getElementById('buildingAge').value=d;document.getElementById('ageShow').innerText=d+' سنة';manualAgeOverride=false;}else if(!manualAgeOverride){document.getElementById('buildingAge').value='';}}
 function handleManualAge(){manualAgeOverride=true;const a=document.getElementById('buildingAge').value;document.getElementById('ageShow').innerText=a?a+' سنة':'-';}
 function getExemptionAmount(){if(!applyExemption)return 0;if(propertyType==='commercial')return 1200;if(propertyType==='residential')return 100000;return 0;}
 function getMaintenanceRate(){return propertyType==='commercial'?0.32:0.30;}
-function getPropertyTypeLabel(){
-  if(propertyType==='commercial') return '🏪 غير سكني';
-  if(propertyType==='residential') return '🏠 سكني';
-  return 'عقارات إضافية';
-}
+function getPropertyTypeLabel(){return propertyType==='commercial'?'🏪 غير سكني':(propertyType==='residential'?'🏠 سكني':'عقارات إضافية');}
 
 function populatePdfInputsSummary(){
-  const pName = document.getElementById('propertyName').value || '-';
-  const oName = document.getElementById('ownerName').value || '-';
-  const pDesc = document.getElementById('propertyDesc').value || '-';
-  const eYear = document.getElementById('evalYear').value || '-';
-  const bYear = document.getElementById('buildYear').value || '-';
-  const ageVal = document.getElementById('buildingAge').value || '0';
-  const areaVal = document.getElementById('area').value || '0';
-  const feddanTxt = document.getElementById('feddanSummary').innerText || '-';
-  const bPriceVal = document.getElementById('buildingPrice').value || '0';
-  const lPriceVal = document.getElementById('landPrice').value || '0';
-  const typeLbl = getPropertyTypeLabel();
-  const exemptLbl = applyExemption ? ('نعم (' + fmtMoney(getExemptionAmount()) + ')') : 'لا (0.00 ج)';
-
   const items = [
-    ['اسم العقار', pName],
-    ['اسم الممول / الجهة المالكة', oName],
-    ['بيان / عنوان العقار', pDesc],
-    ['سنة التقييم / سنة الإنشاء', eYear + ' / ' + bYear],
-    ['العمر الزمني للمبنى', ageVal + ' سنة'],
-    ['المساحة الإجمالية', areaVal + ' م² (' + feddanTxt + ')'],
-    ['سعر متر الإنشاء', fmtMoney(parseFloat(bPriceVal)||0)],
-    ['سعر متر الأرض', fmtMoney(parseFloat(lPriceVal)||0)],
-    ['نوع العقار', typeLbl],
-    ['الإعفاء القانوني', exemptLbl]
+    ['اسم العقار', document.getElementById('propertyName').value || '-'],
+    ['اسم الممول / الجهة المالكة', document.getElementById('ownerName').value || '-'],
+    ['بيان / عنوان العقار', document.getElementById('propertyDesc').value || '-'],
+    ['سنة التقييم / سنة الإنشاء', (document.getElementById('evalYear').value||'-') + ' / ' + (document.getElementById('buildYear').value||'-')],
+    ['العمر الزمني للمبنى', (document.getElementById('buildingAge').value||'0') + ' سنة'],
+    ['المساحة الإجمالية', (document.getElementById('area').value||'0') + ' م² (' + (document.getElementById('feddanSummary').innerText||'-') + ')'],
+    ['سعر متر الإنشاء', fmtMoney(parseFloat(document.getElementById('buildingPrice').value)||0)],
+    ['سعر متر الأرض', fmtMoney(parseFloat(document.getElementById('landPrice').value)||0)],
+    ['نوع العقار', getPropertyTypeLabel()],
+    ['الإعفاء القانوني', applyExemption?('نعم ('+fmtMoney(getExemptionAmount())+')'):'لا (0.00 ج)']
   ];
-
-  document.getElementById('pdfInputsGrid').innerHTML = items.map(function(pair){
-    return '<div class="pdf-input-row"><span>' + escapeHtml(pair[0]) + '</span><strong>' + escapeHtml(pair[1]) + '</strong></div>';
-  }).join('');
+  document.getElementById('pdfInputsGrid').innerHTML = items.map(p=>`<div class="pdf-input-row"><span>${escapeHtml(p[0])}</span><strong>${escapeHtml(p[1])}</strong></div>`).join('');
 }
-
 function handlePdfDownload(){
   calculateAll();
-  document.getElementById('buildingCard').classList.remove('hidden');
-  document.getElementById('landCard').classList.remove('hidden');
-  document.getElementById('summaryCard').classList.remove('hidden');
-  document.getElementById('resultBox').classList.remove('hidden');
+  ['buildingCard','landCard','summaryCard','resultBox'].forEach(id=>document.getElementById(id).classList.remove('hidden'));
   populatePdfInputsSummary();
-  document.body.classList.add('pdf-report-mode');
-  window.print();
-  setTimeout(function(){document.body.classList.remove('pdf-report-mode');},350);
+  document.body.classList.add('pdf-report-mode'); window.print();
+  setTimeout(()=>document.body.classList.remove('pdf-report-mode'),350);
 }
-
 function calculateAll(){
-const area=parseFloat(document.getElementById('area').value)||0;
-const bPrice=parseFloat(document.getElementById('buildingPrice').value)||0;
-const lPrice=parseFloat(document.getElementById('landPrice').value)||0;
-const age=Math.max(0,parseFloat(document.getElementById('buildingAge').value)||0);
-const maintRate=getMaintenanceRate();const maintPctText=(maintRate*100).toFixed(0)+'%';const exemptionLimit=getExemptionAmount();
-const bReplacementCost=area*bPrice;const bDepreciationPct=Math.min(100,age*1.4);const bValidityPct=Math.max(0,100-bDepreciationPct);const bCapitalValue=bReplacementCost*(bValidityPct/100);const bAnnualRental=bCapitalValue*0.05;const bMaintenance=bAnnualRental*maintRate;const bNetRental=Math.max(0,bAnnualRental-bMaintenance);const bTaxBase=Math.max(0,bNetRental-exemptionLimit);const bAnnualTax=bTaxBase*0.10;
-const lReplacementCost=area*lPrice;const lCapitalValue=lReplacementCost*1;const lAnnualRental=lCapitalValue*0.05;const lMaintenance=lAnnualRental*maintRate;const lNetRental=Math.max(0,lAnnualRental-lMaintenance);const lAnnualTax=lNetRental*0.10;
-const totalGrossTax=bAnnualTax+lAnnualTax;const declarationDiscount=totalGrossTax*0.10;const netPayableTax=Math.max(0,totalGrossTax-declarationDiscount);const semiAnnualInstallment=netPayableTax/2;
-document.getElementById('buildingRows').innerHTML='<tr><td>إجمالي التكلفة الاستبدالية للمبنى</td><td>المساحة × سعر متر الإنشاء ('+area+' × '+bPrice+')</td><td class="num">'+fmtMoney(bReplacementCost)+'</td></tr>'+'<tr><td>مجمع الإهلاك السنوي المحسوب</td><td>العمر ('+age+' سنة) × 1.4%</td><td class="num">'+fmtPct(bDepreciationPct)+'</td></tr>'+'<tr><td>نسبة الصلاحية المتبقية للمبنى</td><td>100% − مجمع الإهلاك</td><td class="num">'+fmtPct(bValidityPct)+'</td></tr>'+'<tr><td>القيمة الرأسمالية الحالية للمبنى</td><td>التكلفة الاستبدالية × نسبة الصلاحية</td><td class="num">'+fmtMoney(bCapitalValue)+'</td></tr>'+'<tr><td>القيمة الإيجارية السنوية الإجمالية (5%)</td><td>القيمة الرأسمالية × 5%</td><td class="num">'+fmtMoney(bAnnualRental)+'</td></tr>'+'<tr><td>مصاريف الصيانة المخصومة ('+maintPctText+')</td><td>القيمة الإيجارية × '+maintPctText+'</td><td class="num">('+fmtMoney(bMaintenance)+')</td></tr>'+'<tr><td>صافي القيمة الإيجارية السنوية للمبنى</td><td>القيمة الإيجارية − مصاريف الصيانة</td><td class="num">'+fmtMoney(bNetRental)+'</td></tr>'+'<tr><td>حد الإعفاء القانوني المقرر</td><td>'+(applyExemption?'مُفعّل حسب نوع العقار':'غير مُفعّل (لا)')+'</td><td class="num">'+fmtMoney(exemptionLimit)+'</td></tr>'+'<tr><td>الوعاء الضريبي السنوي الخاضع للضريبة</td><td>صافي القيمة الإيجارية − حد الإعفاء</td><td class="num">'+fmtMoney(bTaxBase)+'</td></tr>'+'<tr class="hl"><td>الضريبة السنوية المستحقة للمبنى (10%)</td><td>الوعاء الضريبي × 10%</td><td class="num">'+fmtMoney(bAnnualTax)+'</td></tr>';
-document.getElementById('landRows').innerHTML='<tr><td>إجمالي التكلفة الاستبدالية للأرض المستغلة</td><td>المساحة × سعر متر الأرض ('+area+' × '+lPrice+')</td><td class="num">'+fmtMoney(lReplacementCost)+'</td></tr>'+'<tr><td>مجمع الإهلاك ونسبة الصلاحية للأرض</td><td>لا يوجد إهلاك للأرض (نسبة الصلاحية = 1 صحيح)</td><td class="num">100.00% (1)</td></tr>'+'<tr><td>القيمة الرأسمالية للأرض المستغلة</td><td>التكلفة الاستبدالية × 1</td><td class="num">'+fmtMoney(lCapitalValue)+'</td></tr>'+'<tr><td>القيمة الإيجارية السنوية للأرض (5%)</td><td>القيمة الرأسمالية × 5%</td><td class="num">'+fmtMoney(lAnnualRental)+'</td></tr>'+'<tr><td>مصاريف الصيانة المخصومة ('+maintPctText+')</td><td>القيمة الإيجارية × '+maintPctText+'</td><td class="num">('+fmtMoney(lMaintenance)+')</td></tr>'+'<tr><td>صافي القيمة الإيجارية للأرض المستغلة</td><td>القيمة الإيجارية − مصاريف الصيانة</td><td class="num">'+fmtMoney(lNetRental)+'</td></tr>'+'<tr class="hl2"><td>الضريبة السنوية المستحقة للأرض المستغلة (10%)</td><td>صافي القيمة الإيجارية للأرض × 10%</td><td class="num">'+fmtMoney(lAnnualTax)+'</td></tr>';
-document.getElementById('summaryRows').innerHTML='<tr><td>الضريبة المستحقة الإجمالية للأرض والمبنى</td><td>ضريبة المبنى + ضريبة الأرض</td><td class="num">'+fmtMoney(totalGrossTax)+'</td></tr>'+'<tr><td>خصم تقديم الإقرار في الموعد (10%)</td><td>حافز الالتزام القانوني 10%</td><td class="num">('+fmtMoney(declarationDiscount)+')</td></tr>'+'<tr><td>صافي الضريبة العقارية السنوية واجبة السداد</td><td>بعد خصم تقديم الإقرار</td><td class="num">'+fmtMoney(netPayableTax)+'</td></tr>'+'<tr><td>قيمة القسط نصف السنوي (الأول / الثاني)</td><td>صافي الضريبة السنوية ÷ 2</td><td class="num">'+fmtMoney(semiAnnualInstallment)+'</td></tr>';
-document.getElementById('bigTotal').innerText=fmtMoney(totalGrossTax);
-document.getElementById('bigSub').innerText='صافي واجب السداد بعد الخصم: '+fmtMoney(netPayableTax)+' | القسط: '+fmtMoney(semiAnnualInstallment);
+  const area=parseFloat(document.getElementById('area').value)||0, bPrice=parseFloat(document.getElementById('buildingPrice').value)||0, lPrice=parseFloat(document.getElementById('landPrice').value)||0, age=Math.max(0,parseFloat(document.getElementById('buildingAge').value)||0);
+  const maintRate=getMaintenanceRate(), maintPctText=(maintRate*100).toFixed(0)+'%', exemptionLimit=getExemptionAmount();
+  const bReplacementCost=area*bPrice, bDepreciationPct=Math.min(100,age*1.4), bValidityPct=Math.max(0,100-bDepreciationPct), bCapitalValue=bReplacementCost*(bValidityPct/100), bAnnualRental=bCapitalValue*0.05, bMaintenance=bAnnualRental*maintRate, bNetRental=Math.max(0,bAnnualRental-bMaintenance), bTaxBase=Math.max(0,bNetRental-exemptionLimit), bAnnualTax=bTaxBase*0.10;
+  const lReplacementCost=area*lPrice, lCapitalValue=lReplacementCost*1, lAnnualRental=lCapitalValue*0.05, lMaintenance=lAnnualRental*maintRate, lNetRental=Math.max(0,lAnnualRental-lMaintenance), lAnnualTax=lNetRental*0.10;
+  const totalGrossTax=bAnnualTax+lAnnualTax, declarationDiscount=totalGrossTax*0.10, netPayableTax=Math.max(0,totalGrossTax-declarationDiscount), semiAnnualInstallment=netPayableTax/2;
+  document.getElementById('buildingRows').innerHTML='<tr><td>إجمالي التكلفة الاستبدالية للمبنى</td><td>المساحة × سعر متر الإنشاء ('+area+' × '+bPrice+')</td><td class="num">'+fmtMoney(bReplacementCost)+'</td></tr><tr><td>مجمع الإهلاك السنوي المحسوب</td><td>العمر ('+age+' سنة) × 1.4%</td><td class="num">'+fmtPct(bDepreciationPct)+'</td></tr><tr><td>نسبة الصلاحية المتبقية للمبنى</td><td>100% − مجمع الإهلاك</td><td class="num">'+fmtPct(bValidityPct)+'</td></tr><tr><td>القيمة الرأسمالية الحالية للمبنى</td><td>التكلفة الاستبدالية × نسبة الصلاحية</td><td class="num">'+fmtMoney(bCapitalValue)+'</td></tr><tr><td>القيمة الإيجارية السنوية الإجمالية (5%)</td><td>القيمة الرأسمالية × 5%</td><td class="num">'+fmtMoney(bAnnualRental)+'</td></tr><tr><td>مصاريف الصيانة المخصومة ('+maintPctText+')</td><td>القيمة الإيجارية × '+maintPctText+'</td><td class="num">('+fmtMoney(bMaintenance)+')</td></tr><tr><td>صافي القيمة الإيجارية السنوية للمبنى</td><td>القيمة الإيجارية − مصاريف الصيانة</td><td class="num">'+fmtMoney(bNetRental)+'</td></tr><tr><td>حد الإعفاء القانوني المقرر</td><td>'+(applyExemption?'مُفعّل حسب نوع العقار':'غير مُفعّل (لا)')+'</td><td class="num">'+fmtMoney(exemptionLimit)+'</td></tr><tr><td>الوعاء الضريبي السنوي الخاضع للضريبة</td><td>صافي القيمة الإيجارية − حد الإعفاء</td><td class="num">'+fmtMoney(bTaxBase)+'</td></tr><tr class="hl"><td>الضريبة السنوية المستحقة للمبنى (10%)</td><td>الوعاء الضريبي × 10%</td><td class="num">'+fmtMoney(bAnnualTax)+'</td></tr>';
+  document.getElementById('landRows').innerHTML='<tr><td>إجمالي التكلفة الاستبدالية للأرض المستغلة</td><td>المساحة × سعر متر الأرض ('+area+' × '+lPrice+')</td><td class="num">'+fmtMoney(lReplacementCost)+'</td></tr><tr><td>مجمع الإهلاك ونسبة الصلاحية للأرض</td><td>لا يوجد إهلاك للأرض (نسبة الصلاحية = 1 صحيح)</td><td class="num">100.00% (1)</td></tr><tr><td>القيمة الرأسمالية للأرض المستغلة</td><td>التكلفة الاستبدالية × 1</td><td class="num">'+fmtMoney(lCapitalValue)+'</td></tr><tr><td>القيمة الإيجارية السنوية للأرض (5%)</td><td>القيمة الرأسمالية × 5%</td><td class="num">'+fmtMoney(lAnnualRental)+'</td></tr><tr><td>مصاريف الصيانة المخصومة ('+maintPctText+')</td><td>القيمة الإيجارية × '+maintPctText+'</td><td class="num">('+fmtMoney(lMaintenance)+')</td></tr><tr><td>صافي القيمة الإيجارية للأرض المستغلة</td><td>القيمة الإيجارية − مصاريف الصيانة</td><td class="num">'+fmtMoney(lNetRental)+'</td></tr><tr class="hl2"><td>الضريبة السنوية المستحقة للأرض المستغلة (10%)</td><td>صافي القيمة الإيجارية للأرض × 10%</td><td class="num">'+fmtMoney(lAnnualTax)+'</td></tr>';
+  document.getElementById('summaryRows').innerHTML='<tr><td>الضريبة المستحقة الإجمالية للأرض والمبنى</td><td>ضريبة المبنى + ضريبة الأرض</td><td class="num">'+fmtMoney(totalGrossTax)+'</td></tr><tr><td>خصم تقديم الإقرار في الموعد (10%)</td><td>حافز الالتزام القانوني 10%</td><td class="num">('+fmtMoney(declarationDiscount)+')</td></tr><tr><td>صافي الضريبة العقارية السنوية واجبة السداد</td><td>بعد خصم تقديم الإقرار</td><td class="num">'+fmtMoney(netPayableTax)+'</td></tr><tr><td>قيمة القسط نصف السنوي (الأول / الثاني)</td><td>صافي الضريبة السنوية ÷ 2</td><td class="num">'+fmtMoney(semiAnnualInstallment)+'</td></tr>';
+  document.getElementById('bigTotal').innerText=fmtMoney(totalGrossTax);
+  document.getElementById('bigSub').innerText='صافي واجب السداد بعد الخصم: '+fmtMoney(netPayableTax)+' | القسط: '+fmtMoney(semiAnnualInstallment);
 }
 function spawnFlowerBurst(btnEl){
   if(!btnEl) return;
   const rect = btnEl.getBoundingClientRect();
-  const cx = Math.max(24, Math.min(window.innerWidth - 24, rect.left + rect.width / 2));
-  const cy = Math.max(24, Math.min(window.innerHeight - 24, rect.top + rect.height / 2));
+  const cx = Math.max(24, Math.min(window.innerWidth-24, rect.left+rect.width/2));
+  const cy = Math.max(24, Math.min(window.innerHeight-24, rect.top+rect.height/2));
   const flowers = ['🌸','✿','❀','🌼','🌺'];
-  const count = 14;
-  for(let i = 0; i < count; i++){
-    const angle = (Math.PI * 2 * i) / count + ((i % 2) * 0.14);
-    const dist = 56 + (i % 3) * 18;
-    const dx = Math.cos(angle) * dist;
-    const dy = Math.sin(angle) * dist - 12;
-    const rot = (i % 2 === 0 ? 1 : -1) * (65 + i * 15) + 'deg';
-    const el = document.createElement('span');
-    el.className = 'flower-burst-item';
-    el.textContent = flowers[i % flowers.length];
-    el.style.left = cx + 'px';
-    el.style.top = cy + 'px';
-    el.style.setProperty('--dx', dx.toFixed(1) + 'px');
-    el.style.setProperty('--dy', dy.toFixed(1) + 'px');
-    el.style.setProperty('--rot', rot);
-    document.body.appendChild(el);
-    setTimeout(function(){el.remove();}, 920);
+  for(let i=0;i<14;i++){
+    const angle=(Math.PI*2*i)/14+((i%2)*0.14), dist=56+(i%3)*18;
+    const el=document.createElement('span'); el.className='flower-burst-item'; el.textContent=flowers[i%flowers.length];
+    el.style.left=cx+'px'; el.style.top=cy+'px';
+    el.style.setProperty('--dx',(Math.cos(angle)*dist).toFixed(1)+'px');
+    el.style.setProperty('--dy',(Math.sin(angle)*dist-12).toFixed(1)+'px');
+    el.style.setProperty('--rot',((i%2===0?1:-1)*(65+i*15))+'deg');
+    document.body.appendChild(el); setTimeout(()=>el.remove(),920);
   }
 }
-function handleCalcClick(){spawnFlowerBurst(document.getElementById('calcBtn'));calculateAll();document.getElementById('buildingCard').classList.remove('hidden');document.getElementById('landCard').classList.remove('hidden');document.getElementById('summaryCard').classList.remove('hidden');const res=document.getElementById('resultBox');res.classList.remove('hidden');res.classList.remove('flash');void res.offsetWidth;res.classList.add('flash');setTimeout(function(){res.scrollIntoView({behavior:'smooth',block:'center'});},80);}
-function resetForm(){['propertyName','area','feddanVal','qiratVal','sahmVal','buildingPrice','landPrice','evalYear','buildYear','buildingAge'].forEach(function(id){document.getElementById(id).value='';});document.getElementById('ownerName').value='شركة الدلتا للسكر';document.getElementById('propertyDesc').value='محافظة كفر الشيخ مركز الحامول منطقة الزاوية عقار 45';document.getElementById('ageShow').innerText='-';updateFeddanSummary(0,0,0,false);manualAgeOverride=false;document.getElementById('buildingCard').classList.add('hidden');document.getElementById('landCard').classList.add('hidden');document.getElementById('summaryCard').classList.add('hidden');document.getElementById('resultBox').classList.add('hidden');setPropertyType('commercial');setApplyExemption(false);}
+function handleCalcClick(){
+  spawnFlowerBurst(document.getElementById('calcBtn'));
+  calculateAll();
+  ['buildingCard','landCard','summaryCard'].forEach(id=>document.getElementById(id).classList.remove('hidden'));
+  const res=document.getElementById('resultBox');
+  res.classList.remove('hidden'); res.classList.remove('flash'); void res.offsetWidth; res.classList.add('flash');
+  setTimeout(()=>res.scrollIntoView({behavior:'smooth',block:'center'}),80);
+}
+function resetForm(){
+  ['propertyName','area','feddanVal','qiratVal','sahmVal','buildingPrice','landPrice','buildYear','buildingAge'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('evalYear').value='2027';
+  document.getElementById('ownerName').value='شركة الدلتا للسكر';
+  document.getElementById('propertyDesc').value='محافظة كفر الشيخ مركز الحامول منطقة الزاوية عقار 45';
+  document.getElementById('ageShow').innerText='-';
+  updateFeddanSummary(0,0,0,false); manualAgeOverride=false;
+  ['buildingCard','landCard','summaryCard','resultBox'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+  setPropertyType('commercial'); setApplyExemption(false);
+}
+
+['homeLink','aptLink','faqLink','servicesBtn','themesLink','paperDeclLink','lawsLink','areasLink'].forEach(id=>{
+  const el=document.getElementById(id); if(el) el.addEventListener('click',function(){ spawnFlowerBurst(this); });
+});
+
+document.getElementById('servicesBtn').addEventListener('click', toggleServicesMenu);
+document.addEventListener('click', function(e){
+  const dd = document.getElementById('servicesDropdown');
+  if(dd && !dd.contains(e.target)) closeServicesMenu();
+  const pw = document.getElementById('propSearchWrap');
+  if(pw && !pw.contains(e.target)) document.getElementById('propertyDropdown').classList.add('hidden');
+});
+
+const propNameInput = document.getElementById('propertyName');
+propNameInput.addEventListener('input', function(){ renderPropertyDropdown(this.value); });
+propNameInput.addEventListener('focus', function(){ if(this.value.trim()) renderPropertyDropdown(this.value); });
 
 document.getElementById('homeLink').addEventListener('click',showMain);
 document.getElementById('themesLink').addEventListener('click',showThemes);
 document.getElementById('themesBackBtn').addEventListener('click',showMain);
+document.getElementById('areasLink').addEventListener('click',showAreas);
+document.getElementById('areasBackBtn').addEventListener('click',showMain);
 document.getElementById('aptLink').addEventListener('click',showApt);
 document.getElementById('aptBackBtn').addEventListener('click',showMain);
 document.getElementById('lawsLink').addEventListener('click',showLaws);
@@ -1575,10 +1531,7 @@ document.getElementById('lawsBackBtn').addEventListener('click',showMain);
 document.getElementById('faqLink').addEventListener('click',showFaq);
 document.getElementById('backBtn').addEventListener('click',showMain);
 
-document.getElementById('desktopModeCheckbox').addEventListener('change',function(){
-  syncDesktopModeUI(this.checked);
-});
-
+document.getElementById('desktopModeCheckbox').addEventListener('change',function(){ syncDesktopModeUI(this.checked); });
 document.getElementById('evalYear').addEventListener('input',handleYearInput);
 document.getElementById('buildYear').addEventListener('input',handleYearInput);
 document.getElementById('buildingAge').addEventListener('input',handleManualAge);
@@ -1586,37 +1539,35 @@ document.getElementById('area').addEventListener('input',handleAreaInput);
 document.getElementById('feddanVal').addEventListener('input',handleFeddanInput);
 document.getElementById('qiratVal').addEventListener('input',handleFeddanInput);
 document.getElementById('sahmVal').addEventListener('input',handleFeddanInput);
-document.getElementById('typeCommercial').addEventListener('click',function(){setPropertyType('commercial');});
-document.getElementById('typeResidential').addEventListener('click',function(){setPropertyType('residential');});
-document.getElementById('typeAdditional').addEventListener('click',function(){setPropertyType('additional');});
-document.getElementById('exemptNo').addEventListener('click',function(){setApplyExemption(false);});
-document.getElementById('exemptYes').addEventListener('click',function(){setApplyExemption(true);});
+document.getElementById('typeCommercial').addEventListener('click',()=>setPropertyType('commercial'));
+document.getElementById('typeResidential').addEventListener('click',()=>setPropertyType('residential'));
+document.getElementById('typeAdditional').addEventListener('click',()=>setPropertyType('additional'));
+document.getElementById('exemptNo').addEventListener('click',()=>setApplyExemption(false));
+document.getElementById('exemptYes').addEventListener('click',()=>setApplyExemption(true));
 document.getElementById('calcBtn').addEventListener('click',handleCalcClick);
 document.getElementById('resetBtn').addEventListener('click',resetForm);
 document.getElementById('pdfDownloadBtn').addEventListener('click',handlePdfDownload);
 
 document.getElementById('mktMarketValue').addEventListener('input',calculateMarketUnit);
-document.querySelectorAll('.apt-type-btn').forEach(function(btn){
-  btn.addEventListener('click',function(){setMktUnitType(this.getAttribute('data-mkt-type'));});
-});
+document.querySelectorAll('.apt-type-btn').forEach(btn=>btn.addEventListener('click',function(){setMktUnitType(this.getAttribute('data-mkt-type'));}));
 document.getElementById('mktCalcBtn').addEventListener('click',handleMktCalcClick);
 document.getElementById('mktResetBtn').addEventListener('click',resetMktUnit);
 document.getElementById('aptPrintBtn').addEventListener('click',handleAptPrint);
 
 const faqSearchInput = document.getElementById('faqSearchInput');
 faqSearchInput.addEventListener('input',function(){renderFaq(this.value);});
-document.getElementById('faqClearBtn').addEventListener('click',function(){
-  faqSearchInput.value='';
-  renderFaq('');
-  faqSearchInput.focus();
-});
-document.getElementById('expandAllFaqBtn').addEventListener('click',function(){
-  document.querySelectorAll('#faqListContainer .faq-item').forEach(d=>d.open=true);
-});
-document.getElementById('collapseAllFaqBtn').addEventListener('click',function(){
-  document.querySelectorAll('#faqListContainer .faq-item').forEach(d=>d.open=false);
-});
+document.getElementById('faqClearBtn').addEventListener('click',()=>{faqSearchInput.value='';renderFaq('');faqSearchInput.focus();});
+document.getElementById('expandAllFaqBtn').addEventListener('click',()=>document.querySelectorAll('#faqListContainer .faq-item').forEach(d=>d.open=true));
+document.getElementById('collapseAllFaqBtn').addEventListener('click',()=>document.querySelectorAll('#faqListContainer .faq-item').forEach(d=>d.open=false));
 
+const areasSearchInput = document.getElementById('areasSearchInput');
+areasSearchInput.addEventListener('input',function(){renderAreasSheets(this.value);});
+document.getElementById('areasClearBtn').addEventListener('click',()=>{areasSearchInput.value='';renderAreasSheets('');areasSearchInput.focus();});
+document.getElementById('saveAreasBtn').addEventListener('click',()=>saveAreasData(true));
+document.getElementById('resetAreasBtn').addEventListener('click',()=>resetAreasData());
+
+areasSheetsData = loadAreasData();
+renderAreasSheets('');
 renderThemesGrid();
 calculateMarketUnit();
 renderFaq('');
