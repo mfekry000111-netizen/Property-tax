@@ -219,8 +219,14 @@ tbody tr.hl2 td{background:#FEF3C7;color:#B45309;font-weight:900}
 .theme-row-btn{padding:5px 11px;border-radius:8px;border:1.5px solid var(--primary);background:var(--bg-card);color:var(--primary);font-weight:900;font-size:11.5px;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .15s ease}
 .theme-row-card.selected .theme-row-btn{background:var(--primary);color:var(--accent-soft);border-color:var(--primary)}
 
-/* تنسيق صفحة المساحات وبيان الإجماليات + الإكسيل + بيان جديد */
+/* تنسيق صفحة المساحات والأقسام الأربعة + الإكسيل + بيان جديد */
 .areas-wrap{padding:4px 16px 18px}
+.areas-cats-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+@media(max-width:760px){body:not(.force-desktop-view) .areas-cats-tabs{grid-template-columns:repeat(2,1fr)}}
+.areas-cat-tab{background:var(--bg-card);color:var(--primary);border:1.5px solid var(--border-soft);border-radius:12px;padding:10px 10px;font-size:13px;font-weight:900;cursor:pointer;text-align:center;transition:all .15s ease;box-shadow:0 4px 10px rgba(0,0,0,.04)}
+.areas-cat-tab:hover{border-color:var(--primary)}
+.areas-cat-tab.active{background:var(--primary);color:var(--accent-bright);border-color:var(--accent);box-shadow:0 6px 14px rgba(11,61,46,.16)}
+
 .areas-toolbar{background:var(--bg-card);border:1.5px solid var(--border-soft);border-radius:14px;padding:12px 14px;margin-bottom:12px;box-shadow:0 6px 16px rgba(0,0,0,.04);display:flex;flex-direction:column;gap:10px}
 .areas-top-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .areas-search-box{position:relative;flex:1;min-width:220px}
@@ -229,11 +235,13 @@ tbody tr.hl2 td{background:#FEF3C7;color:#B45309;font-weight:900}
 .areas-search-icon{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:14px;pointer-events:none}
 .areas-clear-btn{position:absolute;left:8px;top:50%;transform:translateY(-50%);background:var(--border-card);border:none;border-radius:6px;padding:2px 7px;font-size:11.5px;font-weight:800;color:var(--primary);cursor:pointer}
 .areas-actions-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.areas-save-btn{background:var(--primary);color:var(--accent-soft);border:1px solid var(--accent);padding:8px 15px;border-radius:10px;font-size:12.5px;font-weight:900;cursor:pointer}
+.areas-save-btn{background:var(--primary);color:var(--accent-soft);border:1px solid var(--accent);padding:8px 14px;border-radius:10px;font-size:12.5px;font-weight:900;cursor:pointer}
 .areas-save-btn:hover{background:var(--primary-grad-end)}
-.areas-excel-btn{background:#1D6F42;color:#fff;border:1px solid #14532D;padding:8px 15px;border-radius:10px;font-size:12.5px;font-weight:900;cursor:pointer}
+.areas-excel-btn{background:#1D6F42;color:#fff;border:1px solid #14532D;padding:8px 14px;border-radius:10px;font-size:12.5px;font-weight:900;cursor:pointer}
 .areas-excel-btn:hover{background:#166534}
-.areas-reset-btn{background:var(--bg-soft);color:var(--primary);border:1.5px solid var(--primary);padding:8px 13px;border-radius:10px;font-size:12.5px;font-weight:900;cursor:pointer}
+.areas-import-btn{background:#0F4C81;color:#fff;border:1px solid #0B365C;padding:8px 14px;border-radius:10px;font-size:12.5px;font-weight:900;cursor:pointer}
+.areas-import-btn:hover{background:#0B365C}
+.areas-reset-btn{background:var(--bg-soft);color:var(--primary);border:1.5px solid var(--primary);padding:8px 12px;border-radius:10px;font-size:12.5px;font-weight:900;cursor:pointer}
 .areas-status-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:800;color:var(--text-muted)}
 .areas-save-badge{color:#0B3D2E;background:#DCFCE7;border:1px solid #86EFAC;padding:2px 10px;border-radius:12px;font-size:11.5px;font-weight:900}
 
@@ -253,7 +261,7 @@ tbody tr.hl2 td{background:#FEF3C7;color:#B45309;font-weight:900}
 .areas-add-row-mini{margin-top:8px;background:var(--bg-soft);color:var(--primary);border:1.5px dashed var(--accent);padding:5px 12px;border-radius:8px;font-size:12px;font-weight:900;cursor:pointer}
 .areas-add-row-mini:hover{background:var(--accent-soft)}
 
-/* زر وصندوق إضافة بيان جديد أسفل المساحات */
+/* زر وصندوق إضافة بيان جديد أسفل صفحة المساحات */
 .add-new-sheet-bar{margin-top:16px;text-align:center}
 .add-new-sheet-btn{
   background:var(--primary);
@@ -573,10 +581,18 @@ footer{background:var(--primary);color:#fff;text-align:center;padding:12px;font-
 
 <!-- صفحة المساحات -->
 <div id="areasView" class="hidden">
-  <div class="hero"><h1>📐 مساحات شركة الدلتا للسكر</h1><p>مرفق إقرار الضريبة العقارية طبقا للحصر الفعلي • سنة التقييم الموحدة: 2027 • بحث وتعديل وحفظ وتصدير إكسيل</p></div>
+  <div class="hero"><h1>📐 مساحات شركة الدلتا للسكر</h1><p>مرفق إقرار الضريبة العقارية طبقا للحصر الفعلي • سنة التقييم الموحدة: 2027 • بحث وتعديل وحفظ وتصدير واستيراد إكسيل</p></div>
   <button class="back-btn" id="areasBackBtn">⬅ رجوع للرئيسية</button>
 
   <div class="areas-wrap">
+    <!-- تقسيم المساحات إلى 4 بنود رئيسية -->
+    <div class="areas-cats-tabs" id="areasCatTabs">
+      <button type="button" class="areas-cat-tab active" data-cat="facility">🏢 مباني وأراضي المنشأة</button>
+      <button type="button" class="areas-cat-tab" data-cat="residential">🏠 الوحدات السكنية</button>
+      <button type="button" class="areas-cat-tab" data-cat="total_area">📊 بيان بـ (المساحة الإجمالية)</button>
+      <button type="button" class="areas-cat-tab" data-cat="damietta">⚓ مكتب دمياط</button>
+    </div>
+
     <div class="areas-toolbar">
       <div class="areas-top-row">
         <div class="areas-search-box">
@@ -585,7 +601,9 @@ footer{background:var(--primary);color:#fff;text-align:center;padding:12px;font-
           <button type="button" class="areas-clear-btn hidden" id="areasClearBtn">مسح</button>
         </div>
         <div class="areas-actions-bar">
-          <button type="button" class="areas-excel-btn" id="exportExcelBtn">📊 تصدير إكسيل (كل بيان في ورقة)</button>
+          <button type="button" class="areas-excel-btn" id="exportExcelBtn">📊 تصدير إكسيل</button>
+          <button type="button" class="areas-import-btn" id="importExcelBtn">📥 استيراد إكسيل</button>
+          <input type="file" id="importExcelInput" accept=".xlsx,.xls" class="hidden" />
           <button type="button" class="areas-save-btn" id="saveAreasBtn">💾 حفظ التعديلات دائماً</button>
           <button type="button" class="areas-reset-btn" id="resetAreasBtn">↺ استعادة الأصل</button>
         </div>
@@ -718,7 +736,7 @@ footer{background:var(--primary);color:#fff;text-align:center;padding:12px;font-
         <div class="law-title"><span>قانون رقم 23 لسنة 2020</span><span class="law-tag">تعديل</span></div>
         <div class="law-desc">بشأن تعديل بعض أحكام قانون الضريبة على العقارات المبنية رقم 196 لسنة 2008.</div>
       </div>
-      <a class="law-pdf-btn" href="https://tarekmansour.com/wp-content/uploads/2020/11/%D9%82%D8%A7%D9%86%D9%88%D9%86-23-%D9%84%D8%B3%D9%86%D8%A9-2020-%D8%A8%D8%B4%D8%A7%D9%86-%D8%AA%D8%B9%D8%AF%D9%8A%D9%84-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%A8%D9%86%D9%8A%D8%A9-1.pdf" target="_blank" rel="noopener noreferrer">📄 فتح PDF</a>
+      <a class="law-pdf-btn" href="https://tarekmansour.com/wp-content/uploads/2020/11/%D9%82%D8%A7%D9%86%D9%88%D9%86-23-%D9%84%D8%B3%D9%86%D8%A9-2020-%D8%A8%D8%B4%D8%A7%D9%86-%D8%AA%D8%B9%D8%AF%D9%8A%D9%84-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%B6%D8%B1%D9%8A%D8%A8%D8%A9-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%A8%D9%86%D9%8A%D8%A9-1.pdf" target="_blank" rel="noopener noreferrer">📄 فتح PDF</a>
     </div>
     <div class="law-card">
       <div class="law-info">
@@ -797,13 +815,16 @@ function renderThemesGrid(){
   grid.querySelectorAll('.theme-row-card').forEach(card => card.addEventListener('click', function(){ applyTheme(this.getAttribute('data-theme-id')); }));
 }
 
-/* بيانات ورق المساحات المرفقة — سنة التقييم موحدة على 2027 */
-const AREAS_STORAGE_KEY = 'delta_sugar_areas_v3_2027';
+/* بيانات المساحات مقسمة على 4 أقسام: facility | residential | total_area | damietta */
+const AREAS_STORAGE_KEY = 'delta_sugar_areas_v4_2027';
+let currentAreasCategory = 'facility';
 
 const DEFAULT_AREAS_SHEETS = [
   {
     id: 'admin_bld',
-    pageBadge: 'صفحة (١) - مباني إدارية',
+    cat: 'facility',
+    excelName: 'مباني إدارية',
+    pageBadge: 'مباني إدارية',
     title: 'مساحات المصنع طبقا للحصر الفعلي (مباني إدارية)',
     subtitle: 'شركة الدلتا للسكر • مرفق إقرار الضريبة العقارية • سنة التقييم: 2027',
     totals: [
@@ -829,7 +850,9 @@ const DEFAULT_AREAS_SHEETS = [
   },
   {
     id: 'rented_lands',
-    pageBadge: 'مرفق (٢) - أراضي مؤجرة للغير',
+    cat: 'facility',
+    excelName: 'أراضي مؤجرة',
+    pageBadge: 'أراضي مؤجرة',
     title: 'أراضي الشركة المؤجرة للغير (أراضي فضاء مستغلة بقيمة وبدون)',
     subtitle: 'في 2020/12/31 • سنة التقييم: 2027',
     totals: [
@@ -847,7 +870,9 @@ const DEFAULT_AREAS_SHEETS = [
   },
   {
     id: 'outside_shops',
-    pageBadge: 'مرفق (٣) - محلات أمام المصنع',
+    cat: 'facility',
+    excelName: 'محلات أمام المصنع',
+    pageBadge: 'محلات أمام المصنع',
     title: 'ثالثاً: محلات مؤجرة خارج المصنع (أمام المصنع) ورابعاً: منفذ البيع',
     subtitle: 'تاريخ الإنشاء 2003/5 • سنة التقييم: 2027',
     totals: [
@@ -864,7 +889,9 @@ const DEFAULT_AREAS_SHEETS = [
   },
   {
     id: 'rental_bld_annex',
-    pageBadge: 'مرفق (٤) - المباني الإيجارية',
+    cat: 'facility',
+    excelName: 'مباني إيجارية',
+    pageBadge: 'مباني إيجارية',
     title: 'مرفق إقرار الضريبة العقارية عن المباني الإيجارية (سنترال/بنك/بريد)',
     subtitle: 'شركة الدلتا للسكر في 2020/12/31 • سنة التقييم: 2027',
     totals: [
@@ -878,7 +905,9 @@ const DEFAULT_AREAS_SHEETS = [
   },
   {
     id: 'decl_forms_extra',
-    pageBadge: 'استمارات الإقرار (٥ / ٦)',
+    cat: 'facility',
+    excelName: 'وحدات تجارية وإدارية',
+    pageBadge: 'وحدات تجارية وإدارية',
     title: 'استمارات الوحدات التجارية والإدارية المستقلة (من واقع أوراق الإقرار)',
     subtitle: 'سنة التقييم الموحدة: 2027',
     totals: [
@@ -897,7 +926,9 @@ const DEFAULT_AREAS_SHEETS = [
   },
   {
     id: 'coop_shops_2021',
-    pageBadge: 'مرفق تعاون العاملين (2021)',
+    cat: 'facility',
+    excelName: 'تعاون العاملين',
+    pageBadge: 'تعاون العاملين',
     title: 'مرفق إقرار الضريبة العقارية عن مباني تعاون العاملين بالشركة في 2021/12/31',
     subtitle: 'المساحة الكلية 1600 م² • تاريخ الإنشاء 1984 • أولاً: محلات مؤجرة داخل المدينة السكنية',
     totals: [
@@ -922,32 +953,34 @@ const DEFAULT_AREAS_SHEETS = [
   },
   {
     id: 'sports_club',
-    pageBadge: 'بيان النادي الرياضي',
+    cat: 'facility',
+    excelName: 'النادي الرياضي',
+    pageBadge: 'النادي الرياضي',
     title: 'بيان بالمساحة الإجمالية للأرض بالإقرار (النادي الرياضي والاجتماعي)',
-    subtitle: 'بعد زوال سبب الإعفاء بالقانون 71 لسنة 2017 اعتباراً من 2017/5/31 • وزارة الشباب',
+    subtitle: 'سنة الإنشاء: 1990 • بعد زوال سبب الإعفاء بالقانون 71 لسنة 2017 اعتباراً من 2017/5/31 • وزارة الشباب',
     totals: [
       { label: 'المساحة الكلية', value: '26,453 م²' },
       { label: 'مساحة المبنى', value: '4,612 م²' },
       { label: 'المساحة المكشوفة', value: '21,841 م²' }
     ],
     rows: [
-      { name: 'ملاعب تدريب كرة قدم (فرعي)', buildYear: '', evalYear: '2027', area: '4011', buildPrice: '', landPrice: '', usage: 'وزارة الشباب' },
-      { name: 'ملاعب التنس الأرضي', buildYear: '', evalYear: '2027', area: '3774', buildPrice: '', landPrice: '', usage: 'وزارة الشباب' },
-      { name: 'الملاعب الثلاثي', buildYear: '', evalYear: '2027', area: '1196', buildPrice: '', landPrice: '', usage: 'وزارة الشباب' },
-      { name: 'المبنى الاجتماعي والثقافي وحمام السباحة', buildYear: '', evalYear: '2027', area: '5880', buildPrice: '', landPrice: '', usage: 'مبنى 4013 / مكشوفة 1867' },
-      { name: 'ملعب الأسكواش', buildYear: '', evalYear: '2027', area: '216', buildPrice: '', landPrice: '', usage: 'وزارة الشباب' },
-      { name: 'ملعب كرة القدم', buildYear: '', evalYear: '2027', area: '10101', buildPrice: '', landPrice: '', usage: 'مبنى 201 / مكشوفة 9900' },
-      { name: 'دار الحضانة لجمعية تنمية المجتمع', buildYear: '', evalYear: '2027', area: '1275', buildPrice: '', landPrice: '', usage: 'مبنى 182 / مكشوفة 1093' }
+      { name: 'ملاعب تدريب كرة قدم (فرعي)', buildYear: '1990', evalYear: '2027', area: '4011', buildPrice: '', landPrice: '', usage: 'وزارة الشباب' },
+      { name: 'ملاعب التنس الأرضي', buildYear: '1990', evalYear: '2027', area: '3774', buildPrice: '', landPrice: '', usage: 'وزارة الشباب' },
+      { name: 'الملاعب الثلاثي', buildYear: '1990', evalYear: '2027', area: '1196', buildPrice: '', landPrice: '', usage: 'وزارة الشباب' },
+      { name: 'المبنى الاجتماعي والثقافي وحمام السباحة', buildYear: '1990', evalYear: '2027', area: '5880', buildPrice: '', landPrice: '', usage: 'مبنى 4013 / مكشوفة 1867' },
+      { name: 'ملعب الأسكواش', buildYear: '1990', evalYear: '2027', area: '216', buildPrice: '', landPrice: '', usage: 'وزارة الشباب' },
+      { name: 'ملعب كرة القدم', buildYear: '1990', evalYear: '2027', area: '10101', buildPrice: '', landPrice: '', usage: 'مبنى 201 / مكشوفة 9900' },
+      { name: 'دار الحضانة لجمعية تنمية المجتمع', buildYear: '1990', evalYear: '2027', area: '1275', buildPrice: '', landPrice: '', usage: 'مبنى 182 / مكشوفة 1093' }
     ]
   },
   {
     id: 'line1',
-    pageBadge: 'صفحة (١) - خط أول',
+    cat: 'facility',
+    excelName: 'خط أول',
+    pageBadge: 'خط أول',
     title: 'مساحات المصنع خط أول طبقا للحصر الفعلي',
     subtitle: 'تاريخ إتمام البناء (12/1981) • طبيعة الاستغلال: صناعي',
-    totals: [
-      { label: 'المساحة الإجمالية بالورقة', value: '12,799.5 م²' }
-    ],
+    totals: [{ label: 'المساحة الإجمالية بالورقة', value: '12,799.5 م²' }],
     rows: [
       { name: 'موازين البنجر (خط أول)', buildYear: '1981', evalYear: '2027', area: '522', buildPrice: '', landPrice: '', usage: 'صناعي' },
       { name: 'معمل الاستقبال (خط أول)', buildYear: '1981', evalYear: '2027', area: '396', buildPrice: '', landPrice: '', usage: 'صناعي' },
@@ -971,12 +1004,12 @@ const DEFAULT_AREAS_SHEETS = [
   },
   {
     id: 'line2',
-    pageBadge: 'صفحة (٢) - خط ثاني',
+    cat: 'facility',
+    excelName: 'خط ثاني',
+    pageBadge: 'خط ثاني',
     title: 'مساحات المصنع خط ثاني طبقا للحصر الفعلي',
     subtitle: 'تاريخ إتمام البناء (4/1999) • طبيعة الاستغلال: صناعي',
-    totals: [
-      { label: 'المساحة الإجمالية بالورقة', value: '29,460.5 م²' }
-    ],
+    totals: [{ label: 'المساحة الإجمالية بالورقة', value: '29,460.5 م²' }],
     rows: [
       { name: 'موازين البنجر (خط ثاني)', buildYear: '1999', evalYear: '2027', area: '462', buildPrice: '', landPrice: '', usage: 'صناعي' },
       { name: 'معمل الاستقبال (خط ثاني)', buildYear: '1999', evalYear: '2027', area: '858', buildPrice: '', landPrice: '', usage: 'صناعي' },
@@ -1001,12 +1034,12 @@ const DEFAULT_AREAS_SHEETS = [
   },
   {
     id: 'inside_open',
-    pageBadge: 'صفحة (٣) - داخل المصانع',
+    cat: 'facility',
+    excelName: 'داخل المصانع',
+    pageBadge: 'داخل المصانع',
     title: 'مساحات مستغلة داخل المصانع (أرض فضاء مستغلة)',
     subtitle: 'سنة البناء: 1981 • سنة التقييم: 2027',
-    totals: [
-      { label: 'المساحة الإجمالية بالورقة', value: '294,930 م²' }
-    ],
+    totals: [{ label: 'المساحة الإجمالية بالورقة', value: '294,930 م²' }],
     rows: [
       { name: 'تشوينات الفحم', buildYear: '1981', evalYear: '2027', area: '3735', buildPrice: '', landPrice: '', usage: 'أرض فضاء مستغلة' },
       { name: 'برجات السكر', buildYear: '1981', evalYear: '2027', area: '71816', buildPrice: '', landPrice: '', usage: 'أرض فضاء مستغلة' },
@@ -1017,12 +1050,12 @@ const DEFAULT_AREAS_SHEETS = [
   },
   {
     id: 'outside_open',
-    pageBadge: 'صفحة (٤) - خارج المصانع',
+    cat: 'facility',
+    excelName: 'خارج المصانع',
+    pageBadge: 'خارج المصانع',
     title: 'مساحات مستغلة خارج المصانع',
     subtitle: 'سنة البناء: 1981 • سنة التقييم: 2027',
-    totals: [
-      { label: 'المساحة الإجمالية بالورقة', value: '2,909,587 م²' }
-    ],
+    totals: [{ label: 'المساحة الإجمالية بالورقة', value: '2,909,587 م²' }],
     rows: [
       { name: 'حوض المياه الأرضي', buildYear: '1981', evalYear: '2027', area: '7500', buildPrice: '', landPrice: '', usage: 'صناعي' },
       { name: 'ملحقات محطة الترشيح', buildYear: '1981', evalYear: '2027', area: '12600', buildPrice: '', landPrice: '', usage: 'صناعي' },
@@ -1033,12 +1066,12 @@ const DEFAULT_AREAS_SHEETS = [
   },
   {
     id: 'joint_services',
-    pageBadge: 'صفحة (٥) - خدمات مشتركة',
+    cat: 'facility',
+    excelName: 'خدمات صناعية مشتركة',
+    pageBadge: 'خدمات صناعية مشتركة',
     title: 'خدمات صناعية مشتركة',
     subtitle: 'سنة التقييم: 2027',
-    totals: [
-      { label: 'المساحة الإجمالية بالورقة', value: '31,419 م²' }
-    ],
+    totals: [{ label: 'المساحة الإجمالية بالورقة', value: '31,419 م²' }],
     rows: [
       { name: 'مبنى محطة المحولات', buildYear: '1981', evalYear: '2027', area: '182', buildPrice: '', landPrice: '', usage: 'صناعي' },
       { name: 'مبنى محطة رفع مياه الصرف', buildYear: '1981', evalYear: '2027', area: '688', buildPrice: '', landPrice: '', usage: 'صناعي' },
@@ -1058,6 +1091,133 @@ const DEFAULT_AREAS_SHEETS = [
       { name: 'مخزن السكر الخام', buildYear: '1997', evalYear: '2027', area: '3600', buildPrice: '', landPrice: '', usage: 'صناعي' },
       { name: 'مخزن السكر المغطى', buildYear: '1981', evalYear: '2027', area: '10823', buildPrice: '', landPrice: '', usage: 'صناعي' },
       { name: 'خزانات وصهاريج المياه والمولاس', buildYear: '1981', evalYear: '2027', area: '10823', buildPrice: '', landPrice: '', usage: 'متر مكعب - صناعي' }
+    ]
+  },
+
+  /* القسم الثاني: الوحدات السكنية */
+  {
+    id: 'res_temp_hq',
+    cat: 'residential',
+    excelName: 'سكن مؤقت المركز الرئيسي',
+    pageBadge: 'سكن مؤقت',
+    title: 'سكن مؤقت للعاملين بالمركز الرئيسي ومراجعي الحسابات',
+    subtitle: 'في 2021/2/31 • 1 دور أول علوي (10 غرف × 22 م² + 10 حمام) • الأرض مخصصة للخدمات',
+    totals: [
+      { label: 'مساحة الأرض', value: '612 م²' },
+      { label: 'مساحة الدور العلوي', value: '666 م²' }
+    ],
+    rows: [
+      { name: 'سكن مؤقت للعاملين بالمركز الرئيسي (الأرض)', buildYear: '', evalYear: '2027', area: '612', buildPrice: '', landPrice: '', usage: 'أرض مخصصة للخدمات' },
+      { name: 'سكن مؤقت للعاملين بالمركز الرئيسي (الدور العلوي)', buildYear: '', evalYear: '2027', area: '666', buildPrice: '', landPrice: '', usage: '10 غرف متماثلة (الغرفة 22 م²) + 10 حمام' }
+    ]
+  },
+  {
+    id: 'res_bachelors_h1_h2',
+    cat: 'residential',
+    excelName: 'سكن العزاب H1 و H2',
+    pageBadge: 'سكن العزاب',
+    title: 'مرفق إقرارات الضريبة العقارية عن وحدات سكنية (سكن دائم للعزاب H1 و H2)',
+    subtitle: 'في 2020/12/31 • إقامة دائمة للعاملين غير المتزوجين بدون مقابل',
+    totals: [
+      { label: 'سكن دائم للعزاب H1 (الغرفة)', value: '22 م² (56 غرفة • 4 حمام/دور)' },
+      { label: 'سكن دائم للعزاب H2', value: '2635 م² (الغرفة 27 م² • 40 غرفة)' }
+    ],
+    rows: [
+      { name: 'سكن دائم للعزاب H1 (الأرضي)', buildYear: '', evalYear: '2027', area: '1975', buildPrice: '', landPrice: '', usage: 'مطبخ وصالة طعام + غرف (الغرفة 22 م²)' },
+      { name: 'سكن دائم للعزاب H1 (العلوي)', buildYear: '', evalYear: '2027', area: '2683', buildPrice: '', landPrice: '', usage: 'أول + ثاني علوي (كل دور 28 غرفة)' },
+      { name: 'سكن دائم للعزاب H2', buildYear: '', evalYear: '2027', area: '2635', buildPrice: '', landPrice: '', usage: '3 أدوار + مكتب إداري 18 م²' }
+    ]
+  },
+  {
+    id: 'res_buildings_d_e_c_f',
+    cat: 'residential',
+    excelName: 'عمارات طراز D E C F',
+    pageBadge: 'عمارات سكنية',
+    title: 'مرفق إقرارات الضريبة العقارية عن وحدات سكنية (عمارات طراز D, E, C, F)',
+    subtitle: 'في 2020/12/31 • خصم 1% من المرتب الأساسي شهرياً (عارية الاستعمال) + الملحقات',
+    totals: [
+      { label: 'عمارات طراز D (7 عمارات × 450 م²)', value: '3,150 م² (56 شقة • 84 م²)' },
+      { label: 'عمارات طراز E (20 عمارة × 450 م²)', value: '9,000 م² (160 شقة • 84 م²)' },
+      { label: 'عمارات طراز C (3 عمارات × 622 م²)', value: '1,866 م² (24 شقة • 118 م²)' },
+      { label: 'عمارات طراز F (10 عمارات × 327 م²)', value: '3,270 م² (80 شقة • 60 م²)' }
+    ],
+    rows: [
+      { name: 'عمارة طراز D (7 عمارات - 56 شقة)', buildYear: '1981', evalYear: '2027', area: '3150', buildPrice: '', landPrice: '', usage: 'الشقة 84 م² • تواريخ إتمام: 1981، 1983، 2000، 2001' },
+      { name: 'عمارة طراز E (20 عمارة - 160 شقة)', buildYear: '1981', evalYear: '2027', area: '9000', buildPrice: '', landPrice: '', usage: 'الشقة 84 م² • تواريخ إتمام: 1981-2001' },
+      { name: 'عمارة طراز C (3 عمارات - 24 شقة)', buildYear: '1981', evalYear: '2027', area: '1866', buildPrice: '', landPrice: '', usage: 'الشقة 118 م² • غرفة حارس 4 م² • إتمام 1981 و1985' },
+      { name: 'عمارة طراز F (10 عمارات - 80 شقة)', buildYear: '1981', evalYear: '2027', area: '3270', buildPrice: '', landPrice: '', usage: 'الشقة 60 م² • ملحقات أرضية F1 وF2 وF10' }
+    ]
+  },
+
+  /* القسم الثالث: بيان بـ (المساحة الإجمالية) داخل وخارج المصنع */
+  {
+    id: 'total_lands_industrial',
+    cat: 'total_area',
+    excelName: 'المساحة الإجمالية للأراضي',
+    pageBadge: 'أراضي بالإقرار الصناعي',
+    title: 'بيان بالمساحة الإجمالية للأراضي بالإقرار الصناعي',
+    subtitle: 'شركة الدلتا للسكر • سور المصنع 4611 م • سور جراج اللواري 1355 م',
+    totals: [
+      { label: 'داخل أسوار المصنع', value: '271,888 م²' },
+      { label: 'خارج أسوار المصنع', value: '740,967 م²' },
+      { label: 'المساحة الإجمالية', value: '1,012,856 م²' }
+    ],
+    rows: [
+      { name: 'مباني خط أول', buildYear: '1981', evalYear: '2027', area: '16992', buildPrice: '', landPrice: '', usage: 'داخل أسوار المصنع: 16992' },
+      { name: 'مباني خط ثاني', buildYear: '1999', evalYear: '2027', area: '29461', buildPrice: '', landPrice: '', usage: 'داخل أسوار المصنع: 29461' },
+      { name: 'فراغات مستغلة', buildYear: '1981', evalYear: '2027', area: '94930', buildPrice: '', landPrice: '', usage: 'داخل أسوار المصنع: 94930' },
+      { name: 'فراغات غير مستغلة', buildYear: '1981', evalYear: '2027', area: '99086', buildPrice: '', landPrice: '', usage: 'داخل أسوار المصنع: 99086' },
+      { name: 'تشوين الحجر الجيري (فراغ مستغل خارج المصنع)', buildYear: '1981', evalYear: '2027', area: '59251', buildPrice: '', landPrice: '', usage: 'خارج أسوار المصنع: 59251' },
+      { name: 'حوض مياه خرساني', buildYear: '1981', evalYear: '2027', area: '7500', buildPrice: '', landPrice: '', usage: 'خارج أسوار المصنع: 7500' },
+      { name: 'مباني محطة الترشيح وملحقاتها', buildYear: '1981', evalYear: '2027', area: '12600', buildPrice: '', landPrice: '', usage: 'خارج أسوار المصنع: 12600' },
+      { name: 'مباني محطة الصرف الصناعي وملحقاتها', buildYear: '1981', evalYear: '2027', area: '13188', buildPrice: '', landPrice: '', usage: 'خارج أسوار المصنع: 13188' },
+      { name: 'مباني تندات جراج لواري النقل', buildYear: '1981', evalYear: '2027', area: '17048', buildPrice: '', landPrice: '', usage: 'خارج أسوار المصنع: 17048' },
+      { name: 'مساحات غير مستغلة مطلوب استبعادها (قانون 23 لسنة 2020)', buildYear: '1981', evalYear: '2027', area: '289118', buildPrice: '', landPrice: '', usage: 'خارج أسوار المصنع: 289118' },
+      { name: 'مساحات غير مستغلة مستبعدة (أخطارات المأمورية)', buildYear: '1981', evalYear: '2027', area: '342263', buildPrice: '', landPrice: '', usage: 'خارج أسوار المصنع: 342263' },
+      { name: 'مباني خدمات صناعية', buildYear: '1981', evalYear: '2027', area: '31419', buildPrice: '', landPrice: '', usage: 'داخل أسوار المصنع: 31419' }
+    ]
+  },
+  {
+    id: 'total_bld_industrial',
+    cat: 'total_area',
+    excelName: 'المساحة الإجمالية للمباني',
+    pageBadge: 'مباني بالإقرار الصناعي',
+    title: 'بيان بالمساحة الإجمالية للمباني بالإقرار الصناعي',
+    subtitle: 'شركة الدلتا للسكر • توزيع داخل وخارج أسوار المصنع',
+    totals: [
+      { label: 'داخل أسوار المصنع', value: '77,872 م²' },
+      { label: 'خارج أسوار المصنع', value: '50,336 م²' },
+      { label: 'المساحة الإجمالية', value: '128,208 م²' }
+    ],
+    rows: [
+      { name: 'مباني خط أول', buildYear: '1981', evalYear: '2027', area: '16992', buildPrice: '', landPrice: '', usage: 'داخل أسوار المصنع: 16992' },
+      { name: 'مباني خط ثاني', buildYear: '1999', evalYear: '2027', area: '29461', buildPrice: '', landPrice: '', usage: 'داخل أسوار المصنع: 29461' },
+      { name: 'حوض مياه خرساني', buildYear: '1981', evalYear: '2027', area: '7500', buildPrice: '', landPrice: '', usage: 'خارج أسوار المصنع: 7500' },
+      { name: 'مباني محطة الترشيح وملحقاتها', buildYear: '1981', evalYear: '2027', area: '12600', buildPrice: '', landPrice: '', usage: 'خارج أسوار المصنع: 12600' },
+      { name: 'مباني محطة الصرف الصناعي وملحقاتها', buildYear: '1981', evalYear: '2027', area: '13188', buildPrice: '', landPrice: '', usage: 'خارج أسوار المصنع: 13188' },
+      { name: 'مباني تندات جراج لواري النقل', buildYear: '1981', evalYear: '2027', area: '17048', buildPrice: '', landPrice: '', usage: 'خارج أسوار المصنع: 17048' },
+      { name: 'مباني خدمات صناعية', buildYear: '1981', evalYear: '2027', area: '31419', buildPrice: '', landPrice: '', usage: 'داخل أسوار المصنع: 31419' }
+    ]
+  },
+
+  /* القسم الرابع: مكتب دمياط */
+  {
+    id: 'damietta_port',
+    cat: 'damietta',
+    excelName: 'مكتب دمياط',
+    pageBadge: 'ميناء دمياط',
+    title: 'إقرار الضرائب العقارية عن عام 2020 — أرض ملك ميناء دمياط (حق انتفاع)',
+    subtitle: 'المساحة الإجمالية 2500 م² + خط مسار الشحن 246 م طولي • مقابل الانتفاع 957,900 جنيه سنوياً (2020/7/1 إلى 2021/6/30)',
+    totals: [
+      { label: 'المساحة الإجمالية للأرض', value: '2,500 م²' },
+      { label: 'طول خط مسار الشحن', value: '246 م طولي' },
+      { label: 'المبنى الإداري (دورين)', value: '88 م²' },
+      { label: 'مقابل الانتفاع السنوي', value: '957,900 جنيه' }
+    ],
+    rows: [
+      { name: 'أرض ميناء دمياط (محطة استقبال المولاس)', buildYear: '', evalYear: '2027', area: '2500', buildPrice: '', landPrice: '', usage: 'تنكات لتخزين المولاس المعد للتصدير' },
+      { name: 'مبنى إداري ميناء دمياط (دورين)', buildYear: '', evalYear: '2027', area: '88', buildPrice: '', landPrice: '', usage: 'مبنى إداري مكون من دورين' },
+      { name: 'خط مسار طولي لأنابيب شحن المولاس', buildYear: '', evalYear: '2027', area: '246', buildPrice: '', landPrice: '', usage: 'متر طولي • حسب القرارات الوزارية' }
     ]
   }
 ];
@@ -1092,19 +1252,22 @@ function resetAreasData(){
   if(badge) badge.innerText = 'تمت الاستعادة للبيانات الأصلية';
 }
 
-/* تصدير إكسيل: كل بيان في ورقة مستقلة */
+/* تصدير إكسيل منسق بدون أرقام (ورقة 1 / ورقة 2) */
 function exportAreasToExcel(){
   if(typeof XLSX === 'undefined'){
     alert('مكتبة تصدير الإكسيل لم يتم تحميلها. تأكد من الاتصال بالإنترنت ثم حاول مرة أخرى.');
     return;
   }
   const wb = XLSX.utils.book_new();
+  wb.Workbook = { Views: [{ RTL: true }] };
+  const usedNames = new Set();
+
   areasSheetsData.forEach((sheet, idx) => {
     const aoa = [
       [sheet.title],
       [sheet.subtitle || 'سنة التقييم: 2027'],
       [],
-      ['البند / اسم المبنى', 'سنة البناء / الإنشاء', 'سنة التقييم', 'المساحة (م² / م³)', 'سعر متر الإنشاء', 'سعر متر الأرض', 'ملاحظات / استغلال']
+      ['البند / اسم المبنى', 'سنة البناء / الإنشاء', 'سنة التقييم', 'المساحة (م²)', 'سعر متر الإنشاء', 'سعر متر الأرض', 'ملاحظات / استغلال']
     ];
     sheet.rows.forEach(r => {
       aoa.push([r.name || '', r.buildYear || '', r.evalYear || '2027', r.area || '', r.buildPrice || '', r.landPrice || '', r.usage || '']);
@@ -1115,11 +1278,91 @@ function exportAreasToExcel(){
       sheet.totals.forEach(t => aoa.push([t.label, t.value]));
     }
     const ws = XLSX.utils.aoa_to_sheet(aoa);
-    let safeName = ('ورقة ' + (idx + 1) + ' - ' + (sheet.pageBadge || sheet.title))
-      .replace(/[\\\/\?\*\[\]\:]/g, ' ').trim().slice(0, 31);
-    XLSX.utils.book_append_sheet(wb, ws, safeName || ('Sheet' + (idx + 1)));
+    ws['!cols'] = [
+      { wch: 44 }, { wch: 16 }, { wch: 14 }, { wch: 16 }, { wch: 18 }, { wch: 18 }, { wch: 36 }
+    ];
+    let baseName = (sheet.excelName || sheet.pageBadge || sheet.title || ('بيان ' + (idx + 1)))
+      .replace(/[\\\/\?\*\[\]\:]/g, ' ').trim().slice(0, 31) || ('بيان ' + (idx + 1));
+    let finalName = baseName;
+    let counter = 2;
+    while(usedNames.has(finalName)){
+      finalName = (baseName.slice(0, 27) + ' ' + counter).trim();
+      counter++;
+    }
+    usedNames.add(finalName);
+    XLSX.utils.book_append_sheet(wb, ws, finalName);
   });
   XLSX.writeFile(wb, 'مساحات_شركة_الدلتا_للسكر_2027.xlsx');
+}
+
+/* استيراد ملف إكسيل بعد التعديل */
+function importAreasFromExcel(file){
+  if(!file || typeof XLSX === 'undefined') return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    try{
+      const data = new Uint8Array(e.target.result);
+      const wb = XLSX.read(data, { type: 'array' });
+      const importedSheets = [];
+
+      wb.SheetNames.forEach((sheetName, idx) => {
+        const ws = wb.Sheets[sheetName];
+        const rowsAoa = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+        if(!rowsAoa || !rowsAoa.length) return;
+
+        const title = String(rowsAoa[0]?.[0] || sheetName).trim() || sheetName;
+        const subtitle = String(rowsAoa[1]?.[0] || 'سنة التقييم: 2027').trim();
+        let headerRowIdx = rowsAoa.findIndex(r => String(r[0] || '').includes('البند') || String(r[0] || '').includes('اسم المبنى'));
+        if(headerRowIdx === -1) headerRowIdx = 3;
+
+        const parsedRows = [];
+        const parsedTotals = [];
+        let inTotals = false;
+
+        for(let i = headerRowIdx + 1; i < rowsAoa.length; i++){
+          const r = rowsAoa[i];
+          if(!r || r.every(c => String(c || '').trim() === '')) continue;
+          const c0 = String(r[0] || '').trim();
+          if(c0 === 'بيان الإجماليات'){ inTotals = true; continue; }
+          if(inTotals){
+            parsedTotals.push({ label: c0, value: String(r[1] || '').trim() });
+          } else {
+            parsedRows.push({
+              name: c0,
+              buildYear: String(r[1] || '').trim(),
+              evalYear: String(r[2] || '2027').trim() || '2027',
+              area: String(r[3] || '').trim(),
+              buildPrice: String(r[4] || '').trim(),
+              landPrice: String(r[5] || '').trim(),
+              usage: String(r[6] || '').trim()
+            });
+          }
+        }
+
+        const existing = areasSheetsData.find(s => (s.excelName || s.pageBadge) === sheetName);
+        importedSheets.push({
+          id: existing ? existing.id : ('imp_' + idx + '_' + Date.now()),
+          cat: existing ? existing.cat : 'facility',
+          excelName: sheetName,
+          pageBadge: sheetName,
+          title,
+          subtitle,
+          totals: parsedTotals.length ? parsedTotals : (existing ? existing.totals : []),
+          rows: parsedRows
+        });
+      });
+
+      if(importedSheets.length > 0){
+        areasSheetsData = importedSheets;
+        saveAreasData(true);
+        renderAreasSheets(document.getElementById('areasSearchInput').value || '');
+        alert('تم استيراد ملف الإكسيل وتحديث البيانات بنجاح.');
+      }
+    }catch(err){
+      alert('تعذر قراءة ملف الإكسيل. تأكد من أن الملف بصيغة .xlsx صحيحة.');
+    }
+  };
+  reader.readAsArrayBuffer(file);
 }
 
 /* نموذج إضافة بيان جديد أسفل صفحة المساحات */
@@ -1167,7 +1410,9 @@ function saveNewSheetFromForm(){
   }
   areasSheetsData.push({
     id: 'custom_' + Date.now(),
-    pageBadge: 'بيان جديد (' + (areasSheetsData.length + 1) + ')',
+    cat: currentAreasCategory,
+    excelName: title.slice(0, 31),
+    pageBadge: title.slice(0, 24),
     title,
     subtitle: sub,
     totals: [],
@@ -1261,6 +1506,9 @@ function renderAreasSheets(query = ''){
   let totalItems = 0, shownItems = 0, html = '';
 
   areasSheetsData.forEach((sheet, sIdx) => {
+    const sheetCat = sheet.cat || 'facility';
+    if(!tokens.length && sheetCat !== currentAreasCategory) return;
+
     const matchedRows = [];
     sheet.rows.forEach((row, rIdx) => {
       totalItems++;
@@ -1320,9 +1568,9 @@ function renderAreasSheets(query = ''){
       </div>`;
   });
 
-  container.innerHTML = html || `<div class="faq-empty">لا توجد بنود مساحات مطابقة للبحث "${escapeHtml(trimmed)}".</div>`;
+  container.innerHTML = html || `<div class="faq-empty">لا توجد بنود مساحات مطابقة في هذا القسم.</div>`;
   if(countLabel){
-    countLabel.innerText = tokens.length > 0 ? `نتائج البحث: ${shownItems} من أصل ${totalItems} بند` : `إجمالي البنود: ${totalItems} بند في ${areasSheetsData.length} جداول`;
+    countLabel.innerText = tokens.length > 0 ? `نتائج البحث في كل الأقسام: ${shownItems} بند` : `عدد البنود المعروضة في القسم: ${shownItems} بند`;
   }
 
   container.querySelectorAll('.area-cell-input').forEach(inp => {
@@ -1659,10 +1907,23 @@ document.getElementById('faqClearBtn').addEventListener('click',()=>{faqSearchIn
 document.getElementById('expandAllFaqBtn').addEventListener('click',()=>document.querySelectorAll('#faqListContainer .faq-item').forEach(d=>d.open=true));
 document.getElementById('collapseAllFaqBtn').addEventListener('click',()=>document.querySelectorAll('#faqListContainer .faq-item').forEach(d=>d.open=false));
 
+document.querySelectorAll('.areas-cat-tab').forEach(tab => {
+  tab.addEventListener('click', function(){
+    currentAreasCategory = this.getAttribute('data-cat');
+    document.querySelectorAll('.areas-cat-tab').forEach(t => t.classList.toggle('active', t === this));
+    renderAreasSheets(document.getElementById('areasSearchInput').value || '');
+  });
+});
+
 const areasSearchInput = document.getElementById('areasSearchInput');
 areasSearchInput.addEventListener('input',function(){renderAreasSheets(this.value);});
 document.getElementById('areasClearBtn').addEventListener('click',()=>{areasSearchInput.value='';renderAreasSheets('');areasSearchInput.focus();});
 document.getElementById('exportExcelBtn').addEventListener('click',exportAreasToExcel);
+document.getElementById('importExcelBtn').addEventListener('click',()=>document.getElementById('importExcelInput').click());
+document.getElementById('importExcelInput').addEventListener('change',function(){
+  if(this.files && this.files[0]) importAreasFromExcel(this.files[0]);
+  this.value = '';
+});
 document.getElementById('saveAreasBtn').addEventListener('click',()=>saveAreasData(true));
 document.getElementById('resetAreasBtn').addEventListener('click',()=>resetAreasData());
 
