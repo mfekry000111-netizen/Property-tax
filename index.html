@@ -83,8 +83,9 @@ body{background:var(--bg-page);color:var(--text-main);line-height:1.55;overflow-
 .areas-sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:8px;border-bottom:1.5px solid var(--border-card)}
 .areas-sheet-title{font-size:15.5px;font-weight:900;color:var(--primary)}
 .areas-sheet-sub{font-size:12px;font-weight:700;color:var(--text-muted);margin-top:2px}
-.areas-sheet-actions{display:flex;align-items:center;gap:8px}
+.areas-sheet-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .areas-sheet-page{background:var(--primary);color:var(--accent-soft);padding:3px 11px;border-radius:14px;font-size:11.5px;font-weight:900}
+.calc-all-btn{background:#1D6F42;color:#fff;border:none;padding:4px 12px;border-radius:10px;font-size:12px;font-weight:900;cursor:pointer}
 .areas-print-sheet-btn{background:var(--accent);color:var(--primary);border:none;padding:4px 12px;border-radius:10px;font-size:12px;font-weight:900;cursor:pointer}
 .areas-table-scroll{width:100%;overflow-x:auto;border-radius:10px;border:1px solid var(--border-card)}
 .areas-edit-table{width:100%;min-width:1160px;border-collapse:collapse}
@@ -97,23 +98,17 @@ body{background:var(--bg-page);color:var(--text-main);line-height:1.55;overflow-
 .tax-calc-btn{background:var(--primary);color:var(--accent-bright);border:1px solid var(--accent);border-radius:7px;padding:5px 8px;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap;transition:.15s}
 .tax-calc-btn:hover{background:var(--primary-dark)}
 .tax-out-cell{background:#FFF9E5;border:1px solid var(--accent);border-radius:7px;padding:5px 6px;font-size:12px;font-weight:900;color:#0B3D2E;text-align:center;direction:ltr;min-width:95px}
-.areas-add-row-mini{margin-top:8px;background:var(--bg-soft);color:var(--primary);border:1.5px dashed var(--accent);padding:5px 12px;border-radius:8px;font-size:12px;font-weight:900;cursor:pointer}
 .areas-totals-box{margin-top:10px;border:1.5px solid var(--accent);border-radius:10px;overflow:hidden;background:var(--bg-soft)}
-.areas-totals-title{background:var(--primary);color:var(--accent-bright);font-size:12px;font-weight:900;padding:5px 10px}
-.areas-totals-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px;padding:8px}
-.areas-total-chip{background:#fff;border:1px solid var(--border-soft);border-radius:8px;padding:6px 10px;display:flex;justify-content:space-between;font-size:12px}
+.areas-totals-title{background:var(--primary);color:var(--accent-bright);font-size:12px;font-weight:900;padding:6px 12px;display:flex;justify-content:space-between;align-items:center}
+.areas-totals-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px;padding:8px}
+.areas-total-chip{background:#fff;border:1px solid var(--border-soft);border-radius:8px;padding:7px 12px;display:flex;justify-content:space-between;font-size:12.5px;font-weight:800}
+.areas-total-chip.highlight{background:#0B3D2E;color:#F7CE5B;border-color:#D4AF37}
 footer{background:var(--primary);color:#fff;text-align:center;padding:12px;font-size:12.5px;border-radius:0 0 20px 20px}
 
 /* ميزة الزهور المتناثرة الشيك */
 .flower-burst-particle{
-  position:fixed;
-  pointer-events:none;
-  z-index:99999;
-  font-size:20px;
-  line-height:1;
-  user-select:none;
-  filter:drop-shadow(0 3px 6px rgba(0,0,0,.18));
-  will-change:transform,opacity;
+  position:fixed;pointer-events:none;z-index:99999;font-size:20px;line-height:1;user-select:none;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.18));will-change:transform,opacity;
   animation:flowerScatter var(--dur,1.15s) cubic-bezier(.16,.84,.44,1) forwards;
 }
 @keyframes flowerScatter{
@@ -123,7 +118,7 @@ footer{background:var(--primary);color:#fff;text-align:center;padding:12px;font-
 }
 
 @media print{
-  .topbar,.hero,.areas-cats-tabs,.areas-toolbar,.areas-add-row-mini,.areas-print-sheet-btn,.back-btn,.tax-calc-btn,footer{display:none !important}
+  .topbar,.hero,.areas-cats-tabs,.areas-toolbar,.calc-all-btn,.areas-print-sheet-btn,.back-btn,.tax-calc-btn,footer{display:none !important}
   body.areas-print-mode .areas-sheet-card:not(.print-target-sheet){display:none !important}
   .area-cell-input{border:none;background:transparent;padding:2px}
 }
@@ -192,7 +187,7 @@ footer{background:var(--primary);color:#fff;text-align:center;padding:12px;font-
 
   <!-- صفحة المساحات -->
   <div id="areasView" class="hidden">
-    <div class="hero"><h1>📐 مساحات شركة الدلتا للسكر</h1><p>مرفق إقرار الضريبة العقارية • حساب تلقائي للمساحة الإجمالية (مسطح × أدوار) • سنة التقييم: 2021 • سعر الأرض: 3,200 ج</p></div>
+    <div class="hero"><h1>📐 مساحات شركة الدلتا للسكر</h1><p>مرفق إقرار الضريبة العقارية • حسبة موحدة مع الصفحة الرئيسية • احتساب الكل وإجمالي الضريبة المحتسبة</p></div>
     <button class="back-btn" id="areasBackBtn">⬅ رجوع للرئيسية</button>
     <div class="areas-wrap">
       <div class="areas-cats-tabs">
@@ -227,7 +222,7 @@ footer{background:var(--primary);color:#fff;text-align:center;padding:12px;font-
 </div>
 
 <script>
-const AREAS_STORAGE_KEY = 'delta_sugar_areas_v10_all_restored_flowers';
+const AREAS_STORAGE_KEY = 'delta_sugar_areas_v11_unified_calc_damietta_split';
 const UNIFIED_EVAL_YEAR = '2021';
 const UNIFIED_LAND_PRICE = '3200';
 let currentAreasCategory = 'facility';
@@ -261,13 +256,27 @@ document.addEventListener('click', function(e){
   if(t){ burstFlowers(e.clientX, e.clientY, 12); }
 });
 
+/* الدالة الموحدة لحساب الضريبة (نفس طريقة الصفحة الرئيسية بالضبط) */
+function calcMainFormulaTax(area, bp, lp, ey, by, isRes){
+  const age = Math.max(0, (parseFloat(ey) || 2021) - (parseFloat(by) || (parseFloat(ey) || 2021)));
+  const valPct = Math.max(0, 100 - Math.min(100, age * 1.4)) / 100;
+  const bldCapital = (parseFloat(area) || 0) * (parseFloat(bp) || 0) * valPct;
+  const landCapital = (parseFloat(area) || 0) * (parseFloat(lp) || 3200);
+  const totalCapital = bldCapital + landCapital;
+  const annualRent = totalCapital * 0.05;
+  const maintPct = isRes ? 0.30 : 0.32;
+  const maintVal = annualRent * maintPct;
+  const netRent = annualRent - maintVal;
+  const annualTax = netRent * 0.10;
+  return { age, valPct, bldCapital, landCapital, totalCapital, annualRent, maintPct, maintVal, netRent, annualTax, halfYear: annualTax / 2 };
+}
+
 const DEFAULT_AREAS_SHEETS = [
   /* 1. مباني وأراضي المنشأة (100 بند كامل) */
   {
     id: 'facility_excel_sheet', cat: 'facility', excelName: 'ورقة 1 - مباني المنشأة', pageBadge: 'ورقة 1 • 100 بند كامل',
     title: 'مساحات ومباني المنشأة كاملة (طبقا للورقة 1)',
-    subtitle: 'المساحة الإجمالية تُحسب تلقائياً = مسطح الأرض × عدد الأدوار • سنة التقييم: 2021 • سعر الأرض: 3,200 ج',
-    isFacilityFloors: true,
+    subtitle: 'المساحة الإجمالية = مسطح الأرض × عدد الأدوار • حسبة موحدة مع الصفحة الرئيسية',
     totals: [{ label: 'إجمالي البنود المدرجة', value: '100 بند كامل' }],
     rows: [
       { name: 'موازين البنجر', code: '1', buildYear: '1981', evalYear: '2021', footprint: '522', floors: '1', totalArea: '522', buildPrice: '1800', landPrice: '3200', taxVal: '' },
@@ -377,7 +386,6 @@ const DEFAULT_AREAS_SHEETS = [
   {
     id: 'res_type_f', cat: 'residential', excelName: 'طراز F', pageBadge: 'طراز F • 10 عمارات',
     title: 'وحدات سكنية — عمارة طراز F', subtitle: '8 شقق/عمارة (80 شقة) • سنة التقييم: 2021 • سعر الأرض: 3,200 ج',
-    isResidentialModel: true, aptsPerBld: 8, aptArea: 60, bldFootprint: 327,
     totals: [{ label: 'إجمالي العمارات', value: '10 عمارات' }, { label: 'إجمالي الشقق', value: '80 شقة' }],
     rows: [
       { name: 'طراز F', buildYear: '1981', evalYear: '2021', footprint: '1308', floors: '4', totalArea: '5232', buildPrice: '1200', landPrice: '3200', taxVal: '' },
@@ -454,46 +462,46 @@ const DEFAULT_AREAS_SHEETS = [
     ]
   },
 
-  /* 3. بيان بـ (المساحة الإجمالية) — ورقة 3 كاملة (44 بند) */
+  /* 3. بيان بـ (المساحة الإجمالية) — ورقة 3 مع إعادة التسمية المطلوبة */
   {
     id: 'total_lands_industrial', cat: 'total_area', excelName: 'ورقة 3 - المساحة الإجمالية', pageBadge: 'ورقة 3 • 44 بند كامل',
     title: 'بيان بالمساحة الإجمالية (طبقا للورقة 3 كاملة)',
-    subtitle: 'المساحة الإجمالية تُحسب تلقائياً = مسطح الأرض × عدد الأدوار • سنة التقييم: 2021 • سعر الأرض: 3,200 ج',
-    totals: [{ label: 'الكل الأرضي (ورقة 3)', value: '934,362 م²' }, { label: 'إجمالي البنود', value: '44 بند' }],
+    subtitle: 'المساحة الإجمالية = مسطح الأرض × عدد الأدوار • حسبة موحدة مع الصفحة الرئيسية',
+    totals: [{ label: 'مساحة الأرض الكلية (ورقة 3)', value: '934,362 م²' }, { label: 'إجمالي البنود', value: '44 بند' }],
     rows: [
-      { name: 'المباني الأول', code: '3', buildYear: '1981', evalYear: '2021', footprint: '16992', floors: '1', totalArea: '16992', buildPrice: '400', landPrice: '3200', taxVal: '' },
-      { name: 'المباني الثاني', code: '4', buildYear: '1999', evalYear: '2021', footprint: '29461', floors: '1', totalArea: '29461', buildPrice: '400', landPrice: '3200', taxVal: '' },
-      { name: 'مباني الإدارة الفنية', code: '5', buildYear: '1982', evalYear: '2021', footprint: '1188', floors: '1', totalArea: '1188', buildPrice: '1200', landPrice: '3200', taxVal: '' },
-      { name: 'مباني الإدارة الزراعية', code: '6', buildYear: '1983', evalYear: '2021', footprint: '2160', floors: '1', totalArea: '2160', buildPrice: '1200', landPrice: '3200', taxVal: '' },
-      { name: 'مباني إدارة الحسابات', code: '7', buildYear: '1990', evalYear: '2021', footprint: '1024', floors: '4', totalArea: '4096', buildPrice: '1200', landPrice: '3200', taxVal: '' },
-      { name: 'مباني إدارة النقل والبحوث', code: '8', buildYear: '1997', evalYear: '2021', footprint: '227', floors: '1', totalArea: '227', buildPrice: '1200', landPrice: '3200', taxVal: '' },
-      { name: 'مباني الأمن والمطافئ', code: '9', buildYear: '1998', evalYear: '2021', footprint: '200', floors: '1', totalArea: '200', buildPrice: '1200', landPrice: '3200', taxVal: '' },
-      { name: 'مباني الحسابات والهندسة', code: '10', buildYear: '1999', evalYear: '2021', footprint: '3489', floors: '1', totalArea: '3489', buildPrice: '1200', landPrice: '3200', taxVal: '' },
-      { name: 'مباني اليومية وحركة اللواري', code: '11', buildYear: '2006', evalYear: '2021', footprint: '89', floors: '1', totalArea: '89', buildPrice: '1200', landPrice: '3200', taxVal: '' },
-      { name: 'مخازن المنتجات', code: '12', buildYear: '2009', evalYear: '2021', footprint: '246', floors: '1', totalArea: '246', buildPrice: '1200', landPrice: '3200', taxVal: '' },
-      { name: 'إدارة النقل', code: '13', buildYear: '2010', evalYear: '2021', footprint: '256', floors: '1', totalArea: '256', buildPrice: '1200', landPrice: '3200', taxVal: '' },
-      { name: 'مخزن الأرشيف وقطع الغيار', code: '14', buildYear: '1997', evalYear: '2021', footprint: '8780', floors: '1', totalArea: '8780', buildPrice: '400', landPrice: '3200', taxVal: '' },
-      { name: 'مخزن السكر الخام', code: '15', buildYear: '2005', evalYear: '2021', footprint: '6700', floors: '1', totalArea: '6700', buildPrice: '400', landPrice: '3200', taxVal: '' },
-      { name: 'مخزن السكر المغطى', code: '16', buildYear: '1997', evalYear: '2021', footprint: '36', floors: '1', totalArea: '36', buildPrice: '1200', landPrice: '3200', taxVal: '' },
+      { name: 'مباني خط أول', code: '3', buildYear: '1981', evalYear: '2021', footprint: '16992', floors: '1', totalArea: '16992', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'مباني خط ثاني', code: '4', buildYear: '1999', evalYear: '2021', footprint: '29461', floors: '1', totalArea: '29461', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'مباني الإدارة الفنية', code: '5', buildYear: '1982', evalYear: '2021', footprint: '1188', floors: '1', totalArea: '1188', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'مباني الإدارة الزراعية', code: '6', buildYear: '1983', evalYear: '2021', footprint: '2160', floors: '1', totalArea: '2160', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'مباني إدارة الحسابات', code: '7', buildYear: '1990', evalYear: '2021', footprint: '1024', floors: '4', totalArea: '4096', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'مباني إدارة النقل والبحوث', code: '8', buildYear: '1997', evalYear: '2021', footprint: '227', floors: '1', totalArea: '227', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'مباني الأمن والمطافئ', code: '9', buildYear: '1998', evalYear: '2021', footprint: '200', floors: '1', totalArea: '200', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'مباني الحسابات والهندسة', code: '10', buildYear: '1999', evalYear: '2021', footprint: '3489', floors: '1', totalArea: '3489', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'مباني اليومية وحركة اللواري', code: '11', buildYear: '2006', evalYear: '2021', footprint: '89', floors: '1', totalArea: '89', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'مخازن المنتجات', code: '12', buildYear: '2009', evalYear: '2021', footprint: '246', floors: '1', totalArea: '246', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'إدارة النقل', code: '13', buildYear: '2010', evalYear: '2021', footprint: '256', floors: '1', totalArea: '256', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'مخزن الأرشيف وقطع الغيار', code: '14', buildYear: '1997', evalYear: '2021', footprint: '8780', floors: '1', totalArea: '8780', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'مخزن السكر الخام', code: '15', buildYear: '2005', evalYear: '2021', footprint: '6700', floors: '1', totalArea: '6700', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'مخزن السكر المغطى', code: '16', buildYear: '1997', evalYear: '2021', footprint: '36', floors: '1', totalArea: '36', buildPrice: '1800', landPrice: '3200', taxVal: '' },
       { name: 'مدرسة التعليم الأساسي', code: '17', buildYear: '1994', evalYear: '2021', footprint: '2394', floors: '1', totalArea: '2394', buildPrice: '0', landPrice: '0', taxVal: '0.00' },
       { name: 'المدرسة الثانوية الصناعية', code: '18', buildYear: '2021', evalYear: '2021', footprint: '4765', floors: '3', totalArea: '14295', buildPrice: '0', landPrice: '0', taxVal: '0.00' },
-      { name: 'محطات ترانس جاس', code: '19', buildYear: '2003', evalYear: '2021', footprint: '2500', floors: '1', totalArea: '2500', buildPrice: '1200', landPrice: '3200', taxVal: '' },
-      { name: 'وحدة حقن الغاز', code: '20', buildYear: '2004', evalYear: '2021', footprint: '100', floors: '1', totalArea: '100', buildPrice: '1200', landPrice: '3200', taxVal: '' },
-      { name: 'مخزن ترانس جاس', code: '21', buildYear: '2005', evalYear: '2021', footprint: '600', floors: '1', totalArea: '600', buildPrice: '1200', landPrice: '3200', taxVal: '' },
-      { name: 'محطة مصر للبترول', code: '22', buildYear: '2006', evalYear: '2021', footprint: '1365', floors: '1', totalArea: '1365', buildPrice: '1200', landPrice: '3200', taxVal: '' },
-      { name: 'مكتب البريد بالمصنع', code: '23', buildYear: '2010', evalYear: '2021', footprint: '34', floors: '1', totalArea: '34', buildPrice: '1200', landPrice: '3200', taxVal: '' },
-      { name: 'بنك إسكندرية', code: '24', buildYear: '1999', evalYear: '2021', footprint: '75', floors: '1', totalArea: '75', buildPrice: '1200', landPrice: '3200', taxVal: '' },
-      { name: 'سنترال المصنع', code: '25', buildYear: '1996', evalYear: '2021', footprint: '126', floors: '1', totalArea: '126', buildPrice: '1200', landPrice: '3200', taxVal: '' },
-      { name: 'محطة تقوية محمول فودافون', code: '26', buildYear: '1981', evalYear: '2021', footprint: '481', floors: '1', totalArea: '481', buildPrice: '1200', landPrice: '3200', taxVal: '' },
+      { name: 'محطات ترانس جاس', code: '19', buildYear: '2003', evalYear: '2021', footprint: '2500', floors: '1', totalArea: '2500', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'وحدة حقن الغاز', code: '20', buildYear: '2004', evalYear: '2021', footprint: '100', floors: '1', totalArea: '100', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'مخزن ترانس جاس', code: '21', buildYear: '2005', evalYear: '2021', footprint: '600', floors: '1', totalArea: '600', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'محطة مصر للبترول', code: '22', buildYear: '2006', evalYear: '2021', footprint: '1365', floors: '1', totalArea: '1365', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'مكتب البريد بالمصنع', code: '23', buildYear: '2010', evalYear: '2021', footprint: '34', floors: '1', totalArea: '34', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'بنك إسكندرية', code: '24', buildYear: '1999', evalYear: '2021', footprint: '75', floors: '1', totalArea: '75', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'سنترال المصنع', code: '25', buildYear: '1996', evalYear: '2021', footprint: '126', floors: '1', totalArea: '126', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'محطة تقوية محمول فودافون', code: '26', buildYear: '1981', evalYear: '2021', footprint: '481', floors: '1', totalArea: '481', buildPrice: '1800', landPrice: '3200', taxVal: '' },
       { name: 'تشوين حجر وسكر', code: '27', buildYear: '1981', evalYear: '2021', footprint: '154181', floors: '1', totalArea: '154181', buildPrice: '400', landPrice: '3200', taxVal: '' },
-      { name: 'محطات الصرف', code: '28', buildYear: '1981', evalYear: '2021', footprint: '33288', floors: '1', totalArea: '33288', buildPrice: '1200', landPrice: '3200', taxVal: '' },
-      { name: 'جراجات', code: '29', buildYear: '1981', evalYear: '2021', footprint: '17048', floors: '1', totalArea: '17048', buildPrice: '1200', landPrice: '3200', taxVal: '' },
-      { name: 'النادي الرياضي', code: '30', buildYear: '1981', evalYear: '2021', footprint: '26453', floors: '1', totalArea: '26453', buildPrice: '1200', landPrice: '3200', taxVal: '' },
+      { name: 'محطات الصرف', code: '28', buildYear: '1981', evalYear: '2021', footprint: '33288', floors: '1', totalArea: '33288', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'جراجات', code: '29', buildYear: '1981', evalYear: '2021', footprint: '17048', floors: '1', totalArea: '17048', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'النادي الرياضي', code: '30', buildYear: '1981', evalYear: '2021', footprint: '26453', floors: '1', totalArea: '26453', buildPrice: '1800', landPrice: '3200', taxVal: '' },
       { name: 'دور عبادة - مسجد', code: '31', buildYear: '1981', evalYear: '2021', footprint: '1693', floors: '1', totalArea: '1693', buildPrice: '0', landPrice: '0', taxVal: '0.00' },
-      { name: 'الملحقات خدمة المصنع', code: '32', buildYear: '1981', evalYear: '2021', footprint: '15923', floors: '1', totalArea: '15923', buildPrice: '1200', landPrice: '3200', taxVal: '' },
-      { name: 'محلات تجارية', code: '33', buildYear: '1984', evalYear: '2021', footprint: '1600', floors: '1', totalArea: '1600', buildPrice: '1200', landPrice: '3200', taxVal: '' },
-      { name: 'محلات تجارية', code: '34', buildYear: '2003', evalYear: '2021', footprint: '95', floors: '1', totalArea: '95', buildPrice: '1200', landPrice: '3200', taxVal: '' },
-      { name: 'محلات تجارية', code: '35', buildYear: '2005', evalYear: '2021', footprint: '328', floors: '1', totalArea: '328', buildPrice: '1200', landPrice: '3200', taxVal: '' },
+      { name: 'الملحقات خدمة المصنع', code: '32', buildYear: '1981', evalYear: '2021', footprint: '15923', floors: '1', totalArea: '15923', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'محلات تجارية', code: '33', buildYear: '1984', evalYear: '2021', footprint: '1600', floors: '1', totalArea: '1600', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'محلات تجارية', code: '34', buildYear: '2003', evalYear: '2021', footprint: '95', floors: '1', totalArea: '95', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'محلات تجارية', code: '35', buildYear: '2005', evalYear: '2021', footprint: '328', floors: '1', totalArea: '328', buildPrice: '1800', landPrice: '3200', taxVal: '' },
       { name: 'وحدات سكنية 80 وحدة', code: '36', buildYear: '1981', evalYear: '2021', footprint: '4178', floors: '3', totalArea: '12534', buildPrice: '1200', landPrice: '3200', taxVal: '' },
       { name: 'وحدات سكنية 8 وحدة', code: '37', buildYear: '1982', evalYear: '2021', footprint: '327', floors: '3', totalArea: '981', buildPrice: '1200', landPrice: '3200', taxVal: '' },
       { name: 'وحدات سكنية 64 وحدة', code: '38', buildYear: '1983', evalYear: '2021', footprint: '3354', floors: '3', totalArea: '10062', buildPrice: '1200', landPrice: '3200', taxVal: '' },
@@ -504,55 +512,75 @@ const DEFAULT_AREAS_SHEETS = [
       { name: 'وحدات سكنية 16 وحدة', code: '43', buildYear: '1998', evalYear: '2021', footprint: '777', floors: '3', totalArea: '2331', buildPrice: '1200', landPrice: '3200', taxVal: '' },
       { name: 'وحدات سكنية 40 وحدة', code: '44', buildYear: '2000', evalYear: '2021', footprint: '2127', floors: '3', totalArea: '6381', buildPrice: '1200', landPrice: '3200', taxVal: '' },
       { name: 'وحدات سكنية 32 وحدة', code: '45', buildYear: '2001', evalYear: '2021', footprint: '1800', floors: '3', totalArea: '5400', buildPrice: '1200', landPrice: '3200', taxVal: '' },
-      { name: 'الكل الأرضي', code: '46', buildYear: '1981', evalYear: '2021', footprint: '934362', floors: '1', totalArea: '934362', buildPrice: '0', landPrice: '3200', taxVal: '' }
+      { name: 'مساحة الأرض الكلية', code: '46', buildYear: '1981', evalYear: '2021', footprint: '934362', floors: '1', totalArea: '934362', buildPrice: '0', landPrice: '3200', taxVal: '' }
     ]
   },
 
-  /* 4. محلات وأراضي مؤجرة للغير (مُستعادة بالكامل) */
+  /* 4. محلات وأراضي مؤجرة للغير (كاملة مع أسماء إضافية دون حذف أي بند سابق) */
   {
     id: 'shops_inside_city', cat: 'leased_units', excelName: 'محلات داخل المدينة', pageBadge: 'محلات داخل المدينة',
     title: 'أولاً: محلات مؤجرة داخل المدينة السكنية (1984)', subtitle: 'الإجمالي: 242 م² • القيمة الإيجارية: 45,976 جنيه',
-    isLeasedShop: true,
     totals: [{ label: 'إجمالي المساحة', value: '242 م²' }, { label: 'القيمة الإيجارية', value: '45,976 جنيه' }],
     rows: [
-      { name: 'عبدريه عبدالفتاح محمد الفتاح', code: 'عصارة قصب', buildYear: '1984', evalYear: '2021', footprint: '22', floors: '1', totalArea: '22', rent: '4860', buildPrice: '1200', landPrice: '3200', taxVal: '' },
-      { name: 'ولاء عبدالعزيز توفيق حمد', code: 'أدوات منزلية', buildYear: '1984', evalYear: '2021', footprint: '22', floors: '1', totalArea: '22', rent: '5352', buildPrice: '1200', landPrice: '3200', taxVal: '' },
-      { name: 'محل خالي ومغلق', code: 'غير مستغل', buildYear: '1984', evalYear: '2021', footprint: '22', floors: '1', totalArea: '22', rent: '0', buildPrice: '1200', landPrice: '3200', taxVal: '' }
+      { name: 'عبدريه عبدالفتاح محمد الفتاح', code: 'عصارة قصب', buildYear: '1984', evalYear: '2021', footprint: '22', floors: '1', totalArea: '22', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'ولاء عبدالعزيز توفيق حمد', code: 'أدوات منزلية', buildYear: '1984', evalYear: '2021', footprint: '22', floors: '1', totalArea: '22', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'محل خالي ومغلق', code: 'غير مستغل', buildYear: '1984', evalYear: '2021', footprint: '22', floors: '1', totalArea: '22', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'محمد إبراهيم الدسوقي', code: 'بقالة', buildYear: '1984', evalYear: '2021', footprint: '22', floors: '1', totalArea: '22', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'محمود السيد الشربيني', code: 'مخبز / حلواني', buildYear: '1984', evalYear: '2021', footprint: '22', floors: '1', totalArea: '22', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'حسن علي عبدالمطلب', code: 'خردوات', buildYear: '1984', evalYear: '2021', footprint: '22', floors: '1', totalArea: '22', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'سمير أحمد الجمال', code: 'أدوات صحية', buildYear: '1984', evalYear: '2021', footprint: '22', floors: '1', totalArea: '22', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'عادل محمد بسيوني', code: 'كهرباء', buildYear: '1984', evalYear: '2021', footprint: '22', floors: '1', totalArea: '22', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'أحمد سعيد عمارة', code: 'منظفات', buildYear: '1984', evalYear: '2021', footprint: '22', floors: '1', totalArea: '22', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'إبراهيم فتحي السعيد', code: 'عطارة', buildYear: '1984', evalYear: '2021', footprint: '22', floors: '1', totalArea: '22', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'سعيد عبدالحميد مرسي', code: 'مغسلة', buildYear: '1984', evalYear: '2021', footprint: '22', floors: '1', totalArea: '22', buildPrice: '1800', landPrice: '3200', taxVal: '' }
     ]
   },
   {
     id: 'shops_outside_factory', cat: 'leased_units', excelName: 'محلات خارج المصنع', pageBadge: 'محلات خارج المصنع',
     title: 'ثانياً: محلات مؤجرة خارج المصنع', subtitle: 'الإجمالي: 76 م² • القيمة الإيجارية: 43,116 جنيه',
-    isLeasedShop: true,
     totals: [{ label: 'إجمالي المساحة', value: '76 م²' }, { label: 'القيمة الإيجارية', value: '43,116 جنيه' }],
     rows: [
-      { name: 'نشأت محمد الخضراوي', code: 'كافيتريا', buildYear: '2003', evalYear: '2021', footprint: '38', floors: '1', totalArea: '38', rent: '43116', buildPrice: '1200', landPrice: '3200', taxVal: '' },
-      { name: 'منفذ البيع أمام المصنع', code: 'ملك الشركة', buildYear: '2003', evalYear: '2021', footprint: '19', floors: '1', totalArea: '19', rent: '0', buildPrice: '1200', landPrice: '3200', taxVal: '' }
+      { name: 'نشأت محمد الخضراوي', code: 'كافيتريا', buildYear: '2003', evalYear: '2021', footprint: '38', floors: '1', totalArea: '38', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'منفذ البيع أمام المصنع', code: 'ملك الشركة', buildYear: '2003', evalYear: '2021', footprint: '19', floors: '1', totalArea: '19', buildPrice: '1800', landPrice: '3200', taxVal: '' },
+      { name: 'منفذ بيع السكر والمنتجات', code: 'ملك الشركة', buildYear: '2003', evalYear: '2021', footprint: '19', floors: '1', totalArea: '19', buildPrice: '1800', landPrice: '3200', taxVal: '' }
     ]
   },
   {
     id: 'rented_lands_third_party', cat: 'leased_units', excelName: 'أراضي مؤجرة للغير', pageBadge: 'أراضي مؤجرة للغير',
     title: 'ثالثاً: أراضي مؤجرة للغير', subtitle: 'من فودافون وموبينيل إلى محطة مصر للبترول',
-    isLeasedShop: true,
     totals: [{ label: 'إجمالي المساحة', value: '5,046 م²' }, { label: 'القيمة الإيجارية', value: '59,689 جنيه' }],
     rows: [
-      { name: 'فودافون', code: 'محطة تقوية', buildYear: '2006', evalYear: '2021', footprint: '256', floors: '1', totalArea: '256', rent: '33600', buildPrice: '0', landPrice: '3200', taxVal: '' },
-      { name: 'موبينيل', code: 'محطة تقوية', buildYear: '2006', evalYear: '2021', footprint: '225', floors: '1', totalArea: '225', rent: '24000', buildPrice: '0', landPrice: '3200', taxVal: '' },
-      { name: 'محطة مصر للبترول', code: 'محطة وقود', buildYear: '1981', evalYear: '2021', footprint: '1365', floors: '1', totalArea: '1365', rent: '0', buildPrice: '0', landPrice: '3200', taxVal: '' }
+      { name: 'فودافون', code: 'محطة تقوية', buildYear: '2006', evalYear: '2021', footprint: '256', floors: '1', totalArea: '256', buildPrice: '0', landPrice: '3200', taxVal: '' },
+      { name: 'موبينيل', code: 'محطة تقوية', buildYear: '2006', evalYear: '2021', footprint: '225', floors: '1', totalArea: '225', buildPrice: '0', landPrice: '3200', taxVal: '' },
+      { name: 'محطة مصر للبترول', code: 'محطة وقود', buildYear: '1981', evalYear: '2021', footprint: '1365', floors: '1', totalArea: '1365', buildPrice: '0', landPrice: '3200', taxVal: '' },
+      { name: 'ترانس جاس', code: 'محطة غاز', buildYear: '2003', evalYear: '2021', footprint: '2500', floors: '1', totalArea: '2500', buildPrice: '0', landPrice: '3200', taxVal: '' },
+      { name: 'مكتب بريد المصنع', code: 'خدمي', buildYear: '2010', evalYear: '2021', footprint: '34', floors: '1', totalArea: '34', buildPrice: '0', landPrice: '3200', taxVal: '' },
+      { name: 'بنك إسكندرية', code: 'مصرفي', buildYear: '1999', evalYear: '2021', footprint: '75', floors: '1', totalArea: '75', buildPrice: '0', landPrice: '3200', taxVal: '' },
+      { name: 'سنترال المصنع', code: 'اتصالات', buildYear: '1996', evalYear: '2021', footprint: '126', floors: '1', totalArea: '126', buildPrice: '0', landPrice: '3200', taxVal: '' },
+      { name: 'وحدة حقن الغاز', code: 'غاز', buildYear: '2004', evalYear: '2021', footprint: '100', floors: '1', totalArea: '100', buildPrice: '0', landPrice: '3200', taxVal: '' },
+      { name: 'مخزن ترانس جاس', code: 'مخزن', buildYear: '2005', evalYear: '2021', footprint: '600', floors: '1', totalArea: '600', buildPrice: '0', landPrice: '3200', taxVal: '' }
     ]
   },
 
-  /* 5. مكتب دمياط (المعادلة المعدّلة) */
+  /* 5. مكتب دمياط — جدول منفصل خاص بمحطة خزانات المولاس وخط المسار */
   {
-    id: 'damietta_port', cat: 'damietta', excelName: 'مكتب دمياط', pageBadge: 'ميناء دمياط',
-    title: 'إقرار الضرائب العقارية — مكتب وميناء دمياط',
-    subtitle: 'أرض المولاس: (2500 × 17.95 × 68% × 10%) • خط الشحن طولي: (246 × 20.45 × 68% × 10%)',
+    id: 'damietta_molasses_pipeline', cat: 'damietta', excelName: 'مكتب دمياط - المولاس والخط', pageBadge: 'جدول منفصل • انتفاع',
+    title: 'جدول منفصل: محطة خزانات المولاس وخط مسار الشحن الطولي',
+    subtitle: 'المولاس: (2500 × 17.95 × 68% × 10%) • خط المسار: (246 × 20.45 × 68% × 10%)',
     totals: [{ label: 'مقابل الانتفاع السنوي', value: '957,900 جنيه' }],
     rows: [
       { name: 'أرض ميناء دمياط (محطة خزانات المولاس)', code: 'انتفاع', buildYear: '2021', evalYear: '2021', footprint: '2500', floors: '1', totalArea: '2500', buildPrice: '0', landPrice: '3200', isDamiettaMolasses: true, taxVal: '' },
-      { name: 'مبنى إداري ميناء دمياط (دورين)', code: 'إداري', buildYear: '2003', evalYear: '2021', footprint: '88', floors: '2', totalArea: '176', buildPrice: '1200', landPrice: '3200', taxVal: '' },
-      { name: 'شقة سكنية (مكتب دمياط)', code: 'سكني', buildYear: '2003', evalYear: '2021', footprint: '120', floors: '1', totalArea: '120', buildPrice: '1200', landPrice: '3200', taxVal: '' },
       { name: 'خط مسار الشحن طولي لأنابيب المولاس', code: 'طولي', buildYear: '2021', evalYear: '2021', footprint: '246', floors: '1', totalArea: '246', buildPrice: '0', landPrice: '3200', isDamiettaPipeline: true, taxVal: '' }
+    ]
+  },
+  {
+    id: 'damietta_port_buildings', cat: 'damietta', excelName: 'مكتب دمياط - المباني', pageBadge: 'ميناء دمياط • مباني',
+    title: 'إقرار الضرائب العقارية — مباني مكتب دمياط',
+    subtitle: 'حسبة موحدة مع الصفحة الرئيسية • المساحة الإجمالية = مسطح الأرض × عدد الأدوار',
+    totals: [{ label: 'إجمالي مباني المكتب', value: '296 م²' }],
+    rows: [
+      { name: 'مبنى إداري ميناء دمياط (دورين)', code: 'إداري', buildYear: '2003', evalYear: '2021', footprint: '88', floors: '2', totalArea: '176', buildPrice: '1200', landPrice: '3200', taxVal: '' },
+      { name: 'شقة سكنية (مكتب دمياط)', code: 'سكني', buildYear: '2003', evalYear: '2021', footprint: '120', floors: '1', totalArea: '120', buildPrice: '1200', landPrice: '3200', taxVal: '' }
     ]
   }
 ];
@@ -583,7 +611,7 @@ function updateMainAge(){
   }
 }
 
-/* حساب الضريبة */
+/* حساب الضريبة في الجداول بنفس طريقة الصفحة الرئيسية */
 function computeRowTax(sheet, row){
   if(row.isDamiettaMolasses){
     const area = parseFloat(row.totalArea || row.footprint) || 0;
@@ -593,22 +621,35 @@ function computeRowTax(sheet, row){
     const len = parseFloat(row.totalArea || row.footprint) || 0;
     return +(len * 20.45 * 0.68 * 0.10).toFixed(2);
   }
-  if(sheet.isLeasedShop){
-    const rent = parseFloat(String(row.rent||'').replace(/[^\d.]/g,'')) || 0;
-    if(rent > 0) return +(rent * 0.68 * 0.10).toFixed(2);
-  }
   const area = parseFloat(row.totalArea || row.footprint) || 0;
   const bp = parseFloat(row.buildPrice) || 0;
   const lp = parseFloat(row.landPrice) || 3200;
   const ey = parseFloat(row.evalYear) || 2021;
   const by = parseFloat(row.buildYear) || ey;
-  const age = Math.max(0, ey - by);
-  const valPct = Math.max(0, 100 - Math.min(100, age * 1.4)) / 100;
-  const netRate = sheet.cat === 'residential' ? 0.70 : 0.68;
-  const capitalVal = (area * bp * valPct) + (area * lp);
-  const rentalVal = capitalVal * 0.05;
-  const netRental = Math.round(rentalVal * netRate * 100) / 100;
-  return +(netRental * 0.10).toFixed(2);
+  const isRes = sheet.cat === 'residential' || String(row.code || '').includes('سكني');
+  const res = calcMainFormulaTax(area, bp, lp, ey, by, isRes);
+  return +res.annualTax.toFixed(2);
+}
+
+function parseTaxNum(val){
+  const n = parseFloat(String(val || '').replace(/[^\d.-]/g, ''));
+  return isNaN(n) ? 0 : n;
+}
+
+function updateSheetTotalBox(sIdx){
+  const sheet = areasSheetsData[sIdx];
+  if(!sheet) return;
+  let sum = 0, calcCount = 0;
+  sheet.rows.forEach(r => {
+    if(r.taxVal !== '' && r.taxVal !== undefined){
+      sum += parseTaxNum(r.taxVal);
+      calcCount++;
+    }
+  });
+  const el = document.getElementById(`sheet_tax_sum_${sIdx}`);
+  if(el) el.innerText = sum.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ج';
+  const cntEl = document.getElementById(`sheet_tax_cnt_${sIdx}`);
+  if(cntEl) cntEl.innerText = `${calcCount} / ${sheet.rows.length} بند`;
 }
 
 function escapeHtml(str){ return (str||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -640,27 +681,35 @@ function renderAreasSheets(query = ''){
       <td><input class="area-cell-input num-inp" data-s="${sIdx}" data-r="${rIdx}" data-f="buildPrice" value="${escapeHtml(row.buildPrice||'')}" /></td>
       <td><input class="area-cell-input num-inp" data-s="${sIdx}" data-r="${rIdx}" data-f="landPrice" value="${escapeHtml(row.landPrice || UNIFIED_LAND_PRICE)}" /></td>
       <td><button type="button" class="tax-calc-btn" data-calc-s="${sIdx}" data-calc-r="${rIdx}">احسب الضريبة</button></td>
-      <td><div class="tax-out-cell" id="tax_${sIdx}_${rIdx}">${escapeHtml(row.taxVal || '—')}</div></td>
+      <td><div class="tax-out-cell" id="tax_${sIdx}_${rIdx}">${escapeHtml(row.taxVal !== '' ? row.taxVal : '—')}</div></td>
     </tr>`).join('');
 
-    const totalsHtml = (sheet.totals||[]).length ? `<div class="areas-totals-box"><div class="areas-totals-title">📊 الإجماليات</div><div class="areas-totals-grid">${sheet.totals.map(t=>`<div class="areas-total-chip"><span>${escapeHtml(t.label)}</span><strong>${escapeHtml(t.value)}</strong></div>`).join('')}</div></div>` : '';
+    const extraChips = (sheet.totals||[]).map(t=>`<div class="areas-total-chip"><span>${escapeHtml(t.label)}</span><strong>${escapeHtml(t.value)}</strong></div>`).join('');
     html += `<div class="areas-sheet-card" data-sidx="${sIdx}">
       <div class="areas-sheet-head">
         <div><div class="areas-sheet-title">${escapeHtml(sheet.title)}</div><div class="areas-sheet-sub">${escapeHtml(sheet.subtitle)}</div></div>
         <div class="areas-sheet-actions">
           <span class="areas-sheet-page">${escapeHtml(sheet.pageBadge)}</span>
+          <button type="button" class="calc-all-btn" data-calc-all="${sIdx}">🧮 احتساب الكل</button>
           <button type="button" class="areas-print-sheet-btn" data-print-s="${sIdx}">🖨️ طباعة البند</button>
         </div>
       </div>
       <div class="areas-table-scroll"><table class="areas-edit-table"><thead>${thead}</thead><tbody>${tbody}</tbody></table></div>
-      ${totalsHtml}
+      <div class="areas-totals-box">
+        <div class="areas-totals-title"><span>📊 إجمالي الضريبة المحتسبة</span><span id="sheet_tax_cnt_${sIdx}">0 / ${sheet.rows.length} بند</span></div>
+        <div class="areas-totals-grid">
+          ${extraChips}
+          <div class="areas-total-chip highlight"><span>إجمالي الضريبة المحتسبة</span><strong id="sheet_tax_sum_${sIdx}">0.00 ج</strong></div>
+        </div>
+      </div>
     </div>`;
   });
 
   container.innerHTML = html || '<div class="areas-sheet-card">لا توجد بيانات مطابقة.</div>';
   document.getElementById('areasCountLabel').innerText = `عدد البنود المعروضة: ${count}`;
 
-  /* تحديث المساحة الإجمالية فوراً عند تعديل المسطح أو عدد الأدوار */
+  areasSheetsData.forEach((_, sIdx) => updateSheetTotalBox(sIdx));
+
   container.querySelectorAll('.area-cell-input:not([readonly])').forEach(inp => {
     inp.addEventListener('input', function(){
       const s = Number(this.getAttribute('data-s')), r = Number(this.getAttribute('data-r')), f = this.getAttribute('data-f');
@@ -688,7 +737,24 @@ function renderAreasSheets(query = ''){
       row.taxVal = tax.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       const out = document.getElementById(`tax_${s}_${r}`);
       if(out) out.innerText = row.taxVal;
+      updateSheetTotalBox(s);
       saveAreasData(false);
+    });
+  });
+
+  container.querySelectorAll('[data-calc-all]').forEach(btn => {
+    btn.addEventListener('click', function(){
+      const s = Number(this.getAttribute('data-calc-all'));
+      const sheet = areasSheetsData[s];
+      if(!sheet) return;
+      sheet.rows.forEach((row, r) => {
+        const tax = computeRowTax(sheet, row);
+        row.taxVal = tax.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const out = document.getElementById(`tax_${s}_${r}`);
+        if(out) out.innerText = row.taxVal;
+      });
+      updateSheetTotalBox(s);
+      saveAreasData(true);
     });
   });
 
@@ -725,34 +791,25 @@ document.getElementById('calcBtn').addEventListener('click', () => {
   const lp = parseFloat(document.getElementById('landPrice').value) || 3200;
   const ey = parseFloat(document.getElementById('evalYear').value) || 2021;
   const by = parseFloat(document.getElementById('buildYear').value) || ey;
-  const age = Math.max(0, ey - by);
-  const valPct = Math.max(0, 100 - Math.min(100, age * 1.4)) / 100;
-  const bldCapital = area * bp * valPct;
-  const landCapital = area * lp;
-  const totalCapital = bldCapital + landCapital;
-  const annualRent = totalCapital * 0.05;
-  const maintPct = currentPropType === 'res' ? 0.30 : 0.32;
-  const maintVal = annualRent * maintPct;
-  const netRent = annualRent - maintVal;
-  const annualTax = netRent * 0.10;
-  const halfYear = annualTax / 2;
+  const isRes = currentPropType === 'res';
+  const r = calcMainFormulaTax(area, bp, lp, ey, by, isRes);
 
-  document.getElementById('bigTotal').innerText = fmt(annualTax) + ' ج';
-  document.getElementById('bigSub').innerText = `نوع العقار: ${currentPropType === 'res' ? 'سكني (خصم صيانة 30%)' : 'غير سكني (خصم صيانة 32%)'} • سنة التقييم: ${ey}`;
+  document.getElementById('bigTotal').innerText = fmt(r.annualTax) + ' ج';
+  document.getElementById('bigSub').innerText = `نوع العقار: ${isRes ? 'سكني (خصم صيانة 30%)' : 'غير سكني (خصم صيانة 32%)'} • سنة التقييم: ${ey}`;
   document.getElementById('resultBox').classList.remove('hidden');
 
   const stack = document.getElementById('detailsStack');
   stack.innerHTML = `
-    <div class="det-row det-blue"><span>1. العمر الزمني للمبنى (${ey} - ${by})</span><span class="det-val">${age} سنة</span></div>
-    <div class="det-row det-purple"><span>2. نسبة الصلاحية بعد الإهلاك (1.4% سنوياً)</span><span class="det-val">${(valPct * 100).toFixed(2)}%</span></div>
-    <div class="det-row det-teal"><span>3. القيمة الرأسمالية للمبنى (المساحة × سعر المتر × الصلاحية)</span><span class="det-val">${fmt(bldCapital)} ج</span></div>
-    <div class="det-row det-amber"><span>4. قيمة الأرض (المساحة × ${fmt(lp)} ج)</span><span class="det-val">${fmt(landCapital)} ج</span></div>
-    <div class="det-row det-blue"><span>5. إجمالي القيمة الرأسمالية (المبنى + الأرض)</span><span class="det-val">${fmt(totalCapital)} ج</span></div>
-    <div class="det-row det-purple"><span>6. القيمة الإيجارية السنوية (5% من الرأسمالية)</span><span class="det-val">${fmt(annualRent)} ج</span></div>
-    <div class="det-row det-rose"><span>7. مصاريف الصيانة المخصومة (${(maintPct * 100).toFixed(0)}%)</span><span class="det-val">- ${fmt(maintVal)} ج</span></div>
-    <div class="det-row det-green"><span>8. صافي القيمة الإيجارية الخاضع للضريبة</span><span class="det-val">${fmt(netRent)} ج</span></div>
-    <div class="det-row det-gold"><span>9. الضريبة السنوية المستحقة (10%)</span><span class="det-val">${fmt(annualTax)} ج</span></div>
-    <div class="det-row det-amber"><span>10. القسط نصف السنوي (الضريبة ÷ 2)</span><span class="det-val">${fmt(halfYear)} ج</span></div>
+    <div class="det-row det-blue"><span>1. العمر الزمني للمبنى (${ey} - ${by})</span><span class="det-val">${r.age} سنة</span></div>
+    <div class="det-row det-purple"><span>2. نسبة الصلاحية بعد الإهلاك (1.4% سنوياً)</span><span class="det-val">${(r.valPct * 100).toFixed(2)}%</span></div>
+    <div class="det-row det-teal"><span>3. القيمة الرأسمالية للمبنى (المساحة × سعر المتر × الصلاحية)</span><span class="det-val">${fmt(r.bldCapital)} ج</span></div>
+    <div class="det-row det-amber"><span>4. قيمة الأرض (المساحة × ${fmt(lp)} ج)</span><span class="det-val">${fmt(r.landCapital)} ج</span></div>
+    <div class="det-row det-blue"><span>5. إجمالي القيمة الرأسمالية (المبنى + الأرض)</span><span class="det-val">${fmt(r.totalCapital)} ج</span></div>
+    <div class="det-row det-purple"><span>6. القيمة الإيجارية السنوية (5% من الرأسمالية)</span><span class="det-val">${fmt(r.annualRent)} ج</span></div>
+    <div class="det-row det-rose"><span>7. مصاريف الصيانة المخصومة (${(r.maintPct * 100).toFixed(0)}%)</span><span class="det-val">- ${fmt(r.maintVal)} ج</span></div>
+    <div class="det-row det-green"><span>8. صافي القيمة الإيجارية الخاضع للضريبة</span><span class="det-val">${fmt(r.netRent)} ج</span></div>
+    <div class="det-row det-gold"><span>9. الضريبة السنوية المستحقة (10%)</span><span class="det-val">${fmt(r.annualTax)} ج</span></div>
+    <div class="det-row det-amber"><span>10. القسط نصف السنوي (الضريبة ÷ 2)</span><span class="det-val">${fmt(r.halfYear)} ج</span></div>
   `;
   stack.classList.remove('hidden');
 });
